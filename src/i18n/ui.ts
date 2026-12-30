@@ -6,11 +6,8 @@ export interface Ui {
   author: string;
   // navigation
   skip: string;
-  /** Opens the panel with all categories */
-  browse: string;
   language: string;
   categories: string;
-  subcategories: string;
   path: string;
   all: string;
   tags: string;
@@ -90,10 +87,8 @@ export const UI: Record<Lang, Ui> = {
     siteName: '요우데브위키',
     author: '유용우',
     skip: '본문으로 건너뛰기',
-    browse: '다른 분류',
     language: '언어',
     categories: '분류',
-    subcategories: '하위 분류',
     path: '분류 경로',
     all: '전체',
     tags: '태그',
@@ -159,10 +154,8 @@ export const UI: Record<Lang, Ui> = {
     siteName: 'YOWU DEV WIKI',
     author: 'Yowu Yu',
     skip: 'Skip to content',
-    browse: 'Other topics',
     language: 'Language',
     categories: 'Topics',
-    subcategories: 'Subtopics',
     path: 'Topic path',
     all: 'All',
     tags: 'Tags',
@@ -228,10 +221,8 @@ export const UI: Record<Lang, Ui> = {
     siteName: 'YOWU DEV WIKI',
     author: 'Yowu Yu',
     skip: '本文へ移動',
-    browse: 'ほかの分類',
     language: '言語',
     categories: '分類',
-    subcategories: '下位の分類',
     path: '分類の階層',
     all: 'すべて',
     tags: 'タグ',
@@ -297,10 +288,8 @@ export const UI: Record<Lang, Ui> = {
     siteName: 'YOWU DEV WIKI',
     author: 'Yowu Yu',
     skip: '跳到正文',
-    browse: '其他分类',
     language: '语言',
     categories: '分类',
-    subcategories: '子分类',
     path: '分类路径',
     all: '全部',
     tags: '标签',
@@ -366,10 +355,8 @@ export const UI: Record<Lang, Ui> = {
     siteName: 'YOWU DEV WIKI',
     author: 'Yowu Yu',
     skip: 'Ir al contenido',
-    browse: 'Otras categorías',
     language: 'Idioma',
     categories: 'Temas',
-    subcategories: 'Subtemas',
     path: 'Ruta de temas',
     all: 'Todo',
     tags: 'Etiquetas',

@@ -127,27 +127,34 @@ Object.assign(tests, {
       assert.equal(await isOpen(), false);
     }
   },
-  async 'number of categories does not push the text of a post down'(open) {
+  async 'a row of a list of links leads to its page, wherever it is clicked'(open) {
+    const page = await open(POST);
+    for (const width of [1440, 390]) {
+      await page.setViewport({ width, height: 900 });
+      await page.goto(page.url().split('#')[0]!, { waitUntil: 'load' }); // no transition of the contents panel
+      const row = await page.$('.md .links li:not(.out)');
+      assert.ok(row, 'the test post has a list of links to other posts');
+      await row.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const box = await row.boundingBox();
+      assert.ok(box && box.height >= 44, `row of ${box?.height}px`);
+      const target = await row.$eval('a', (a) => a.href);
+      await Promise.all([page.waitForNavigation(), page.mouse.click(box.x + box.width - 8, box.y + box.height / 2)]);
+      assert.equal(page.url(), target);
+      await page.goBack({ waitUntil: 'load' });
+    }
+  },
+  async 'a post shows its place in one quiet line, and the text has a good width'(open) {
     const page = await open(POST);
     await page.setViewport({ width: 1440, height: 900 });
-    const bottom = () => page.$eval('.band', (b) => b.getBoundingClientRect().bottom);
-    const before = await bottom();
-    // Forty more categories
-    await page.$eval('.panel .c2 ul', (ul) => {
-      for (let i = 0; i < 40; i++) ul.append(ul.firstElementChild!.cloneNode(true));
-    });
-    assert.equal(await bottom(), before);
-    assert.deepEqual(await page.$$eval('.steps a', (a) => a.map((x) => x.textContent.trim())), ['Dev', 'MongoDB']);
-    await page.click('.browse summary');
-    assert.equal(await bottom(), before);
-    const panel = await page.$eval('.panel', (p) => p.getBoundingClientRect().toJSON());
-    assert.ok(panel.left >= 0 && panel.height <= 560, `panel ${JSON.stringify(panel)}`);
-    assert.equal(await page.$eval('.panel .c2 [aria-current=page]', (a) => a.textContent.trim()), 'MongoDB');
-    await page.keyboard.press('Escape');
-    assert.equal(await page.$eval('.browse', (d) => (d as HTMLDetailsElement).open), false);
-    await page.click('.browse summary');
-    await Promise.all([page.waitForNavigation(), page.click('.panel .c1 a[data-cat=tips]')]);
-    assert.ok(page.url().endsWith('/ko/tips'));
+    assert.deepEqual(await page.$$eval('.path a', (a) => a.map((x) => x.textContent.trim())), ['Dev', 'MongoDB']);
+    const box = (selector: string) => page.$eval(selector, (e) => e.getBoundingClientRect().toJSON() as DOMRect);
+    const [path, title, text, side] = [await box('.path'), await box('h1'), await box('article.md > p'), await box('.side')];
+    assert.ok(path.height <= 44 && path.bottom <= title.top + 1, 'the path is one line above the title');
+    assert.equal(Math.round(title.left), Math.round(text.left));
+    assert.ok(text.width >= 560 && text.width <= 700, `text ${text.width}px`);
+    assert.ok(side.width <= text.width * 0.42, `contents ${side.width}px beside ${text.width}px`);
+    await Promise.all([page.waitForNavigation(), page.click('.path li:first-child a')]);
+    assert.ok(page.url().endsWith('/ko/dev'));
   },
   async 'a post that is a folder shows the posts below it'(open) {
     const page = await open('/ko/dev/Prometheus');

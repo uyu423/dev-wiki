@@ -69,7 +69,7 @@ const hasSubs = folder !== '' && index.subfolders(lang, category ?? '').length >
   <div class="band">
     <Header lang={lang} versions={versions} />
     <div class="wrap">
-      <div class="grid">
+      <div class:list={['grid', { solo: !hasSubs }]}>
         <div class="find">
           <button type="button" class="s-field" data-search-open aria-keyshortcuts="/ Meta+K Control+K">
             <Icon name="search" />
@@ -84,7 +84,7 @@ const hasSubs = folder !== '' && index.subfolders(lang, category ?? '').length >
       </div>
     </div>
   </div>
-  <main class="wrap grid">
+  <main class:list={['wrap', 'grid', { solo: !hasSubs }]}>
     <nav class="nav" aria-label={ui.categories}>
       <div class:list={['c1', { solo: !hasSubs }]}>
         <TopCategories lang={lang} folder={folder} all={!isHome ? 'link' : page === 1 ? 'page' : 'section'} />

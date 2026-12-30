@@ -1,4 +1,4 @@
-/* ---- Category columns: .c1 top level, .c2 below it. Used on lists and on posts ---- */
+/* ---- Category columns: .c1 top level, .c2 below it. ---- */
 .c1 a,.c2 a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;text-decoration:none;border-radius:var(--r)}
 .c1 a{min-height:42px;font-weight:700;font-size:17px;letter-spacing:-.02em}
 .c1 .icon,.c2 .icon{width:16px;height:16px;display:none}
