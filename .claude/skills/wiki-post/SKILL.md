@@ -9,10 +9,11 @@ description: 요우데브위키(wiki.yowu.dev)의 글을 검색, 작성, 수정,
 
 ## 공통 규칙
 
-- 사용자가 글을 추가하거나 고쳐 달라고 하면 게시까지 요청한 것이다. "초안만", "보여줘"라고 했으면 커밋하지 않고 보여 준다.
+- 사용자가 글을 추가하거나 고쳐 달라고 하면 게시까지 요청한 것이다. "초안만", "보여줘"라고 했으면 파일만 만들어 보여 주고 커밋하지 않는다. 이때 `draft: true`는 넣지 않는다. 그 값은 커밋은 하되 사이트에서만 숨길 때 쓴다.
 - 저장소가 공개되어 있다. 비밀번호, 토큰, 회사 내부 주소와 저장소 이름, 다른 사람의 개인정보를 발견하면 **커밋하기 전에** 멈추고 뺄지, 예시로 바꿀지 묻는다.
 - 사용자가 겪지 않은 일이나 재지 않은 수치를 쓰지 않는다. 글에 꼭 필요한데 모르는 것은 한 번에 모아 묻는다.
-- 시작할 때 `git status`로 작업 폴더가 깨끗한지 보고 `git pull --ff-only`로 최신 상태를 받는다. 다른 작업이 남아 있으면 건드리지 않고 사용자에게 알린다.
+- 시작할 때 `git status`로 작업 폴더를 확인하고 최신 상태를 받는다. `main`에서는 `git pull --ff-only`, 다른 브랜치나 worktree에서는 `git fetch origin` 뒤 `git rebase origin/main`이다. 받지 못했으면 보고에 적는다. 다른 작업이 남아 있으면 건드리지 않고 사용자에게 알린다.
+- 명령의 `<경로>`에는 `dev/Git/git-rebase`(한국어), `en/dev/Git/git-rebase`, 파일 경로, 글 주소를 모두 쓸 수 있다.
 
 ## 찾기
 
@@ -29,8 +30,8 @@ description: 요우데브위키(wiki.yowu.dev)의 글을 검색, 작성, 수정,
    pnpm -s post:new dev/Kotlin/flow-shared-in --title "…" --description "…" --tags kotlin,flow
    ```
 
-   경고가 나오면 고친다. 새 분류라는 경고가 나오면 기존 분류를 다시 본다.
-5. **본문을 쓴다.** `pnpm -s post:find --related <경로>`로 관련 글을 찾아 문장 속에 링크하고 `## 관련 문서`에 적는다.
+   날짜도 함께 들어가므로 `post:touch`는 필요 없다. 경고가 나오면 고친다. 새 분류라는 경고가 나오면 기존 분류를 다시 본다.
+5. **본문을 쓴다.** `yowu-write-wiki` skill이 있으면 함께 쓴다. `pnpm -s post:find --related <경로>`로 관련 글을 찾아 문장 속에 링크하고 `## 관련 문서`에 적는다.
 6. **[검사하고 게시](#검사와-게시)한다.**
 7. **다른 언어로도 올릴지 묻는다.** 이미 요청했으면 묻지 않고 한다.
 
@@ -44,10 +45,20 @@ description: 요우데브위키(wiki.yowu.dev)의 글을 검색, 작성, 수정,
 
 ## 번역
 
-1. 원문을 끝까지 읽는다. 원문이 이미 오래됐거나 틀렸으면 먼저 알린다.
-2. `pnpm -s post:new <경로> --lang en --title "…" --description "…"`으로 만든다. 태그와 시리즈는 원문에서 복사된다.
-3. 번역 규칙에 맞춰 쓴 뒤 `pnpm -s post:translations <경로>`로 코드와 태그가 원문과 같은지 확인한다.
+원문을 끝까지 읽는다. 오타나 작은 실수는 번역을 마친 뒤 보고한다. 내용이 틀려서 번역하면 안 되는 정도라면 멈추고 묻는다.
+
+**오래된 번역 맞추기**
+
+1. `pnpm -s post:translations <경로>`에서 `older`와 `differs`를 본다. 경로를 빼면 모든 글을 검사한다.
+2. 원문과 번역본을 나란히 읽고 다른 부분만 맞춘다. 원문의 이력은 `git log -p -- <파일>`로 본다.
+3. 번역본에 `post:touch`를 실행하고, 1번을 다시 실행해 차이가 없는지 확인한다.
 4. 검사하고 게시한다.
+
+**새 번역**
+
+1. `pnpm -s post:new <경로> --lang en --title "…" --description "…"`으로 만든다. 태그와 시리즈는 원문에서 복사된다.
+2. 번역 규칙에 맞춰 쓴 뒤 `pnpm -s post:translations <경로>`로 코드와 태그가 원문과 같은지 확인한다.
+3. 검사하고 게시한다.
 
 ## 삭제와 이동
 
@@ -60,12 +71,12 @@ description: 요우데브위키(wiki.yowu.dev)의 글을 검색, 작성, 수정,
 
 순서대로 하나씩 실행하고 결과를 확인한다.
 
-1. `pnpm -s post:check`: 오류가 없어야 한다. 이번에 쓴 부분의 경고도 고친다. 비밀값 오류를 예외로 처리하려면 예시 값이 분명해야 한다.
+1. `pnpm -s post:check`: 오류가 없어야 한다. 이번에 쓴 부분의 경고도 고친다. 번역본에서 원문과 똑같은 코드 때문에 난 경고는 그대로 둔다. 비밀값 오류를 예외로 처리하려면 예시 값이 분명해야 한다.
 2. 이미지를 넣었으면 열어서 개인정보가 찍혔는지 본다.
 3. `pnpm verify`: 통과해야 한다.
-4. mermaid, 이미지, 넓은 표를 넣었고 `CHROME_PATH`를 쓸 수 있으면 `pnpm shots --to=tmp/shots post=/ko/<경로>`로 찍어 화면을 본다. 못 봤으면 보고에 적는다.
-5. 이번에 바꾼 파일만 `git add`하고 커밋한다. 메시지는 `docs(post): add …`, `docs(post): update …`, `docs(post): translate …`처럼 영어로 쓴다.
-6. `git push origin main`. 거절되면 `git pull --rebase` 뒤 3번부터 다시 한다.
+4. mermaid, 이미지, 넓은 표를 넣었으면 `pnpm shots --to=tmp/shots post=/ko/<경로>`로 찍어 화면을 본다. `CHROME_PATH`가 없다는 오류가 나면 Chrome 실행 파일 경로를 넣어 다시 실행한다. 못 봤으면 보고에 적는다.
+5. 이번에 바꾼 파일만 `git add`하고 커밋한다. 메시지는 `docs(post): add …`, `docs(post): update …`, `docs(post): translate …`처럼 영어로 쓰고 AI 공동 작성자 표기는 넣지 않는다.
+6. `git push origin HEAD:main`. 거절되면 `git fetch origin`, `git rebase origin/main` 뒤 3번부터 다시 한다.
 7. `gh run list --workflow Deploy --limit 1`로 배포가 끝나기를 기다린 뒤 글 주소가 200으로 열리는지 확인한다. 대기열 때문에 오래 걸리면 아직 확인하지 못했다고 말한다.
 
 마지막에 제목, 게시된 주소, 언어, 확인하지 못한 것을 알려 준다. 주소는 `post:new`가 출력한 것을 쓴다.
