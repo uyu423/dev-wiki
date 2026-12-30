@@ -189,6 +189,8 @@ try {
 
 ## 관련 문서
 
+자세한 내용은 [bulkWrite 문서](https://www.mongodb.com/docs/manual/reference/method/db.collection.bulkWrite/)에 있다.
+
 - [재시도](/ko/dev/MongoDB/retry-writes-and-app-retry): 드라이버와 애플리케이션의 재시도
 - [MongoDB 문서*mongodb.com*](https://www.mongodb.com/docs/)
 {.links-list}
