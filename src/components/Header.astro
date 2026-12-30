@@ -24,26 +24,37 @@ const ui = UI[lang];
       <span lang="en">YOWU DEV WIKI</span>
     </span>
   </a>
+  <slot />
+  {/* The search button (issue #3) belongs here. */}
   {
     versions.length > 1 && (
-      <nav class="langs" aria-label={ui.language}>
+      // Links in a <details>: works without script, and search engines can follow them
+      <details class="langs" data-langs>
+        <summary class="tool">
+          <Icon name="globe" />
+          <span class="sr">{ui.language}: </span>
+          <span class="now">{LANG_NAMES[lang]}</span>
+          <Icon name="chevron" />
+        </summary>
         <ul class="plain">
           {versions.map((v) => (
             <li>
               <a href={href(v.path)} lang={v.lang} hreflang={v.lang} aria-current={v.lang === lang ? 'true' : undefined}>
                 {LANG_NAMES[v.lang]}
+                {v.lang === lang && <Icon name="check" />}
               </a>
             </li>
           ))}
         </ul>
-      </nav>
+      </details>
     )
   }
-  <slot />
-  {/* The search button (issue #3) belongs here. */}
-  <button type="button" class="tool" data-theme-toggle>
-    <Icon name="theme" />
-    <span class="to-dark">{ui.dark}</span>
-    <span class="to-light">{ui.light}</span>
+  <button type="button" class="tool icon-only" data-theme-toggle>
+    <span class="to-dark"><Icon name="moon" /><span class="sr">{ui.dark}</span></span>
+    <span class="to-light"><Icon name="sun" /><span class="sr">{ui.light}</span></span>
   </button>
 </header>
+
+<script>
+  import '../scripts/langs.ts';
+</script>

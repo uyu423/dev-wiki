@@ -11,7 +11,6 @@
   :root{--sticky:76px}
   .grid{--gap:0px}
   .top{flex-wrap:wrap;column-gap:0;padding-top:4px}
-  .langs{order:9;flex-basis:100%;overflow-x:auto;margin-inline:-10px;scrollbar-width:none}
   .home .band .grid{display:block;padding-block:12px 18px}
   .home main.grid{display:block;padding-block:0 40px}
   .home .nav{display:block;position:static;max-height:none;margin-inline:calc(clamp(20px,3.6vw,48px)*-1);padding:10px clamp(10px,3vw,38px);border-bottom:1px solid var(--line);margin-bottom:26px}
@@ -19,7 +18,7 @@
   .home .c1.solo{width:auto}
   .home :is(.c1,.c2) ul{display:flex;columns:auto;overflow-x:auto;scrollbar-width:none}
   /* Inside a scrolling row an outer focus ring would be cut off */
-  .home :is(.c1,.c2) a:focus-visible,.langs a:focus-visible{outline-offset:-3px}
+  .home :is(.c1,.c2) a:focus-visible{outline-offset:-3px}
   .home .c2{padding:0}
   .c1 a,.c2 a{height:auto;min-height:44px;white-space:nowrap}
   .home :is(.c1,.c2) .icon{display:none}
@@ -50,6 +49,8 @@
   .sub{font-size:16.5px}
   .brand .name{flex-direction:column;gap:0;font-size:15px}
   .brand .bar{display:none}
+  .langs .now{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .langs summary{gap:4px}
   .brand .bar+span{font-size:12px;font-weight:500;letter-spacing:.01em}
 }
 
