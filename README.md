@@ -21,6 +21,18 @@ pnpm test:ui   # 브라우저 테스트. CHROME_PATH에 Chrome 실행 파일 경
 
 사이트 주소는 환경 변수 `SITE_URL`로 바꿉니다. 기본값은 `site.config.ts`에 있습니다.
 
+## 글 쓰기
+
+AI 에이전트에게 이 저장소에서 "위키에 …에 관한 글을 추가해줘"라고 말하면 됩니다. Claude Code는 `wiki-post` skill을 자동으로 쓰고, 다른 에이전트는 [AGENTS.md](AGENTS.md)를 따라 같은 문서를 읽습니다. 형식과 문체는 [docs/WRITING.md](docs/WRITING.md)에 있습니다.
+
+| 명령 | 하는 일 |
+|---|---|
+| `pnpm post:find <검색어>` | 글 찾기. `--related <경로>`는 링크할 만한 글을 찾는다 |
+| `pnpm post:new <경로> --title … --description …` | 새 글이나 번역 파일 만들기 |
+| `pnpm post:touch <경로>` | 수정일을 지금으로 바꾸기 |
+| `pnpm post:check` | 바꾼 글의 형식, 링크, 이미지, 비밀값 검사 |
+| `pnpm post:translations` | 원문보다 오래됐거나 원문과 다른 번역 찾기 |
+
 ## 주소와 검색 노출
 
 - 글을 지우거나 옮기면 `src/data/redirects.ts`에 이전 주소와 새 주소를 한 줄 추가합니다.
@@ -29,4 +41,4 @@ pnpm test:ui   # 브라우저 테스트. CHROME_PATH에 Chrome 실행 파일 경
 - Google Analytics와 Naver 사이트 확인 태그는 `wiki.yowu.dev`용 빌드에만 들어갑니다.
 - AI가 읽을 수 있게 글 주소에 `.md`를 붙이면 markdown 원문이 나오고, 글 목록은 `/llms.txt`에 있습니다.
 
-진행 상황은 [Issues](https://github.com/uyu423/dev-wiki/issues)에서 관리합니다.
+디자인 규칙은 [docs/DESIGN.md](docs/DESIGN.md)에 있습니다. 진행 상황은 [Issues](https://github.com/uyu423/dev-wiki/issues)에서 관리합니다.
