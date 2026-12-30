@@ -123,7 +123,12 @@ function suggestion(address: string, addresses: Set<string>): string {
 }
 
 /** Body without what an update of `updatedAt` is not needed for: spaces and the targets of links */
-const essence = (body: string): string => body.replace(/\]\((?:\/|#)[^)\s]*\)/g, ']()').replace(/\s+/g, ' ').trim();
+const essence = (body: string): string =>
+  body
+    .replace(/\]\((?:\/|#)[^)\s]*\)/g, ']()')
+    .replace(/^([ \t>]*(?:`{3,}|~{3,}))[ \t]*[\w#+.-]*/gm, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
 
 export async function checkPosts(repo: Repo, options: CheckOptions = {}): Promise<Report> {
   const now = options.now ?? new Date();

@@ -133,6 +133,16 @@ describe('post:check', () => {
     assert.deepEqual(found.errors, []);
   });
 
+  it('does not want a new updatedAt when only the language of a code block is named', async () => {
+    const fence = (info: string, code: string) => source('```' + info + '\n' + code + '\n```\n');
+    const repo = setup({ [post('ko/a')]: fence('', 'ls'), [post('ko/b')]: fence('', 'ls') });
+    write(repo, post('ko/a'), fence('sh', 'ls'));
+    write(repo, post('ko/b'), fence('sh', 'ls -l'));
+    const found = await check(repo);
+    assert.deepEqual(found.errors, ['updated-missing:5']);
+    assert.ok(found.findings.find((x) => x.rule === 'updated-missing')?.file.endsWith('ko/b.md'));
+  });
+
   it('keeps createdAt and wants a new updatedAt for a changed body', async () => {
     const repo = setup({ [post('ko/a')]: source(), [post('ko/b')]: source(), [post('ko/c')]: source('[x](/ko/a)\n') });
     write(repo, post('ko/a'), source('Other text.\n'));
