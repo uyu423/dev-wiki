@@ -40,7 +40,10 @@ const ui = UI[lang];
     )
   }
   <slot />
-  {/* The search button (issue #3) belongs here. */}
+  <button type="button" class="tool" data-search-open aria-keyshortcuts="/ Meta+K Control+K">
+    <Icon name="search" />
+    <span>{ui.search}</span>
+  </button>
   <button type="button" class="tool" data-theme-toggle>
     <Icon name="theme" />
     <span class="to-dark">{ui.dark}</span>

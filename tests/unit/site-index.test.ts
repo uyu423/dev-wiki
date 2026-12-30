@@ -121,6 +121,14 @@ describe('series and tags', () => {
     assert.deepEqual(index.tags('ko'), ['c#', 'mongodb']);
     assert.equal(withTag(index.posts('ko'), 'mongodb').length, 1);
   });
+  it('knows the most used tags, without those of a single post', () => {
+    const tagged = new SiteIndex(
+      [['a', 'b'], ['b', 'c', 'b'], ['b', 'a'], ['d', 'd'], ['c']].map((tags, i) => post('ko', `p${i}`, '2024-01-01', { tags })),
+    );
+    assert.deepEqual(tagged.commonTags('ko', 9), ['b', 'a', 'c']);
+    assert.deepEqual(tagged.commonTags('ko', 1), ['b']);
+    assert.deepEqual(tagged.commonTags('en', 9), []);
+  });
 });
 
 describe('pages', () => {

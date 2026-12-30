@@ -1,0 +1,64 @@
+/* ---- Search: a field above the categories on lists, a button in the top bar elsewhere ---- */
+:root{--hit:oklch(.89 .07 95)}
+[data-theme=dark]{--hit:oklch(.43 .06 95)}
+.s-field{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 14px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);color:var(--muted);font-size:16px;text-align:left}
+.s-field:hover{border-color:var(--muted)}
+.s-field .icon{width:18px;height:18px}
+.s-field kbd{margin-left:auto;min-width:24px;padding:0 7px;border:1px solid var(--line);border-radius:3px;font:inherit;font-size:13px;line-height:22px;text-align:center}
+.home .band .find{grid-column:1/3}
+.home:has(.find) .top [data-search-open]{display:none}
+
+/* ---- Dialog ---- */
+html:has(#_search[open]){overflow:hidden}
+#_search{width:min(700px,calc(100vw - 32px));max-width:none;max-height:min(760px,82vh);margin:9vh auto auto;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);overflow:hidden}
+#_search[open]{display:flex;flex-direction:column}
+#_search::backdrop{background:oklch(.2 .005 95/.42)}
+.s-head{display:flex;align-items:center;gap:12px;padding:0 10px 0 20px;border-bottom:1px solid var(--line);flex:none}
+.s-head:has(input:focus-visible){box-shadow:inset 0 -2px var(--focus)}
+.s-head .icon{color:var(--muted)}
+.s-head input{flex:1;min-width:0;height:60px;padding:0;border:0;outline:0;background:none;color:inherit;font:inherit;font-size:18px;-webkit-appearance:none;appearance:none}
+.s-head input::placeholder{color:var(--muted);opacity:1}
+.s-head input::-webkit-search-cancel-button{display:none}
+.s-close{min-height:44px;padding:0 12px;font-size:15px;color:var(--muted);border-radius:var(--r)}
+.s-close:hover{color:var(--ink);background:var(--code-bg)}
+.s-body{overflow-y:auto;padding:12px 12px 20px;overscroll-behavior:contain}
+.s-body h2{margin:18px 10px 4px;font-size:14px;font-weight:500;color:var(--muted)}
+.s-status,.s-maybe{padding:4px 10px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.s-status:empty{display:none}
+.s-maybe button{min-height:34px;padding:0 6px;color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--link-line);text-decoration-thickness:2px;text-underline-offset:4px}
+.s-chips{display:flex;flex-wrap:wrap;gap:6px;padding:6px 10px 8px}
+.s-chips button,.s-more{min-height:34px;padding:0 11px;font-size:14px;border:1px solid var(--line);border-radius:var(--r)}
+.s-chips button:hover,.s-more:hover{border-color:var(--muted)}
+.s-chips b{font-weight:400;color:var(--muted)}
+.s-chips [aria-pressed=true],.s-chips [aria-pressed=true] b{background:var(--plate);color:var(--on-plate);border-color:transparent}
+.s-more{display:block;min-height:44px;margin:8px 10px}
+
+/* ---- One post: title and description, below them the sections that match ---- */
+.s-results li{padding-block:4px}
+.s-results li+li{border-top:1px solid var(--line)}
+.s-body a{display:block;padding:10px;border-radius:var(--r);text-decoration:none;outline-offset:-3px}
+.s-body a:hover,.s-body a:focus-visible{background:var(--code-bg)}
+.s-meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.s-cat{padding:0 7px;background:var(--tint);color:var(--ink);border-radius:var(--r-code);overflow-wrap:anywhere}
+.s-title{display:block;font-weight:700;line-height:1.5;letter-spacing:-.018em;overflow-wrap:anywhere}
+.s-hit .s-title{margin-top:5px;font-size:17px}
+.s-ex{display:block;margin-top:2px;font-size:14.5px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
+.s-body .s-sub{margin-left:18px;padding:7px 12px;border-left:1px solid var(--line);border-radius:0 var(--r) var(--r) 0}
+.s-sub .s-title{font-weight:500;font-size:15px}
+.s-body mark{background:var(--hit);color:var(--ink);border-radius:2px}
+.s-start .s-recent a{padding:8px 10px;font-size:16px;line-height:1.5}
+.s-tags{display:flex;flex-wrap:wrap;gap:0 2px;padding:0 2px}
+.s-body .s-tags a{padding:5px 8px;font-size:14px;color:var(--muted)}
+.s-body .s-tags a:hover{color:var(--ink)}
+
+@media (max-width:900px){
+  .home .band .find{margin:4px 0 16px}
+  .s-field kbd{display:none}
+}
+@media (max-width:560px){
+  #_search{width:100vw;height:100dvh;max-height:none;margin:0;border:0;border-radius:0}
+  .s-head{padding-left:16px}
+  .s-body{flex:1;padding-inline:6px}
+  .s-body .s-tags a{padding-block:9px}
+  .s-chips button{min-height:44px}
+}

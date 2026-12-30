@@ -60,7 +60,13 @@ const hasSubs = folder !== '' && index.subfolders(lang, category ?? '').length >
     <Header lang={lang} versions={versions} />
     <div class="wrap">
       <div class="grid">
-        {/* The search field (issue #3) belongs here, in columns 1 and 2: <div class="find">. */}
+        <div class="find">
+          <button type="button" class="s-field" data-search-open aria-keyshortcuts="/ Meta+K Control+K">
+            <Icon name="search" />
+            <span>{ui.searchPosts}</span>
+            <kbd aria-hidden="true">/</kbd>
+          </button>
+        </div>
         <div class="head">
           <h1>{heading}</h1>
           <span class="count">{count}, {ui.newestFirst}{place}</span>

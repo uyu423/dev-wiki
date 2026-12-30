@@ -10,6 +10,7 @@ import '../styles/markdown.css';
 import '../styles/profile.css';
 import '../styles/narrow.css';
 import { siteConfig } from '../../site.config.ts';
+import SearchDialog from '../components/SearchDialog.astro';
 import { DEFAULT_LANG, LOCALES, type Lang } from '../i18n/langs.ts';
 import { SITE_TITLE } from '../i18n/ui.ts';
 import { absolute, href } from '../lib/content.ts';
@@ -66,6 +67,7 @@ const fallback = versions.find((v) => v.lang === DEFAULT_LANG) ?? versions[0];
   </head>
   <body class={kind}>
     <slot />
+    <SearchDialog lang={lang} />
     <script>
       import '../scripts/theme.ts';
     </script>

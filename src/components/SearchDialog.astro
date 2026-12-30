@@ -1,0 +1,88 @@
+---
+import '../styles/search.css';
+import { DEFAULT_LANG, type Lang } from '../i18n/langs.ts';
+import { UI } from '../i18n/ui.ts';
+import { getIndex, href } from '../lib/content.ts';
+import { postPath, tagPath } from '../lib/urls.ts';
+import Icon from './Icon.astro';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const index = await getIndex();
+const ui = UI[lang];
+const recent = index.posts(lang).slice(0, 5);
+const tags = index.commonTags(lang, 20);
+const data = {
+  lang,
+  // Other languages also search the Korean posts. A language without posts has no index.
+  engines: [...new Set([lang, DEFAULT_LANG])].filter((l) => index.posts(l).length > 0),
+  folder: href('/pagefind'),
+  texts: {
+    all: ui.all,
+    found: ui.searchFound,
+    none: ui.searchNone,
+    instead: ui.searchInstead,
+    more: ui.searchMore,
+    inKorean: ui.searchInKorean,
+    loading: ui.searchLoading,
+    error: ui.searchError,
+  },
+};
+export type SearchData = typeof data;
+---
+
+<dialog id="_search" class="no-print" aria-label={ui.search} data-search={JSON.stringify(data)}>
+  <div class="s-head">
+    <Icon name="search" />
+    <input
+      type="search"
+      placeholder={ui.searchPosts}
+      aria-label={ui.searchPosts}
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      enterkeyhint="search"
+    />
+    <button type="button" class="s-close">{ui.close}</button>
+  </div>
+  <div class="s-body">
+    <p class="s-status" role="status"></p>
+    <p class="s-maybe" hidden>{ui.searchMaybe} <button type="button"></button></p>
+    <div class="s-chips" role="group" aria-label={ui.categories} hidden></div>
+    <div class="s-results"></div>
+    <div class="s-start">
+      {
+        recent.length > 0 && (
+          <Fragment>
+            <h2>{ui.searchRecent}</h2>
+            <ul class="plain s-recent">
+              {recent.map((post) => (
+                <li>
+                  <a href={href(postPath(lang, post.path))}>{post.title}</a>
+                </li>
+              ))}
+            </ul>
+          </Fragment>
+        )
+      }
+      {
+        tags.length > 0 && (
+          <Fragment>
+            <h2>{ui.tags}</h2>
+            <div class="s-tags">
+              {tags.map((tag) => (
+                <a href={href(tagPath(lang, tag))}>#{tag}</a>
+              ))}
+            </div>
+          </Fragment>
+        )
+      }
+    </div>
+  </div>
+</dialog>
+<script>
+  import '../scripts/search.ts';
+</script>

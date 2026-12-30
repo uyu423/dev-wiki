@@ -140,6 +140,17 @@ export class SiteIndex {
     return [...new Set(this.posts(lang).flatMap((p) => p.tags))].sort();
   }
 
+  /** The tags with the most posts. A tag of a single post leads nowhere. */
+  commonTags(lang: Lang, max: number): string[] {
+    const counts = new Map<string, number>();
+    for (const tag of this.posts(lang).flatMap((p) => [...new Set(p.tags)])) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+    return [...counts]
+      .filter(([, n]) => n > 1)
+      .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))
+      .slice(0, max)
+      .map(([tag]) => tag);
+  }
+
   /** Every address of the site, for the 404 page. */
   addresses(): string[] {
     return LANGS.flatMap((lang) => [
