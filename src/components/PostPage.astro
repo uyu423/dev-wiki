@@ -11,7 +11,7 @@ import { pageTitle, postVersions } from '../lib/seo.ts';
 import { ancestry, folderOf, inFolder, paginate } from '../lib/site-index.ts';
 import { blogPosting, breadcrumbs } from '../lib/structured-data.ts';
 import { readingMinutes } from '../lib/text.ts';
-import { categoryPath, postPath, tagPath } from '../lib/urls.ts';
+import { categoryPath, postPath, sourceUrl, tagPath } from '../lib/urls.ts';
 import type { RenderInfo } from '../markdown/rehype-wiki.ts';
 import Footer from './Footer.astro';
 import Header from './Header.astro';
@@ -113,34 +113,54 @@ export type PostStrings = typeof strings;
           }
           <h1 data-pagefind-meta="title">{post.title}</h1>
           {post.description && <p class="sub" data-pagefind-meta="subtitle">{post.description}</p>}
-          <dl class="facts">
-            <div>
-              <dt>{ui.published}</dt>
-              <dd><time datetime={post.createdAt.toISOString()}>{formatDate(post.createdAt, lang)}</time></dd>
+          <div class="under">
+            <dl class="facts">
+              <div>
+                <dt>{ui.published}</dt>
+                <dd><time datetime={post.createdAt.toISOString()}>{formatDate(post.createdAt, lang)}</time></dd>
+              </div>
+              {
+                isLaterDay(post.updatedAt, post.createdAt) && (
+                  <div>
+                    <dt>{ui.updated}</dt>
+                    <dd>
+                      <time datetime={post.updatedAt.toISOString()}>{formatDate(post.updatedAt, lang)}</time>
+                    </dd>
+                  </div>
+                )
+              }
+              <div>
+                <dt>{ui.readingTime}</dt>
+                <dd>{fill(ui.minutes, readingMinutes(entry.body ?? ''))}</dd>
+              </div>
+              {
+                series.length > 1 && (
+                  <div>
+                    <dt>{ui.series}</dt>
+                    <dd>{fill(ui.seriesPart, part, series.length)}</dd>
+                  </div>
+                )
+              }
+            </dl>
+            <div class="share no-print" role="group" aria-label={`${ui.share}, ${ui.source}`}>
+              <button type="button" class="tool" data-share="copy">
+                <span class="idle"><Icon name="link" />{ui.copyLink}</span>
+                <span class="done"><Icon name="check" />{ui.copyOk}</span>
+              </button>
+              <button type="button" class="tool" data-share="native" hidden><Icon name="share" />{ui.share}</button>
+              <button type="button" class="tool icon-only" data-share="x" title={ui.shareX}><Icon name="x" /><span class="sr">{ui.shareX}</span></button>
+              <button type="button" class="tool icon-only" data-share="linkedin" title={ui.shareLinkedIn}><Icon name="linkedin" /><span class="sr">{ui.shareLinkedIn}</span></button>
+              <a
+                class="tool"
+                href={sourceUrl(lang, path)}
+                target="_blank"
+                rel="noopener"
+                title={ui.sourceOnGitHub}
+                aria-label={`${ui.source}: ${ui.sourceOnGitHub} (${ui.newWindow})`}
+              ><Icon name="source" />{ui.source}</a>
+              <span class="sr" role="status"></span>
             </div>
-            {
-              isLaterDay(post.updatedAt, post.createdAt) && (
-                <div>
-                  <dt>{ui.updated}</dt>
-                  <dd>
-                    <time datetime={post.updatedAt.toISOString()}>{formatDate(post.updatedAt, lang)}</time>
-                  </dd>
-                </div>
-              )
-            }
-            <div>
-              <dt>{ui.readingTime}</dt>
-              <dd>{fill(ui.minutes, readingMinutes(entry.body ?? ''))}</dd>
-            </div>
-            {
-              series.length > 1 && (
-                <div>
-                  <dt>{ui.series}</dt>
-                  <dd>{fill(ui.seriesPart, part, series.length)}</dd>
-                </div>
-              )
-            }
-          </dl>
+          </div>
           {
             post.tags.length > 0 && (
               <ul class="plain tags" aria-label={ui.tags}>
@@ -189,12 +209,6 @@ export type PostStrings = typeof strings;
           )
         }
         <footer class="end no-print">
-          <div class="share" role="group" aria-label={ui.share}>
-            <button type="button" data-share="copy"><Icon name="link" /><span>{ui.copyLink}</span></button>
-            <button type="button" data-share="x"><Icon name="x" /><span>{ui.shareX}</span></button>
-            <button type="button" data-share="linkedin"><Icon name="linkedin" /><span>{ui.shareLinkedIn}</span></button>
-            <span class="toast" role="status"></span>
-          </div>
           {
             post.series && series.length > 1 && (
               <Fragment>

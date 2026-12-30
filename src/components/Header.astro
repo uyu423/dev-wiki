@@ -4,6 +4,7 @@ import { UI } from '../i18n/ui.ts';
 import { href } from '../lib/content.ts';
 import { homePath } from '../lib/urls.ts';
 import Icon from './Icon.astro';
+import ProfileLinks from './ProfileLinks.astro';
 
 export interface Props {
   lang: Lang;
@@ -24,6 +25,7 @@ const ui = UI[lang];
       <span lang="en">YOWU DEV WIKI</span>
     </span>
   </a>
+  <ProfileLinks lang={lang} />
   <slot />
   <button type="button" class="tool" data-search-open aria-keyshortcuts="/ Meta+K Control+K">
     <Icon name="search" />
@@ -32,7 +34,7 @@ const ui = UI[lang];
   {
     versions.length > 1 && (
       // Links in a <details>: works without script, and search engines can follow them
-      <details class="langs" data-menu>
+      <details class="langs drop" data-menu>
         <summary class="tool">
           <Icon name="globe" />
           <span class="sr">{ui.language}: </span>

@@ -8,10 +8,12 @@ import { bundledLanguages, bundledLanguagesAlias, codeToHast, type BundledLangua
 import type { VFile } from 'vfile';
 import { DEFAULT_LANG, isLang, type Lang } from '../i18n/langs.ts';
 import { UI, type Ui } from '../i18n/ui.ts';
-import { withBase } from '../lib/urls.ts';
+import { isExternal, withBase } from '../lib/urls.ts';
 import { linkList } from './link-list.ts';
 
 export interface WikiOptions {
+  /** `https://host` of the site: links to other hosts open in a new window */
+  origin: string;
   base: string;
   postsDir: string;
   publicDir: string;
@@ -151,7 +153,7 @@ function themePicture(picture: Element): Element | undefined {
   return el('span', {}, [image('light'), image('dark')]);
 }
 
-export function rehypeWiki({ base, postsDir, publicDir }: WikiOptions) {
+export function rehypeWiki({ origin, base, postsDir, publicDir }: WikiOptions) {
   return async (tree: Root, file: VFile): Promise<void> => {
     const folder = path.relative(postsDir, String(file.path ?? '')).split(path.sep)[0] ?? '';
     const lang: Lang = isLang(folder) ? folder : DEFAULT_LANG;
@@ -167,7 +169,7 @@ export function rehypeWiki({ base, postsDir, publicDir }: WikiOptions) {
         const themed = themePicture(node);
         if (themed) return visit(themed);
       }
-      if (tagName === 'ul' && !inItem) linkList(node);
+      if (tagName === 'ul' && !inItem) linkList(node, origin);
       if (tagName === 'img') {
         const theme = /#gh-(dark|light)-mode-only$/.exec(String(properties.src ?? ''))?.[1];
         if (theme) properties.className = [`only-${theme}`];
@@ -176,6 +178,12 @@ export function rehypeWiki({ base, postsDir, publicDir }: WikiOptions) {
       for (const key of ['href', 'src', 'poster'] as const) {
         const value = properties[key];
         if (typeof value === 'string') properties[key] = withBase(value, base);
+      }
+
+      // The arrow and its spoken text come from CSS, so the text of the post stays as it was written.
+      if (tagName === 'a' && isExternal(String(properties.href ?? ''), origin)) {
+        properties.target = '_blank';
+        properties.rel = ['noopener'];
       }
 
       const alert = className.find((c) => c.startsWith('markdown-alert-') && c !== 'markdown-alert-title');

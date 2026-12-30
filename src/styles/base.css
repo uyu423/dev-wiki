@@ -5,6 +5,13 @@ html:lang(ja){--font:"Zen Kaku Gothic New",system-ui,sans-serif}
 html:lang(zh){--font:Archivo,"Noto Sans SC",system-ui,sans-serif}
 html:is(:lang(en),:lang(es)){--font:Archivo,system-ui,sans-serif}
 
+/* Said after links that open a new window, see markdown.css */
+html:lang(ko){--new-window:" (새 창)"}
+html:lang(en){--new-window:" (new window)"}
+html:lang(ja){--new-window:" (新しいウィンドウ)"}
+html:lang(zh){--new-window:" (新窗口)"}
+html:lang(es){--new-window:" (ventana nueva)"}
+
 /* ---- Typesetting follows the closest lang attribute ---- */
 :lang(ko){word-break:keep-all}
 :lang(en),:lang(es){word-break:normal}

@@ -1,7 +1,7 @@
 /* ---- Narrow screens. Last in the order, because it changes the files before it ---- */
 @media (max-width:1120px){
   .grid{--c1:104px;--c2:216px;--gap:32px}
-  .post .grid{--side:228px;--gap:36px}
+  .post .grid{--side:232px;--gap:32px}
   .home .grid.solo{--c2:228px;--gap:36px}
   .brand{font-size:16px}
   .c1 a{font-size:16px}
@@ -31,7 +31,7 @@
   .path a{min-height:44px}
   .path ol{margin-block:-6px 4px}
   .read{display:block;padding-top:32px}
-  .col{max-width:684px;margin:0 auto}
+  .col{max-width:684px}
   .side{position:fixed;inset:0;z-index:19;max-height:none;padding:80px clamp(12px,4vw,40px) 32px;background:var(--bg);visibility:hidden;opacity:0;transform:translateY(10px);transition:opacity .16s,transform .16s,visibility .16s}
   .side.open{visibility:visible;opacity:1;transform:none}
   .toc .d3{display:block}
@@ -51,7 +51,15 @@
   .brand .bar{display:none}
   .langs .now,.top [data-search-open] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .langs summary{gap:4px}
+  .brand{gap:8px;margin-right:0}
+  .brand img{width:36px;height:36px}
   .top [data-search-open]{justify-content:center;min-width:44px;padding:0}
   .top [data-search-open] .icon{width:20px;height:20px}
   .brand .bar+span{font-size:12px;font-weight:500;letter-spacing:.01em}
+}
+
+/* Small phones: the bar stays one line */
+@media (max-width:379px){
+  .brand img{display:none}
+  .top{gap:0}
 }

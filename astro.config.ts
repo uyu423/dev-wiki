@@ -19,6 +19,7 @@ export default defineConfig({
     // Code is highlighted in rehype-wiki, together with its caption and buttons.
     syntaxHighlight: false,
     processor: wikiMarkdown({
+      origin: siteConfig.origin,
       base: siteConfig.base,
       postsDir: path.resolve(root, process.env.POSTS_DIR || './src/content/posts'),
       publicDir: path.join(root, 'public'),

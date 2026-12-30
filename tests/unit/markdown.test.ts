@@ -7,7 +7,7 @@ import { wikiMarkdown } from '../../src/markdown/processor.ts';
 import type { RenderInfo } from '../../src/markdown/rehype-wiki.ts';
 
 const postsDir = path.resolve('some/posts');
-const { options } = wikiMarkdown({ base: '/dev-wiki', postsDir, publicDir: path.resolve('public') });
+const { options } = wikiMarkdown({ origin: 'https://uyu423.github.io', base: '/dev-wiki', postsDir, publicDir: path.resolve('public') });
 const processor = await createMarkdownProcessor({ ...options, syntaxHighlight: false } as Parameters<typeof createMarkdownProcessor>[0]);
 
 async function render(markdown: string, lang = 'ko') {
@@ -24,6 +24,14 @@ describe('markdown', () => {
     assert.match(html, /href="https:\/\/x\.dev\/"/);
     assert.match(html, /href="\/dev-wiki\/ko\/raw"/);
     assert.match(html, /src="\/dev-wiki\/logo-mark\.svg"/);
+  });
+  it('opens other hosts in a new window, but not the wiki, mail and anchors', async () => {
+    const isNew = async (address: string) => /target="_blank" rel="noopener"/.test((await render(`[a](${address})`)).html);
+    for (const address of ['https://x.dev/', 'http://x.dev', '//x.dev/a', 'https://tools.yowu.dev']) assert.equal(await isNew(address), true, address);
+    for (const address of ['/ko/a', '#a', 'mailto:me@yowu.dev', 'https://uyu423.github.io/dev-wiki/ko/a', 'https://wiki.yowu.dev/ko/a']) {
+      assert.equal(await isNew(address), false, address);
+    }
+    assert.match((await render('<a href="https://x.dev">raw</a>')).html, /target="_blank"/);
   });
   it('gives images their size and keeps the ratio when only the width is set', async () => {
     const { html } = await render('![logo](/logo-mark.svg)\n\n<img src="/logo-mark.svg" width="50">');

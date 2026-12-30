@@ -153,6 +153,7 @@ Object.assign(tests, {
     assert.equal(Math.round(title.left), Math.round(text.left));
     assert.ok(text.width >= 560 && text.width <= 700, `text ${text.width}px`);
     assert.ok(side.width <= text.width * 0.42, `contents ${side.width}px beside ${text.width}px`);
+    assert.ok(side.left >= text.right + 24, 'the contents are on the right');
     await Promise.all([page.waitForNavigation(), page.click('.path li:first-child a')]);
     assert.ok(page.url().endsWith('/ko/dev'));
   },
@@ -193,6 +194,77 @@ Object.assign(tests, {
     await page.waitForSelector('.side-btn.away');
     await page.evaluate(() => scrollTo({ top: 700, behavior: 'instant' }));
     await page.waitForSelector('.side-btn:not(.away)');
+  },
+  async 'links of the author are once on a page, beside the name of the site'(open) {
+    for (const address of ['/', POST]) {
+      for (const width of [1440, 1000, 900, 390, 360]) {
+        const page = await open(address, { width });
+        const seen = () => page.$$eval('a[href="https://github.com/uyu423"]', (a) => a.filter((x) => x.checkVisibility()).length);
+        assert.equal(await page.$eval('.top', (t) => t.getBoundingClientRect().height) <= 80, true, `top bar in one line at ${width}px`);
+        if (width <= 900) {
+          assert.equal(await seen(), 0);
+          await page.click('.profile-menu summary');
+          const box = await page.$eval('.profile-menu ul', (u) => u.getBoundingClientRect().toJSON() as DOMRect);
+          assert.ok(box.left >= 0 && box.right <= width, `menu from ${box.left} to ${box.right} at ${width}px`);
+        }
+        assert.equal(await seen(), 1, `${address} at ${width}px`);
+        await page.close();
+      }
+    }
+  },
+  async 'links to other hosts open a new window and say so'(open) {
+    for (const address of ['/', POST]) {
+      const page = await open(address);
+      const wrong = await page.$$eval('a[href]', (all) =>
+        all
+          .map((a) => a as HTMLAnchorElement)
+          .filter((a) => a.protocol.startsWith('http') && (a.host !== location.host && a.host !== 'wiki.yowu.dev') !== (a.target === '_blank'))
+          .map((a) => a.href),
+      );
+      assert.deepEqual(wrong, []);
+    }
+    const page = await open(POST);
+    const tree = JSON.stringify(await page.accessibility.snapshot({ interestingOnly: false }));
+    const names = [...tree.matchAll(/"name":"([^"]*)",(?:"description":"[^"]*",)?"url":"https?:\/\/(?!127)/g)].map((m) => m[1] ?? '');
+    assert.ok(names.length > 5);
+    assert.deepEqual(names.filter((n) => !n.endsWith('(새 창)')), []);
+  },
+  async 'a post leads to its markdown file on GitHub'(open) {
+    const root = 'https://github.com/uyu423/dev-wiki/blob/main/';
+    for (const address of [POST, POST.replace('/ko/', '/es/'), '/ko/dev/Prometheus']) {
+      const page = await open(address);
+      const href = await page.$eval('.share a', (a) => (a as HTMLAnchorElement).href);
+      assert.equal(href, `${root}src/content/posts${address}.md`);
+    }
+  },
+  async 'sharing: a copied link is confirmed, a failure stays, phones use their own sheet'(open) {
+    const page = await open(POST);
+    const width = () => page.$eval('[data-share=copy]', (b) => b.getBoundingClientRect().width);
+    const label = () => page.$eval('[data-share=copy]', (b) => (b as HTMLElement).innerText.trim());
+    const status = () => page.$eval('.share [role=status]', (s) => [s.textContent, s.classList.contains('sr')]);
+    await page.evaluate(() => void (navigator.clipboard.writeText = async () => undefined));
+    const before = await width();
+    assert.equal(await label(), '링크 복사');
+    await page.click('[data-share=copy]');
+    assert.equal(await label(), '복사됨');
+    assert.equal(await width(), before);
+    assert.deepEqual(await status(), ['링크를 복사했습니다', true]);
+    await wait(3200);
+    assert.equal(await label(), '링크 복사');
+    await page.evaluate(() => void (navigator.clipboard.writeText = async () => Promise.reject(new Error('no'))));
+    await page.click('[data-share=copy]');
+    await wait(3200);
+    assert.deepEqual((await status())[1], false);
+    const shown = (p: Page) => p.$$eval('[data-share]', (b) => b.filter((x) => x.checkVisibility()).map((x) => (x as HTMLElement).dataset.share));
+    assert.deepEqual(await shown(page), ['copy', 'x', 'linkedin']);
+    const phone = await open('/', { width: 390, touch: true });
+    await phone.evaluateOnNewDocument(() => {
+      navigator.share = async (data) => void (document.body.dataset.shared = data?.url ?? '');
+    });
+    await phone.goto(server.url + POST, { waitUntil: 'load' });
+    assert.deepEqual(await shown(phone), ['copy', 'native']);
+    await phone.tap('[data-share=native]');
+    assert.equal(await phone.evaluate(() => document.body.dataset.shared), phone.url());
   },
   async 'code, wrap and link buttons'(open) {
     const page = await open(POST, { width: 390 });
@@ -318,7 +390,8 @@ function checkFiles(dir: string, base: string, origin: string, isProduction: boo
       if (base && !url.pathname.startsWith(`${base}/`)) bad.add(`${name}: outside the base: ${value}`);
       else if (!resolveFile(dir, url.pathname.slice(base.length))) bad.add(`${name}: missing: ${value}`);
     }
-    if (!base && html.includes('/dev-wiki/')) bad.add(`${name}: hardcoded base`);
+    // The repository on GitHub has the same name as the base
+    if (!base && html.replaceAll('github.com/uyu423/dev-wiki/', '').includes('/dev-wiki/')) bad.add(`${name}: hardcoded base`);
     if (html.includes('content="noindex"') !== (!isProduction || name === '404.html')) bad.add(`${name}: noindex`);
     if ((html.match(/<h1[\s>]/g)?.length ?? 0) > 1) bad.add(`${name}: several h1`);
   }

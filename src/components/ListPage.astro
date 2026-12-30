@@ -14,7 +14,6 @@ import Header from './Header.astro';
 import Icon from './Icon.astro';
 import Pager from './Pager.astro';
 import PostRow from './PostRow.astro';
-import ProfileLinks from './ProfileLinks.astro';
 import SubCategories from './SubCategories.astro';
 import TopCategories from './TopCategories.astro';
 
@@ -96,7 +95,6 @@ const hasSubs = folder !== '' && index.subfolders(lang, category ?? '').length >
           </div>
         )
       }
-      <ProfileLinks lang={lang} compact />
     </nav>
     <div class="list" id="_list" tabindex="-1">
       {list.items.map((post) => <PostRow post={post} lang={lang} />)}

@@ -28,3 +28,21 @@ export function withBase(path: string, base: string): string {
   if (path === base || path.startsWith(`${base}/`)) return path;
   return base + path;
 }
+
+/** The markdown file of a post in the repository. GitHub shows it rendered, with its history and an edit button. */
+export const sourceUrl = (lang: Lang, path: string): string =>
+  `https://github.com/uyu423/dev-wiki/blob/main/src/content/posts/${lang}/${encodePath(path)}.md`;
+
+/** The wiki under its final name. Posts link to it in full, also while the site is served from another host. */
+const OWN_HOST = 'wiki.yowu.dev';
+
+/** True for a web address on another host than the wiki. Those open in a new window; mail, anchors and paths do not. */
+export function isExternal(address: string, origin: string): boolean {
+  if (!/^(?:https?:)?\/\//i.test(address)) return false;
+  try {
+    const { host } = new URL(address, origin);
+    return host !== new URL(origin).host && host !== OWN_HOST;
+  } catch {
+    return false;
+  }
+}

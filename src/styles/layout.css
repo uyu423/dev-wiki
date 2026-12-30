@@ -6,28 +6,28 @@ body{font-size:17px;line-height:1.75;letter-spacing:-.008em}
 
 /* ---- Top bar ---- */
 .top{display:flex;align-items:center;gap:4px;min-height:72px}
-.brand{display:inline-flex;align-items:center;gap:11px;margin-right:auto;min-height:44px;font-weight:700;font-size:17px;line-height:1.25;text-decoration:none}
+.brand{display:inline-flex;align-items:center;gap:11px;margin-right:6px;min-height:44px;font-weight:700;font-size:17px;line-height:1.25;text-decoration:none}
 .brand img{width:40px;height:40px;flex:none}
 .brand .name{display:flex;align-items:baseline;gap:9px;white-space:nowrap}
 .brand .bar{color:var(--muted);font-weight:400}
 .tool{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;font-size:15px;border-radius:var(--r)}
 .tool .icon{width:18px;height:18px}
-.tool:hover,.langs a:hover{background:color-mix(in oklch,var(--ink) 8%,transparent)}
+.tool:hover,.drop a:hover{background:color-mix(in oklch,var(--ink) 8%,transparent)}
 .side-btn,.to-light,[data-theme=dark] .to-dark{display:none}
 [data-theme=dark] .to-light{display:inline}
 .icon-only{justify-content:center;min-width:44px;padding:0}
 .icon-only .icon{display:block;width:20px;height:20px}
-.langs{position:relative}
-.langs summary{list-style:none;cursor:pointer;white-space:nowrap}
-.langs summary::-webkit-details-marker{display:none}
-.langs summary .icon:last-child{width:12px;height:12px;transform:rotate(90deg)}
-.langs[open] summary{background:color-mix(in oklch,var(--ink) 8%,transparent)}
-.langs[open] summary .icon:last-child{transform:rotate(-90deg)}
-.langs ul{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:168px;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-block)}
-.langs a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:0 12px;font-size:15px;text-decoration:none;border-radius:var(--r);white-space:nowrap}
-.langs a .icon{width:16px;height:16px}
-.langs [aria-current]{font-weight:700}
-.langs a:focus-visible{outline-offset:-3px}
+.drop{position:relative}
+.drop summary{list-style:none;cursor:pointer;white-space:nowrap}
+.drop summary::-webkit-details-marker{display:none}
+.drop summary .icon:last-child{width:12px;height:12px;transform:rotate(90deg)}
+.drop[open] summary{background:color-mix(in oklch,var(--ink) 8%,transparent)}
+.drop[open] summary .icon:last-child{transform:rotate(-90deg)}
+.drop ul{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:168px;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-block)}
+.drop a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:0 12px;font-size:15px;text-decoration:none;border-radius:var(--r);white-space:nowrap}
+.drop a .icon{width:16px;height:16px}
+.drop [aria-current]{font-weight:700}
+.drop a:focus-visible{outline-offset:-3px}
 
 /* ---- Titles, tags, foot ---- */
 h1{font-weight:700;font-size:clamp(27px,2.9vw,38px);line-height:1.34;letter-spacing:-.034em}

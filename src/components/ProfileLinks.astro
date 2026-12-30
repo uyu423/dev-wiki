@@ -6,11 +6,9 @@ import Icon from './Icon.astro';
 
 export interface Props {
   lang: Lang;
-  /** Icons only, for the side of the home page */
-  compact?: boolean;
 }
 
-const { lang, compact = false } = Astro.props;
+const { lang } = Astro.props;
 const ui = UI[lang];
 const links = [
   { url: PROFILE_URLS.github, name: 'GitHub', icon: 'github' },
@@ -19,22 +17,35 @@ const links = [
   { url: PROFILE_URLS.facebook, name: 'Facebook', icon: 'facebook' },
   { url: PROFILE_URLS.mail, name: ui.mail, icon: 'mail' },
 ] as const;
+// The mail program opens by itself, all other addresses in a new window
+const opens = (url: string) => (url.startsWith('mailto:') ? {} : { target: '_blank', rel: 'me noopener' });
+const spoken = (url: string, name: string) => (url.startsWith('mailto:') ? name : `${name} (${ui.newWindow})`);
 ---
 
-<ul class:list={['plain', 'profile', compact ? 'compact' : 'full']} aria-label={ui.author}>
+{/* The only place with these links: icons beside the name of the site, one menu where they have no room */}
+<ul class="plain profile no-print" aria-label={ui.profile}>
   {
     links.map(({ url, name, icon }) => (
       <li>
-        <a
-          href={url}
-          rel={url.startsWith('mailto:') ? undefined : 'me'}
-          aria-label={compact ? name : undefined}
-          title={compact ? name : undefined}
-        >
+        <a href={url} {...opens(url)} aria-label={spoken(url, name)} title={name}>
           <Icon name={icon} />
-          {!compact && <span>{name}</span>}
         </a>
       </li>
     ))
   }
 </ul>
+<details class="drop profile-menu no-print" data-menu>
+  <summary class="tool icon-only"><Icon name="person" /><span class="sr">{ui.profile}</span></summary>
+  <ul class="plain">
+    {
+      links.map(({ url, name, icon }) => (
+        <li>
+          <a href={url} {...opens(url)} aria-label={spoken(url, name)}>
+            {name}
+            <Icon name={icon} />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>

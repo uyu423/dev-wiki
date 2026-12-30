@@ -16,7 +16,7 @@ const copyText = async (text: string): Promise<boolean> => {
   }
 };
 
-// ---- Copy code, share ----
+// ---- Copy code ----
 for (const button of $$('.md .copy')) {
   button.addEventListener('click', async () => {
     const lines = $$('.line', button.closest('.code') ?? document).map((line) => line.textContent);
@@ -24,23 +24,40 @@ for (const button of $$('.md .copy')) {
     setTimeout(() => (button.textContent = strings.copy), 1600);
   });
 }
-for (const button of $$('[data-share]')) {
-  button.addEventListener('click', async () => {
-    const address = location.href.split('#')[0] ?? '';
-    const url = encodeURIComponent(address);
-    if (button.dataset.share === 'copy') {
-      const toast = $('.share .toast');
-      const ok = await copyText(address);
-      if (toast) toast.textContent = ok ? strings.linkCopied : strings.linkFailed;
-      return;
+
+// ---- Share ----
+const shareGroup = $('.share');
+const shareStatus = $('.share [role=status]');
+const address = (): string => location.href.split('#')[0] ?? '';
+const title = (): string => $('h1')?.textContent.trim() ?? '';
+let copiedTimer = 0;
+const shareBy: Record<string, () => unknown> = {
+  copy: async () => {
+    const isCopied = await copyText(address());
+    const button = $('[data-share=copy]');
+    clearTimeout(copiedTimer);
+    button?.classList.toggle('ok', isCopied);
+    if (shareStatus) {
+      // A failure is shown and stays, because the reader has to do something
+      shareStatus.classList.toggle('sr', isCopied);
+      shareStatus.textContent = isCopied ? strings.linkCopied : strings.linkFailed;
     }
-    const title = encodeURIComponent($('h1')?.textContent.trim() ?? '');
-    const target =
-      button.dataset.share === 'x'
-        ? `https://x.com/intent/post?text=${title}&url=${url}`
-        : `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
-    open(target, '_blank', 'noopener');
-  });
+    copiedTimer = window.setTimeout(() => {
+      button?.classList.remove('ok');
+      if (isCopied && shareStatus) shareStatus.textContent = '';
+    }, 3000);
+  },
+  // Rejected when the reader closes the sheet
+  native: () => navigator.share({ title: title(), url: address() }).catch(() => undefined),
+  x: () => open(`https://x.com/intent/post?text=${encodeURIComponent(title())}&url=${encodeURIComponent(address())}`, '_blank', 'noopener'),
+  linkedin: () => open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(address())}`, '_blank', 'noopener'),
+};
+for (const button of $$('[data-share]')) button.addEventListener('click', () => void shareBy[button.dataset.share ?? '']?.());
+// On phones and tablets the sheet of the system knows the apps of the reader. It replaces the two sites.
+if ('share' in navigator && matchMedia('(pointer:coarse)').matches) {
+  for (const button of $$('[data-share]', shareGroup ?? document)) {
+    if (button.dataset.share !== 'copy') button.hidden = button.dataset.share !== 'native';
+  }
 }
 
 // ---- Table of contents panel on narrow screens ----

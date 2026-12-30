@@ -71,6 +71,12 @@ export interface Ui {
   dark: string;
   light: string;
   // profile
+  profile: string;
+  /** Said after the name of a link that opens a new window. src/styles/base.css has it for links in posts */
+  newWindow: string;
+  /** The markdown file of a post on GitHub: short on the page, in full for the tooltip and a screen reader */
+  source: string;
+  sourceOnGitHub: string;
   resume: string;
   mail: string;
   // 404
@@ -135,6 +141,10 @@ export const UI: Record<Lang, Ui> = {
     footnotes: '각주',
     footnoteBack: '본문으로 돌아가기',
     alerts: { note: '참고', tip: '팁', important: '중요', warning: '주의', caution: '경고' },
+    profile: '글쓴이 링크',
+    newWindow: '새 창',
+    source: '원본',
+    sourceOnGitHub: 'GitHub에서 원본 마크다운 보기',
     share: '공유',
     copyLink: '링크 복사',
     shareX: 'X에 공유',
@@ -202,6 +212,10 @@ export const UI: Record<Lang, Ui> = {
     footnotes: 'Footnotes',
     footnoteBack: 'Back to text',
     alerts: { note: 'Note', tip: 'Tip', important: 'Important', warning: 'Warning', caution: 'Caution' },
+    profile: 'Author links',
+    newWindow: 'new window',
+    source: 'Source',
+    sourceOnGitHub: 'View the markdown source on GitHub',
     share: 'Share',
     copyLink: 'Copy link',
     shareX: 'Share on X',
@@ -269,6 +283,10 @@ export const UI: Record<Lang, Ui> = {
     footnotes: '脚注',
     footnoteBack: '本文に戻る',
     alerts: { note: '参考', tip: 'ヒント', important: '重要', warning: '注意', caution: '警告' },
+    profile: '著者のリンク',
+    newWindow: '新しいウィンドウ',
+    source: '原文',
+    sourceOnGitHub: 'GitHubで原文のMarkdownを見る',
     share: '共有',
     copyLink: 'リンクをコピー',
     shareX: 'X で共有',
@@ -336,6 +354,10 @@ export const UI: Record<Lang, Ui> = {
     footnotes: '脚注',
     footnoteBack: '返回正文',
     alerts: { note: '说明', tip: '提示', important: '重要', warning: '注意', caution: '警告' },
+    profile: '作者链接',
+    newWindow: '新窗口',
+    source: '源文件',
+    sourceOnGitHub: '在 GitHub 查看 Markdown 源文件',
     share: '分享',
     copyLink: '复制链接',
     shareX: '分享到 X',
@@ -403,6 +425,10 @@ export const UI: Record<Lang, Ui> = {
     footnotes: 'Notas',
     footnoteBack: 'Volver al texto',
     alerts: { note: 'Nota', tip: 'Consejo', important: 'Importante', warning: 'Advertencia', caution: 'Precaución' },
+    profile: 'Enlaces del autor',
+    newWindow: 'ventana nueva',
+    source: 'Fuente',
+    sourceOnGitHub: 'Ver el Markdown original en GitHub',
     share: 'Compartir',
     copyLink: 'Copiar enlace',
     shareX: 'Compartir en X',
