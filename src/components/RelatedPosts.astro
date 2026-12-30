@@ -1,0 +1,34 @@
+---
+// At the end of a post: the posts that link to it, and similar ones.
+import { UI } from '../i18n/ui.ts';
+import { getRelated, href } from '../lib/content.ts';
+import type { Post } from '../lib/site-index.ts';
+import { postPath } from '../lib/urls.ts';
+
+export interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const ui = UI[post.lang];
+const { backlinks, related } = (await getRelated()).of(post);
+const lists = [
+  { title: ui.backlinks, posts: backlinks },
+  { title: ui.related, posts: related },
+].filter((list) => list.posts.length > 0);
+---
+
+{
+  lists.map(({ title, posts }) => (
+    <Fragment>
+      <h2>{title}</h2>
+      <ul class="plain series">
+        {posts.map((p) => (
+          <li>
+            <a href={href(postPath(p.lang, p.path))}>{p.title}</a>
+          </li>
+        ))}
+      </ul>
+    </Fragment>
+  ))
+}

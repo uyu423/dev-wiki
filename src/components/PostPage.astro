@@ -16,6 +16,7 @@ import Header from './Header.astro';
 import Icon from './Icon.astro';
 import Pager from './Pager.astro';
 import PostRow from './PostRow.astro';
+import RelatedPosts from './RelatedPosts.astro';
 import SubCategories from './SubCategories.astro';
 import TopCategories from './TopCategories.astro';
 
@@ -44,6 +45,17 @@ const part = series.indexOf(post) + 1;
 const description = post.description || cutText(firstText, 155, lang) || post.title;
 const category = place.split('/')[0] || undefined;
 const hasSubs = category !== undefined && index.subfolders(lang, category).length > 0;
+// Read by scripts/search-index.ts: only a page with `data-pagefind-body` gets into the search.
+// The date is a filter, because words in the metadata are searched: `2022` would find every post of that year.
+const searchData = {
+  'data-pagefind-body': true,
+  'data-pagefind-meta': 'tags[data-tags], topic[data-topic]',
+  'data-pagefind-filter': 'category[data-category], date[data-date]',
+  'data-tags': post.tags.join(' '),
+  'data-topic': ancestry(place).map(categoryName).join(' / '),
+  'data-date': post.createdAt.toISOString(),
+  'data-category': category,
+};
 const strings = {
   copy: ui.copy,
   copyOk: ui.copyOk,
@@ -104,8 +116,8 @@ export type PostStrings = typeof strings;
               </nav>
             )
           }
-          <h1>{post.title}</h1>
-          {post.description && <p class="sub">{post.description}</p>}
+          <h1 data-pagefind-meta="title">{post.title}</h1>
+          {post.description && <p class="sub" data-pagefind-meta="subtitle">{post.description}</p>}
           <dl class="facts">
             <div>
               <dt>{ui.published}</dt>
@@ -139,7 +151,7 @@ export type PostStrings = typeof strings;
               <ul class="plain tags" aria-label={ui.tags}>
                 {post.tags.map((tag) => (
                   <li>
-                    <a href={href(tagPath(lang, tag))}>#{tag}</a>
+                    <a href={href(tagPath(lang, tag))} data-pagefind-filter={`tag:${tag}`}>#{tag}</a>
                   </li>
                 ))}
               </ul>
@@ -167,7 +179,7 @@ export type PostStrings = typeof strings;
         }
       </aside>
       <div class="col">
-        <article class="md" id="_content" tabindex="-1"><Content /></article>
+        <article class="md" id="_content" tabindex="-1" {...searchData}><Content /></article>
         {
           below.total > 0 && (
             <section class="below">
@@ -205,6 +217,7 @@ export type PostStrings = typeof strings;
               </Fragment>
             )
           }
+          <RelatedPosts post={post} />
         </footer>
       </div>
     </div>

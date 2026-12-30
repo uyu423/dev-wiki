@@ -34,6 +34,22 @@ export interface Ui {
   seriesPart: string;
   toc: string;
   close: string;
+  backlinks: string;
+  related: string;
+  // search
+  search: string;
+  searchPosts: string;
+  searchRecent: string;
+  searchFound: string;
+  searchNone: string;
+  /** Nothing contains $1, these are the results for $2 */
+  searchInstead: string;
+  /** Before a suggested word */
+  searchMaybe: string;
+  searchMore: string;
+  searchInKorean: string;
+  searchLoading: string;
+  searchError: string;
   // markdown
   copy: string;
   copyOk: string;
@@ -98,6 +114,19 @@ export const UI: Record<Lang, Ui> = {
     seriesPart: '$2편 중 $1편',
     toc: '목차',
     close: '닫기',
+    backlinks: '이 글을 링크한 글',
+    related: '관련 글',
+    search: '검색',
+    searchPosts: '글 검색',
+    searchRecent: '최근 글',
+    searchFound: '글 $편',
+    searchNone: '‘$’을(를) 찾지 못했습니다. 검색어를 줄이거나 바꿔 보세요.',
+    searchInstead: '‘$1’이(가) 있는 글이 없어 ‘$2’의 결과를 보여 줍니다.',
+    searchMaybe: '이 말을 찾으셨나요?',
+    searchMore: '더 보기 ($)',
+    searchInKorean: '한국어 글',
+    searchLoading: '검색 색인을 불러오고 있습니다.',
+    searchError: '검색 색인을 불러오지 못했습니다. 페이지를 새로고침하세요.',
     copy: '복사',
     copyOk: '복사됨',
     copyFailed: '복사 실패',
@@ -153,6 +182,19 @@ export const UI: Record<Lang, Ui> = {
     seriesPart: 'Part $1 of $2',
     toc: 'Contents',
     close: 'Close',
+    backlinks: 'Posts that link here',
+    related: 'Related posts',
+    search: 'Search',
+    searchPosts: 'Search posts',
+    searchRecent: 'Recent posts',
+    searchFound: 'Posts found: $',
+    searchNone: 'Nothing matches “$”. Try fewer or different words.',
+    searchInstead: 'No post contains “$1”. Showing results for “$2”.',
+    searchMaybe: 'Did you mean',
+    searchMore: 'Show more ($)',
+    searchInKorean: 'In Korean',
+    searchLoading: 'Loading the search index.',
+    searchError: 'The search index did not load. Refresh the page.',
     copy: 'Copy',
     copyOk: 'Copied',
     copyFailed: 'Failed',
@@ -208,6 +250,19 @@ export const UI: Record<Lang, Ui> = {
     seriesPart: '全$2回の第$1回',
     toc: '目次',
     close: '閉じる',
+    backlinks: 'この記事にリンクしている記事',
+    related: '関連記事',
+    search: '検索',
+    searchPosts: '記事を検索',
+    searchRecent: '最近の記事',
+    searchFound: '記事 $件',
+    searchNone: '「$」に一致する記事はありません。語を減らすか、別の語で検索してください。',
+    searchInstead: '「$1」を含む記事がないため、「$2」の結果を表示しています。',
+    searchMaybe: 'もしかして',
+    searchMore: 'もっと見る ($)',
+    searchInKorean: '韓国語の記事',
+    searchLoading: '検索インデックスを読み込んでいます。',
+    searchError: '検索インデックスを読み込めませんでした。ページを再読み込みしてください。',
     copy: 'コピー',
     copyOk: 'コピー済み',
     copyFailed: '失敗',
@@ -263,6 +318,19 @@ export const UI: Record<Lang, Ui> = {
     seriesPart: '共$2篇，第$1篇',
     toc: '目录',
     close: '关闭',
+    backlinks: '链接到本文的文章',
+    related: '相关文章',
+    search: '搜索',
+    searchPosts: '搜索文章',
+    searchRecent: '最近的文章',
+    searchFound: '$篇文章',
+    searchNone: '没有与“$”匹配的文章。请减少关键词或换一个词。',
+    searchInstead: '没有包含“$1”的文章，显示“$2”的结果。',
+    searchMaybe: '您要找的是不是',
+    searchMore: '显示更多 ($)',
+    searchInKorean: '韩语文章',
+    searchLoading: '正在加载搜索索引。',
+    searchError: '搜索索引加载失败，请刷新页面。',
     copy: '复制',
     copyOk: '已复制',
     copyFailed: '复制失败',
@@ -318,6 +386,19 @@ export const UI: Record<Lang, Ui> = {
     seriesPart: 'Parte $1 de $2',
     toc: 'Contenido',
     close: 'Cerrar',
+    backlinks: 'Artículos que enlazan aquí',
+    related: 'Artículos relacionados',
+    search: 'Buscar',
+    searchPosts: 'Buscar artículos',
+    searchRecent: 'Artículos recientes',
+    searchFound: 'Artículos encontrados: $',
+    searchNone: 'No hay resultados para «$». Prueba con menos palabras u otras distintas.',
+    searchInstead: 'Ningún artículo contiene «$1». Se muestran los resultados de «$2».',
+    searchMaybe: 'Quizás quisiste decir',
+    searchMore: 'Mostrar más ($)',
+    searchInKorean: 'En coreano',
+    searchLoading: 'Cargando el índice de búsqueda.',
+    searchError: 'No se pudo cargar el índice de búsqueda. Recarga la página.',
     copy: 'Copiar',
     copyOk: 'Copiado',
     copyFailed: 'Error',
