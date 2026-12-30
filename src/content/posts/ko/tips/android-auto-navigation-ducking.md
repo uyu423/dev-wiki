@@ -27,7 +27,7 @@ Android 8.0(Oreo)부터 앱이 `AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK` 타입으로
 
 네비 앱이 안내 음성마다 포커스를 요청한다 (`req=3` = `GAIN_TRANSIENT_MAY_DUCK`):
 
-```
+```text
 07-13 22:28:57:337 requestAudioFocus() from uid/pid 10399/10098
   AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH
   callingPack=com.nhn.android.nmap req=3 flags=0x0
@@ -35,7 +35,7 @@ Android 8.0(Oreo)부터 앱이 `AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK` 타입으로
 
 프레임워크가 음악 플레이어를 볼륨 1.0 → 0.2로 덕킹하고, 안내가 끝나면 복귀시킨다:
 
-```
+```text
 07-13 22:28:57:338 ducking player piid:20199 (com.apple.android.music)
   usage=USAGE_MEDIA ... VolumeShaper.Configuration{ mDurationMs=500.0, mVolumes[]=[1.0, 0.2] }
 07-13 22:29:04:133 unducking piid:20199

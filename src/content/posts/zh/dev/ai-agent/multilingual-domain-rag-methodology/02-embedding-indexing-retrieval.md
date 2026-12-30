@@ -74,7 +74,7 @@ def tokenize_en(text: str) -> list[str]:
 
 JSONL（JSON Lines）是一种每行存储一个 JSON 对象的格式，并且可以逐行流式传输，而无需将整个对象加载到内存中，使其适合处理大量块数据。常规 JSON 数组 (`[{...}, {...}]`) 需要解析整个文件，但 JSONL 可以自由地仅读取特定行或将它们附加到末尾。
 
-```
+```text
 data/
 ├── chunks.jsonl           # 원본 청크 (chunk_id, source, page, lang, text)
 ├── chunks_meta.jsonl      # 검색 결과 반환용 메타+텍스트
@@ -92,7 +92,7 @@ data/
 
 ### 7.1 两阶段搜索管道
 
-```
+```text
            쿼리: "갑목 인월 용신 조후"
                      │
           ┌──────────┼──────────┐
@@ -170,7 +170,7 @@ _KOREAN_TO_HANJA = {
 ```
 
 **查询处理流程：**
-```
+```text
 입력 쿼리: "갑목 인월 용신"
     ↓ Kiwi 토큰화
 토큰: ["갑목", "인", "월", "용신"]

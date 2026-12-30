@@ -129,7 +129,7 @@ En el segundo 240, cuando la aplicación renuncia al registro, en el servidor qu
 
 ### Contar los dos números por separado
 
-```
+```text
 서버로 간 전송 최대          = 애플리케이션 실행 수 × 2
 엔진에서 겹쳐 도는 사본 최대 = 애플리케이션 실행 수
 ```
@@ -172,7 +172,7 @@ CSOT (Client-Side Operation Timeout, `timeoutMS`) del driver Java es un límite 
 1. Dejar un intervalo entre los reintentos de la aplicación. Un `FixedBackOff` con intervalo 0 apila copias de inmediato. Aumentar el intervalo con `ExponentialBackOffWithMaxRetries` y, si hay muchos consumidores, añadir jitter (variación aleatoria). Aunque haya intervalo, si el servidor está detenido las copias se acumulan. El intervalo frena la velocidad de acumulación y da tiempo al servidor para recuperarse.
 2. Poner `maxTimeMS` por debajo del timeout de socket. Por ejemplo, `maxTimeMS` de 20 segundos y `socketTimeoutMS` de 30 segundos. Si el servidor se detiene primero, no hay reenvío del driver.
 3. Hacer que la suma de la espera de reintentos y el tiempo de procesamiento no supere `max.poll.interval.ms` (valor por defecto de Kafka: 300000ms). Si lo supera, el consumidor sale del grupo y [falla el commit de offsets (coreano)](/ko/dev/Kafka/kafka-consumer-group-offset-commit-error-reasons-and-solutions). El BackOffHandler por defecto de Spring Kafka duerme el hilo del consumidor durante la espera. La fórmula de referencia, con margen, es la siguiente.
-   ```
+   ```text
    max.poll.records × (한 번 실행 최대 시간 × 실행 수 + 대기 합) < max.poll.interval.ms
    ```
    El tiempo máximo de una ejecución se toma como timeout de socket × 2. En el ejemplo anterior, un registro consume 240 segundos en 4 ejecuciones.

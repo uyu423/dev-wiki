@@ -131,7 +131,7 @@ npx cc-safe ~/projects
 
 Risk patterns it detects:
 
-```
+```text
 sudo, rm -rf, chmod 777
 curl | sh, wget | bash
 git reset --hard, git push --force

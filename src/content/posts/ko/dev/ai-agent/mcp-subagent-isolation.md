@@ -263,7 +263,7 @@ GitHub PR을 서브에이전트로 조회하여 메인 컨텍스트를 절약한
 
 ```
 /acme-github:pr <owner/repo> &lt;pr-number> [query]
-```
+```text
 
 ## How It Works
 

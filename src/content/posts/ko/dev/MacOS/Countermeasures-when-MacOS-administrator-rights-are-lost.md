@@ -19,7 +19,7 @@ tags: ["macos"]
     /sbin/mounrt -uw /
     ```
 - `/etc/sudoers 에 sudo 권한을 줄 사용자 추가
-  ```
+  ```text
   # root and users in group wheel can run anything on any machine as any user
   root		ALL = (ALL) ALL
   %admin		ALL = (ALL) ALL

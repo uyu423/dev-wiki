@@ -20,6 +20,6 @@ tags: ["terminal","chrome","jira"]
   ```bash
   jy 1234
   ```
-  ```
+  ```sh
   js hello\ world
   ```

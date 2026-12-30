@@ -263,7 +263,7 @@ Look up a GitHub PR via a subagent to save the main context window.
 
 ```
 /acme-github:pr <owner/repo> &lt;pr-number> [query]
-```
+```text
 
 ## How It Works
 

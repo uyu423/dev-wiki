@@ -23,7 +23,7 @@ ORDER BY id DESC
 LIMIT 10;
 ```
 
-```
+```text
 id   select_type   table   partitions   type    possible_keys   key    key_len   ref   rows    filtered   Extra
 1    SIMPLE        users   (NULL)       range   age_index       age    4         NULL  10000   10.00      Using where; Using index; Backward index scan
 

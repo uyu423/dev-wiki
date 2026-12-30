@@ -55,7 +55,7 @@ claude --dangerously-skip-permissions
 
 A workflow where your local main Claude uses tmux to direct a "worker" Claude inside the container and collect results:
 
-```
+```text
 # main Claude:
 # 1. starts container via docker run
 # 2. creates a tmux session
@@ -86,7 +86,7 @@ Example sandbox setup:
 
 > /sandbox
 
-```
+```text
 # Claude asks:
 "Which commands should be auto-approved?"
 
@@ -97,7 +97,7 @@ Example sandbox setup:
 
 Wildcard support:
 
-```
+```text
 > "Auto-approve all MCP tools matching mcp__server__*"
 ```
 

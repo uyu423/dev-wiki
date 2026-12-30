@@ -15,7 +15,7 @@ The upper quality limit of RAG is determined by the quality of the corpus.无论
 
 ### 4.2 本项目的三层数据源
 
-```
+```text
 books/
 ├── 0. 자체 정리/           ← 가장 고품질: 1차 수집 → AI 재분류 → 주제별 MD
 │   ├── 01_음양론/
@@ -34,7 +34,7 @@ books/
 为本项目收集在线材料时执行的规则：
 
 **1.所需来源：**
-```
+```text
 모든 파일에 `출처: URL` 또는 `https://` 포함 필수.
 없으면 자동 삭제:
   grep -cE '(https?://|출처:)' "$f" → 0이면 rm
@@ -71,7 +71,7 @@ books/
 | 冗余管理 | dedup.py 余弦相似度 | 文档版本控制+以前版本的存档 |
 
 **数据收集管道示例（Confluence → RAG）：**
-```
+```text
 Confluence API → 페이지 추출
   → HTML → Markdown 변환 (pandoc / html2text)
   → 메타데이터 추출 (제목, 스페이스, 라벨, 최종수정일)
@@ -129,7 +129,7 @@ Confluence API → 페이지 추출
 
 它只是不会截断每 512 个字符。 **尊重语义单元的分层分区**：
 
-```
+```text
 Level 1: --- 구분선으로 섹션 분리 (atomic boundary, 절대 넘지 않음)
 Level 2: 빈 줄(\n\n)로 단락 분리
 Level 3: 문장 단위 분할 (단락이 512자 초과 시)

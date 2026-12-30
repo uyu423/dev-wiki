@@ -15,7 +15,7 @@ The upper quality limit of RAG is determined by the quality of the corpus. No ma
 
 ### 4.2 Three tiers of data sources for this project
 
-```
+```text
 books/
 ├── 0. 자체 정리/           ← 가장 고품질: 1차 수집 → AI 재분류 → 주제별 MD
 │   ├── 01_음양론/
@@ -34,7 +34,7 @@ books/
 Rules enforced when collecting online materials for this project:
 
 **1. Source required:**
-```
+```text
 모든 파일에 `출처: URL` 또는 `https://` 포함 필수.
 없으면 자동 삭제:
   grep -cE '(https?://|출처:)' "$f" → 0이면 rm
@@ -71,7 +71,7 @@ The same principle applies when an IT company builds a service plan or knowledge
 | Redundancy Management | dedup.py cosine similarity | Document versioning + archive of previous versions |
 
 **Example of data collection pipeline (Confluence → RAG):**
-```
+```text
 Confluence API → 페이지 추출
   → HTML → Markdown 변환 (pandoc / html2text)
   → 메타데이터 추출 (제목, 스페이스, 라벨, 최종수정일)
@@ -129,7 +129,7 @@ In the process of analyzing this project, a performance loss bug in dense embedd
 
 It simply doesn't truncate every 512 characters. **Hierarchical partitioning that respects semantic units**:
 
-```
+```text
 Level 1: --- 구분선으로 섹션 분리 (atomic boundary, 절대 넘지 않음)
 Level 2: 빈 줄(\n\n)로 단락 분리
 Level 3: 문장 단위 분할 (단락이 512자 초과 시)

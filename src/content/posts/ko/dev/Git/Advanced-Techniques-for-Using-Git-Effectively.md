@@ -14,7 +14,7 @@ Git에서 가장 강력하고 잠재적으로 위험한 기술 중 하나는 Reb
 
 브랜치를 Rebase하려면 다음 명령을 사용하십시오.
 
-```
+```sh
 git rebase <new-base>
 ```
 
@@ -26,7 +26,7 @@ git rebase <new-base>
 
 대화식 리베이스를 시작하려면 다음 명령을 사용하십시오.
 
-```
+```sh
 git rebase -i <new-base>
 ```
 
@@ -38,7 +38,7 @@ git rebase -i <new-base>
 
 커밋을 Cherry-picking하려면 다음 명령을 사용합니다.
 
-```
+```sh
 git cherry-pick <commit-hash>
 ```
 
@@ -50,13 +50,13 @@ Stash는 커밋할 준비가 되지 않은 변경 사항을 임시로 저장할 
 
 변경 사항을 숨기려면 다음 명령을 사용하십시오.
 
-```
+```sh
 git stash save
 ```
 
 숨겨진 변경 사항을 적용하려면 다음 명령을 사용하십시오.
 
-```
+```sh
 git stash apply
 ```
 
@@ -68,7 +68,7 @@ Git reflog는 손실된 커밋 또는 브랜치를 복구하기 위한 강력한
 
 reflog를 보려면 다음 명령을 사용하십시오.
 
-```
+```sh
 git reflog
 ```
 

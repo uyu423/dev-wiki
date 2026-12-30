@@ -13,7 +13,7 @@ Spring WebFlux와 Kotlin 코루틴을 함께 사용하는 프로젝트에서, `C
 프로젝트에서는 각종 코루틴 로직을 `runCatching` 혹은 `try-catch` 로 감싸는 패턴을 많이 사용하고 있었다.\
 그러던 중 일부 API 에서 아래와 같은 에러 로그가 굉장히 많이 사내 로그 플랫폼에 남아 있는 것을 확인했다.
 
-```
+```text
 kotlinx.coroutines.JobCancellationException: MonoCoroutine was cancelled
 ```
 

@@ -12,7 +12,7 @@ Git reflog는 손실된 커밋 또는 브랜치를 복구하기 위한 강력한
 
 Git reflog를 보려면 다음 명령을 사용하십시오.
 
-```
+```sh
 git reflog
 ```
 
@@ -28,13 +28,13 @@ git reflog
 
 이렇게 하려면 먼저 `git reflog` 명령을 사용하여 Git 리포지토리의 기록을 봅니다.
 
-```
+```sh
 git reflog
 ```
 
 그러면 커밋, 병합 및 기타 작업을 포함하여 Git 리포지토리에 대한 모든 변경 사항 목록이 표시됩니다. 손실된 커밋의 해시를 식별하고 이를 사용하여 새 브랜치를 만듭니다.
 
-```
+```sh
 git checkout -b new-branch <commit-hash>
 ```
 

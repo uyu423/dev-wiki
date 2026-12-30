@@ -50,7 +50,7 @@ hashed 샤드키는 필드 값을 해시한 값으로 청크(샤드키 값의 �
 
 mongos는 `src/mongo/s/write_ops/batch_write_op.cpp`의 `BatchWriteOp::targetBatch`에서 하위 묶음을 만든다. 263-292행 주석은 ordered 규칙을 이렇게 적는다.
 
-```
+```cpp
 // Targeting of ordered batches is a bit more complex - to respect the ordering of the
 // batch, we can only send:
 // A) a single targeted batch to one shard endpoint
@@ -107,7 +107,7 @@ hashed 샤드키로 문서가 S개 shard에 고르게, 서로 독립적으로 �
 
 일반식은 다음과 같다.
 
-```
+```text
 기대 왕복 수 = 1 + (n − 1) × (1 − 1/S)
 n = 1,000, S = 5 → 1 + 999 × 0.8 = 800.2
 ```

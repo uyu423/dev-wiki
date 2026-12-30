@@ -27,7 +27,7 @@ Anthropic 워크플로우 패턴으로 보면 “Orchestrator-Workers + Parallel
 
 대량 작업은 보통 다음처럼 단계 의존성이 있습니다.
 
-```
+```text
 (1) 입력 수집/정규화
   ↓
 (2) 워커 병렬 실행

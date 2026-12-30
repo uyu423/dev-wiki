@@ -27,7 +27,7 @@ ykdojo의 커스텀 상태 라인 설정:
 
 ykdojo는 자신의 GitHub 저장소에 status-line.sh 스크립트를 공개했습니다. 이 스크립트는 다음을 표시합니다:
 
-```
+```text
 ~/project (main*) | Tokens: 45k/200k | Opus 4.5 | MCP: 3 active
 ```
 

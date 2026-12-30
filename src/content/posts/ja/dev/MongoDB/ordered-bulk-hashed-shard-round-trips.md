@@ -50,7 +50,7 @@ hashed シャードキーは、フィールド値をハッシュした値でチ�
 
 mongos は `src/mongo/s/write_ops/batch_write_op.cpp` の `BatchWriteOp::targetBatch` で子バッチを作る。263-292行のコメントは ordered のルールをこう記している。
 
-```
+```cpp
 // Targeting of ordered batches is a bit more complex - to respect the ordering of the
 // batch, we can only send:
 // A) a single targeted batch to one shard endpoint
@@ -107,7 +107,7 @@ hashed シャードキーによって文書が S個の shard に均等に、互�
 
 一般式は次のとおりである。
 
-```
+```text
 기대 왕복 수 = 1 + (n − 1) × (1 − 1/S)
 n = 1,000, S = 5 → 1 + 999 × 0.8 = 800.2
 ```

@@ -50,7 +50,7 @@ hashed 分片键按字段值的哈希值划分 chunk（按分片键值范围划�
 
 mongos 在 `src/mongo/s/write_ops/batch_write_op.cpp` 的 `BatchWriteOp::targetBatch` 中生成子批次。第 263-292 行的注释这样描述 ordered 规则。
 
-```
+```cpp
 // Targeting of ordered batches is a bit more complex - to respect the ordering of the
 // batch, we can only send:
 // A) a single targeted batch to one shard endpoint
@@ -107,7 +107,7 @@ ORDERED 的往返次数等于批次被切断的次数加 1。当相邻两条文�
 
 通式如下。
 
-```
+```text
 기대 왕복 수 = 1 + (n − 1) × (1 − 1/S)
 n = 1,000, S = 5 → 1 + 999 × 0.8 = 800.2
 ```

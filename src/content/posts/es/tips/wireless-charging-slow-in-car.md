@@ -49,7 +49,7 @@ Esos números coinciden con los umbrales que lleva el propio móvil.
 adb shell dumpsys thermalservice
 ```
 
-```
+```text
 SKIN  mHotThrottlingThresholds = [38.0, 40.0, 42.0, 45.0, 47.0, 60.0, 90.0]
 BAT   mHotThrottlingThresholds = [NaN, NaN, NaN, NaN, NaN, 55.0, 85.0]
 ```
@@ -182,7 +182,7 @@ Para verlo en vivo, repite ese comando cada pocos segundos en vez de usar stream
 
 Se emite cada 10 segundos bajo la etiqueta `E/BatteryDump`. Separado por comas, base 1 para awk.
 
-```
+```text
 4339,1081,1500,3456,98,372,352,392,372,0,363,386,0,Charging,NO_CHARGING,Normal,Good,PDIC,...
  $1   $2   $3   $4  $5  $6  $7  $8  $9 $10 $11 $12 $13   $14        $15      $16   $17  $18
 ```

@@ -43,7 +43,7 @@ ykdojo는 자신만의 음성 전사 시스템을 만들 때 이 원칙을 적�
 
 ### 시각화: A에서 B로 가는 두 가지 방법
 
-```
+```text
 직접 경로 (실패 확률 높음): A → B
 단계적 경로 (성공 확률 높음): A → A1 → A2 → A3 → B
 ```
@@ -109,7 +109,7 @@ AI와의 협업에서 가장 중요한 자원은 컨텍스트(Context)입니다.
 
 **ykdojo의 실제 프롬프트:**
 
-```
+```text
 Put the rest of the plan in the system-prompt-extraction folder as HANDOFF.md. Explain what you have tried,
 what worked, what didn't work, so that the next agent with fresh context is able to just load that file and nothing
 else to get started on this task and finish it up.

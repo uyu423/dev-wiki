@@ -15,7 +15,7 @@ tags: ["nextjs","troubleshooting","naver-works","line-works","saml","sso"]
 
 ### 症状
 
-```
+```text
 TypeError: signature reference uri not found
   at assertRequired (node-saml/lib/utility.js:10:15)
   at getVerifiedXml (node-saml/lib/xml.js:84:38)
@@ -91,7 +91,7 @@ export async function validateSAMLResponse(body) {
 
 ### 症状
 
-```
+```text
 /auth/callback?SAMLResponse=xVdZk6pKEn... 405 in 728ms
 ```
 
@@ -148,7 +148,7 @@ export async function POST(request: NextRequest) {
 
 SAML認証は成功するが、保護されたページへリダイレクト後、再びログインページに戻る。セッションが維持されない。
 
-```
+```text
 POST /auth/callback → 307 /admin → 307 /auth/login → SAML再リクエスト (無限ループ)
 ```
 
@@ -199,7 +199,7 @@ return response
 
 ### 症状
 
-```
+```text
 TypeError: callbackUrl is required
   at SAML.initialize (node-saml/lib/saml.js:51:38)
 ```
@@ -220,7 +220,7 @@ TypeError: callbackUrl is required
 
 ### 症状
 
-```
+```text
 ⚠ Cross origin request detected from local.your-domain.com to /_next/* resource.
 ```
 
@@ -276,7 +276,7 @@ sudo security add-trusted-cert -d -r trustRoot \
 
 ### Step 3: /etc/hosts
 
-```
+```text
 127.0.0.1 local.your-domain.com
 ```
 

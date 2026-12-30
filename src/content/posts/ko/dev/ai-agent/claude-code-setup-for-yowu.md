@@ -34,7 +34,7 @@ curl -fsSL https://claude.ai/install.sh | bash
 
 Claude Code의 설정은 `~/.claude/` 디렉토리에 모여 있다.
 
-```
+```text
 ~/.claude/
 ├── CLAUDE.md              # 글로벌 지시사항 (모든 프로젝트에 적용)
 ├── settings.json          # CLI 설정 (권한, 플러그인, HUD, Hooks 등)
@@ -173,14 +173,14 @@ Claude Code의 기능을 대폭 확장하는 커뮤니티 플러그인.
 
 Claude Code에서 아래 프롬프트 입력:
 
-```
+```text
 /plugin marketplace add https://github.com/Yeachan-Heo/oh-my-claudecode
 /plugin install oh-my-claudecode
 ```
 
 이후 OMC 셋업:
 
-```
+```text
 /oh-my-claudecode:omc-setup 출력은 한글로 해줘
 ```
 
@@ -199,7 +199,7 @@ Claude Code에서 아래 프롬프트 입력:
 
 #### 자주 쓰는 OMC 슬래시 명령어
 
-```
+```text
 /autopilot        # 아이디어에서 완성 코드까지 자율 실행
 /ralph            # 아키텍트 검증 루프 방식 자율 실행
 /plan             # 전략적 계획 수립
@@ -222,7 +222,7 @@ Claude Code 공식 마켓플레이스에서 설치 가능한 LSP 플러그인으
 | `typescript-lsp@claude-plugins-official` | TypeScript/JavaScript 언어 서버 연동 |
 | `kotlin-lsp@claude-plugins-official` | Kotlin 언어 서버 연동 |
 
-```
+```text
 /plugin install typescript-lsp
 /plugin install kotlin-lsp
 ```
@@ -420,7 +420,7 @@ AI가 사용자의 수동 변경사항을 실수로 덮어쓰는 것을 방지�
 
 글로벌 `~/.claude/CLAUDE.md` 외에 프로젝트별 `.claude/CLAUDE.md`도 작성할 수 있다.
 
-```
+```text
 project-root/
 └── .claude/
     └── CLAUDE.md    # 이 프로젝트에만 적용되는 추가 지침
@@ -439,7 +439,7 @@ project-root/
 ln -s ~/git/ai-prompts-skills ~/.claude/skills
 ```
 
-```
+```text
 ~/.claude/skills/
 ├── wiki-knowledge-manager/    # WikiJS 지식 관리
 ├── frontend-design/           # 프론트엔드 디자인 생성
@@ -462,7 +462,7 @@ ln -s ~/git/ai-prompts-skills ~/.claude/skills
 
 Claude Code 프롬프트에서 `/skill-name` 형태로 호출한다:
 
-```
+```text
 /wiki-knowledge-manager 코루틴 관련 문서 검색해줘
 /frontend-design 랜딩 페이지 만들어줘
 /pdf resume.pdf에서 텍스트 추출해줘

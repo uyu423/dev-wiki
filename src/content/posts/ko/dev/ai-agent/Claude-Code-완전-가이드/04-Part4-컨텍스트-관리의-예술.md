@@ -116,7 +116,7 @@ claude plugin install dx@ykdojo
 
 출력 예시:
 
-```
+```text
 Context Usage: 87,432 / 200,000 tokens (43.7%)
 Breakdown:
 - System Prompt: 10,234 tokens (11.7%)

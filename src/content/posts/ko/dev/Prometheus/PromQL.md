@@ -31,31 +31,31 @@ PromQL의 기본 문법에 대한 간략한 요약입니다.
 
 - `production` 환경의 모든 인스턴스에 대한 `request_latency_seconds` 합계
 
-```
+```text
 sum(request_latency_seconds{env="production"})
 ```
 
 - `app=api` 레이블이 있는 모든 인스턴스에 대해 지난 1시간 동안의 평균 `cpu_utilization`
 
-```
+```text
 avg(cpu_utilization{app="api"}[1h])
 ```
 
 - 24시간 전부터의 3시간 동안 최대 `memory_usage_bytes`
 
-```
+```text
 max(memory_usage_bytes[24h] offset 3h)
 ```
 
 - `host` 레이블로 그룹화된 지난 5분 동안 `request_count` 메트릭의 변경 비율
 
-```
+```text
 rate(request_count[5m]) by (host)
 ```
 
 ### 더 복잡한 예제
 
-```
+```text
 sum(
   rate(
     request_latency_seconds{env="production",app="api"}[5m]

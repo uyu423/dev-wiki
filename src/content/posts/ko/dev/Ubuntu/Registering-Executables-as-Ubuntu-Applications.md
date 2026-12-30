@@ -47,7 +47,7 @@ sudo ln -s /home/uyu423/.telegram/Telegram /usr/local/bin/telegram
 ## 기타 사항
 - 내가 위에서 적용한 `telegram.desktop` 파일은 최소화 버전이다. 예를 들어 `chromium-browser.desktop`의 경우 아래와 같이 되게 복잡하다.
 
-```
+```ini
 [Desktop Entry]
 Version=1.0
 Name=Google Chrome

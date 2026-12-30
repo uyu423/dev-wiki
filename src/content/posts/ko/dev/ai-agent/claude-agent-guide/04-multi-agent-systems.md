@@ -270,7 +270,7 @@ class CoordinatorAgent:
 
 ### 아키텍처 예시
 
-```
+```text
 Requirements
     ↓
 [1. Backend Architect]
@@ -503,7 +503,7 @@ tests/\
 ├── unit/         # Unit tests\
 ├── integration/  # Integration tests\
 └── e2e/          # End-to-end tests
-```
+```text
 
 ## Coding Standards
 
@@ -599,7 +599,7 @@ async def get_user_profile(user_id: int):
 - ❌ Commit commented-out code
 - ❌ Use mutable default arguments
 - ❌ Ignore type checker warnings
-```
+```text
 
 ### Subagent System Prompts
 

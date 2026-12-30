@@ -241,7 +241,7 @@ def recommend_team_size(task_complexity, file_count, estimated_hours):
 **개념:** 기술 영역별로 팀원 배치
 
 **예시: 풀스택 웹 애플리케이션**
-```
+```text
 Team = {
     "frontend": Frontend Developer,
     "backend": Backend Developer,
@@ -264,7 +264,7 @@ Team = {
 **개념:** 기능 단위로 팀원 배치
 
 **예시: E-commerce 플랫폼**
-```
+```text
 Team = {
     "auth-feature": Full-stack Developer (인증 기능 전담),
     "payment-feature": Full-stack Developer (결제 기능 전담),
@@ -286,7 +286,7 @@ Team = {
 **개념:** 아키텍처 계층별로 팀원 배치
 
 **예시: 3-tier 아키텍처**
-```
+```text
 Team = {
     "presentation-layer": Frontend Developer,
     "business-layer": Backend Developer,
@@ -428,7 +428,7 @@ await asyncio.gather(
 #### 1. Central Coordinator (중앙 조율자)
 
 **구조:**
-```
+```text
     Coordinator
     /  |  |  \
    A   B  C  D
@@ -446,7 +446,7 @@ await asyncio.gather(
 #### 2. Peer-to-Peer (동등 협업)
 
 **구조:**
-```
+```text
 A ←→ B
 ↕    ↕
 C ←→ D
@@ -464,7 +464,7 @@ C ←→ D
 #### 3. Hierarchical (계층형)
 
 **구조:**
-```
+```text
       Lead
      /    \
   Senior  Senior

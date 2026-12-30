@@ -12,7 +12,7 @@ Git stash는 커밋할 준비가 되지 않은 변경 사항을 임시로 저장
 
 변경 사항을 숨기려면 다음 명령을 사용하십시오.
 
-```
+```sh
 git stash save
 ```
 
@@ -20,7 +20,7 @@ git stash save
 
 숨겨진 변경 사항을 적용하려면 다음 명령을 사용하십시오.
 
-```
+```sh
 git stash apply
 ```
 
@@ -34,7 +34,7 @@ git stash apply
 
 변경 사항을 숨기려면 다음 명령을 사용하십시오.
 
-```
+```sh
 git stash save "Work in progress"
 ```
 
@@ -42,7 +42,7 @@ git stash save "Work in progress"
 
 버그를 수정한 후에는 기능 브랜치로 다시 전환하고 다음 명령을 사용하여 숨겨진 변경 사항을 적용할 수 있습니다.
 
-```
+```sh
 git stash apply
 ```
 

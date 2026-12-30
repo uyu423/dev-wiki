@@ -366,7 +366,7 @@ def get_file_info(path: Path) -> FileInfo:
 
 ### Skills 구조
 
-```
+```text
 my-skill/
 ├── skill.json              # Skill 메타데이터 및 설정
 ├── instructions.md         # 주요 지침 문서
@@ -475,7 +475,7 @@ user = db.query("SELECT * FROM users WHERE username=?", [username])
 - Line 3: Direct password comparison suggests plain text storage
 - Impact: Mass credential theft if DB compromised
 - Fix: Use bcrypt/argon2 for password hashing
-```
+```text
 
 ### Bad Review Example
 
@@ -490,7 +490,7 @@ user = db.query("SELECT * FROM users WHERE username=?", [username])
 ❌ No actionable fix
 "Fix the security problem"
 ```
-```
+```text
 
 #### 3. 체크리스트 제공
 

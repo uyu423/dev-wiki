@@ -56,7 +56,7 @@ python scripts/dedup.py --self-dedup data/chunks_meta.jsonl --threshold 0.95
 
 **策略一：基于时间戳的增量同步**
 
-```
+```text
 [변경 감지]
   최종 동기화 시각 이후 수정된 문서만 추출
   (Confluence: lastModified, Git: git log --since, 파일시스템: mtime)
@@ -79,7 +79,7 @@ python scripts/dedup.py --self-dedup data/chunks_meta.jsonl --threshold 0.95
 
 如果文档有版本（计划 v1 → v2 → v3）：
 
-```
+```text
 [신규 버전 감지]
   v3 문서가 들어옴
        │
@@ -119,7 +119,7 @@ results = [r for r in results if r.get("expires_at", "9999") > now()]
 
 定义一组核心查询并定期检索它们以跟踪分数变化：
 
-```
+```text
 쿼리: "결제 API v3 엔드포인트"
   - 1주 전 score: 0.85 (정상)
   - 현재 score: 0.45 (급락) → 문서가 삭제되었거나 변경됨 → 알림
@@ -135,7 +135,7 @@ results = [r for r in results if r.get("expires_at", "9999") > now()]
 
 当同一主题有多个来源且答案相互矛盾时，请标记：
 
-```
+```text
 소스 A: "결제 타임아웃은 30초"
 소스 B: "결제 타임아웃은 60초"
 → 모순 감지 → 어느 것이 최신인지 확인 필요
@@ -151,7 +151,7 @@ results = [r for r in results if r.get("expires_at", "9999") > now()]
 
 ### 9.2 循环流程
 
-```
+```text
       ┌───────────────────────────────────────────┐
       │                                           │
       ▼                                           │
@@ -202,7 +202,7 @@ results = [r for r in results if r.get("expires_at", "9999") > now()]
 
 **具体场景：服务计划 RAG**
 
-```
+```text
 [매일 02:00 크론잡]
   ↓
 Confluence API로 최근 24h 내 수정된 페이지 목록 조회
@@ -253,7 +253,7 @@ BM25 인덱스 재구축 (in-memory라 30초 이내)
 
 ### 10.1 架构：Orchestrator + 子代理
 
-```
+```text
 사용자: "1990-05-15 14:30 남자 사주 봐줘"
          │
          ▼

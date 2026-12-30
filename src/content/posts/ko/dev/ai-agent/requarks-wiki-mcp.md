@@ -58,7 +58,7 @@ graph LR
 
 ### 프로젝트 구조
 
-```
+```text
 requarks-wiki-mcp/
 ├── src/
 │   ├── index.ts              # 부트스트랩: config → ctx → 도구 등록 → 연결
@@ -319,7 +319,7 @@ Skill을 통해 위키 구조, 경로 규칙, 콘텐츠 스타일 가이드, 관
 
 ### Skill 디렉토리 구조 예시
 
-```
+```text
 ~/.claude/skills/wiki-knowledge-manager/
 ├── skill.md    # Skill 정의 (시스템 프롬프트)
 └── ...

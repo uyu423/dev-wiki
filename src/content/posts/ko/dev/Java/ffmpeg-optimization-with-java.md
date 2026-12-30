@@ -30,7 +30,7 @@ FFmpegOutputBuilder output = new FFmpegOutputBuilder()
 
 #### 원본 파일
 - filesize: 31.4MB
-```
+```text
 ffprobe test_origin.mp4
 
   Duration: 00:02:00.04, start: 0.000000, bitrate: 2091 kb/s
@@ -40,42 +40,42 @@ ffprobe test_origin.mp4
 #### No CRF (CRF Default 23)
 - `-crf` 옵션을 주지 않았을 때의 기본 
 - filesize: 26.7MB
-```
+```text
   Duration: 00:02:00.00, start: 0.000000, bitrate: 1781 kb/s
   Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
 ```
 
 #### CRF 22
 - filesize: 29.3MB
-```
+```text
   Duration: 00:02:00.00, start: 0.000000, bitrate: 1956 kb/s
   Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
 ```
 
 #### CRF 21
 - filesize: 32.2MB
-```
+```text
   Duration: 00:02:00.00, start: 0.000000, bitrate: 2143 kb/s
   Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
 ```
 
 #### CRF 20
 - filesize: 35.2MB
-```
+```text
   Duration: 00:02:00.00, start: 0.000000, bitrate: 2345 kb/s
   Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
 ```
 
 #### CRF 18
 - filesize: 42.4MB
-```
+```text
   Duration: 00:02:00.00, start: 0.000000, bitrate: 2829 kb/s
   Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
 ```
 
 #### CRF 0 (무손실)
 - filesize: 495.1MB
-```
+```text
   Duration: 00:02:00.00, start: 0.000000, bitrate: 33004 kb/s
   Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
 ```

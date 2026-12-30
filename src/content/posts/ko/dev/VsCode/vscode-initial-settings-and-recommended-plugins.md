@@ -19,7 +19,7 @@ tags: ["vscode"]
 
 ### package install (v.20200421)
 
-```
+```text
 $ code --list-extensions
 
 aaron-bond.better-comments

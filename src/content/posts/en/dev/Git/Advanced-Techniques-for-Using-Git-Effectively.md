@@ -14,7 +14,7 @@ One of the most powerful and potentially dangerous techniques in Git is rebasing
 
 To rebase a branch, use the following command:
 
-```
+```sh
 git rebase <new-base>
 ```
 
@@ -26,7 +26,7 @@ Interactive rebase is a more advanced form of rebasing that allows you to select
 
 To start an interactive rebase, use the following command:
 
-```
+```sh
 git rebase -i <new-base>
 ```
 
@@ -38,7 +38,7 @@ Cherry-picking is a technique for applying individual commits from one branch to
 
 To cherry-pick a commit, use the following command:
 
-```
+```sh
 git cherry-pick <commit-hash>
 ```
 
@@ -50,13 +50,13 @@ Stash is a feature in Git that allows you to temporarily save changes that are n
 
 To stash changes, use the following command:
 
-```
+```sh
 git stash save
 ```
 
 To apply stashed changes, use the following command:
 
-```
+```sh
 git stash apply
 ```
 
@@ -68,7 +68,7 @@ Git reflog is a powerful tool for recovering lost commits or branches. Reflog ke
 
 To view reflog, use the following command:
 
-```
+```sh
 git reflog
 ```
 

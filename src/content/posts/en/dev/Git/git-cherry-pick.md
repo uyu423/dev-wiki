@@ -12,13 +12,13 @@ Git cherry-picking is a technique for applying individual commits from one branc
 
 To cherry-pick a commit, you must first identify the hash of the commit you want to apply. You can do this by using the `git log` command to view the commit history:
 
-```
+```sh
 git log
 ```
 
 Once you have identified the hash of the commit, switch to the branch you want to apply the commit to, and use the following command:
 
-```
+```sh
 git cherry-pick <commit-hash>
 ```
 
@@ -28,13 +28,13 @@ Where `<commit-hash>` is the hash of the commit you want to apply. This will app
 
 Let's say you have a feature branch with several commits, and you want to apply one of those commits to the master branch. To do this, first, identify the hash of the commit you want to apply using `git log`:
 
-```
+```sh
 git log
 ```
 
 Assuming the hash of the commit is `abc123`, switch to the master branch and use the following command to cherry-pick the commit:
 
-```
+```sh
 git cherry-pick abc123
 ```
 

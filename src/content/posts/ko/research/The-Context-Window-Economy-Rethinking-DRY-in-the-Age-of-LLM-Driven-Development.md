@@ -156,7 +156,7 @@ AI 코드 생성의 품질과 아키텍처의 관계에 대한 연구는 아직 
 
 DRY 아키텍처에서 모듈 `m_i`를 수정하는 총 비용:
 
-```
+```text
 C_DRY(m_i) = C_read(m_i) + C_read(s) + C_trace(s, N) + C_modify(m_i) + C_verify(s, N)
 ```
 
@@ -171,7 +171,7 @@ C_DRY(m_i) = C_read(m_i) + C_read(s) + C_trace(s, N) + C_modify(m_i) + C_verify(
 
 참조 추적 비용을 더 상세히 전개한다:
 
-```
+```text
 C_trace(s, N) = N * C_read_consumer + C_impact_analysis(N)
 ```
 
@@ -187,7 +187,7 @@ C_trace(s, N) = N * C_read_consumer + C_impact_analysis(N)
 
 이를 반영한 열화 함수(degradation function)를 도입한다:
 
-```
+```text
 D(tokens_used, W) = 1 + alpha * max(0, tokens_used / W - theta)^beta
 ```
 
@@ -195,7 +195,7 @@ D(tokens_used, W) = 1 + alpha * max(0, tokens_used / W - theta)^beta
 
 따라서 열화를 반영한 DRY 비용:
 
-```
+```text
 C_DRY_eff(m_i) = D(T_total, W) * C_DRY(m_i)
 ```
 
@@ -205,7 +205,7 @@ C_DRY_eff(m_i) = D(T_total, W) * C_DRY(m_i)
 
 IDI 아키텍처에서 모듈 `m_i`를 수정하는 총 비용:
 
-```
+```text
 C_IDI(m_i) = C_read(m_i) + C_modify(m_i) + C_dup_maintain(K)
 ```
 
@@ -220,13 +220,13 @@ IDI의 핵심 이점은 `C_trace` 항이 **완전히 제거**된다는 것이다
 
 본 절의 비용 비교 모델은 동반 연구 [T1]에서 제안된 AI-Native 아키텍처 설계 원칙의 경제적 근거를 형식화한다. IDI가 DRY보다 경제적으로 우월한 조건:
 
-```
+```text
 C_IDI(m_i) < C_DRY_eff(m_i)
 ```
 
 이를 전개하면:
 
-```
+```text
 C_dup_maintain(K) < D(T_total, W) * [C_read(s) + C_trace(s, N) + C_verify(s, N)]
 ```
 
@@ -254,7 +254,7 @@ C_dup_maintain(K) < D(T_total, W) * [C_read(s) + C_trace(s, N) + C_verify(s, N)]
 
 **생명주기 비용 확장**: 위 비용 모델은 "단일 수정 비용"을 비교하지만, 현업의 아키텍처 의사결정은 프로젝트 생명주기 전체의 누적 비용으로 이루어진다. 이를 반영하여 생명주기 총 비용을 다음과 같이 확장한다:
 
-```
+```text
 Total_IDI = n_A * C_IDI_A + n_B * C_IDI_B
 Total_DRY = n_A * C_DRY_A + n_B * C_DRY_B
 ```
@@ -592,7 +592,7 @@ IDI와 더 근접한 기존 패턴은 **모노레포 내 패키지 분리**(Turb
 
 IDI의 가장 큰 약점은 외부 API 스펙 변경 시 K개 복제본을 모두 수정해야 하는 유지보수 비용이다. 대상 프로젝트는 이를 **contracts/ 디렉토리의 `usedBy` 메타데이터**로 완화한다:
 
-```
+```text
 contracts/externals/llm-api/spec.ts:
   usedBy: [
     "api/ai/POST_ai_classify-category",

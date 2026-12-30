@@ -11,7 +11,7 @@ tags: ["multi-agent","ai-agent","claude-code","team","swarm","architecture","orc
 
 ## 핵심 결론
 
-```
+```text
 ┌─────────────────────────────────────────┐
 │  OMC Team (오케스트레이션 레이어)          │
 │  - 5단계 파이프라인                       │
@@ -50,7 +50,7 @@ Claude Code가 기본 제공하는 멀티 에이전트 협업 도구다. [Multi-
 
 ### 파일 구조
 
-```
+```text
 ~/.claude/teams/{team-name}/
 ├── config.json          # 팀 메타데이터 + members 배열
 └── inboxes/
@@ -94,7 +94,7 @@ Claude Code가 기본 제공하는 멀티 에이전트 협업 도구다. [Multi-
 
 ### 메시지 흐름
 
-```
+```text
 Agent-A: SendMessage(type="message", recipient="Agent-B", content="...")
   ↓
 inboxes/Agent-B.json에 메시지 추가 (read: false)
@@ -115,7 +115,7 @@ OMC Team은 네이티브 팀 인프라를 **100% 활용**하면서, 다음을 �
 
 ### 5단계 파이프라인
 
-```
+```text
 team-plan   → explore + planner가 태스크 분해
     ↓
 team-prd    → analyst가 요구사항 정제 (선택)
@@ -131,7 +131,7 @@ team-fix    → 실패 시 자동 수정 (최대 3회 루프)
 
 **태스크 할당**: 리드가 `TaskUpdate(taskId, owner="worker-1")`로 **사전 할당**한 뒤 워커를 스폰한다. 워커는 자신에게 할당된 태스크만 처리한다.
 
-```
+```text
 Lead: TaskCreate(subject="Fix auth.ts")
 Lead: TaskUpdate(taskId="1", owner="worker-1")
 Lead: Task(team_name="my-team", name="worker-1", prompt="...")
@@ -237,7 +237,7 @@ COMMIT;
 - 최소 오버헤드로 빠르게 팀을 구성할 때
 - OMC 없이 Claude Code만으로 작업할 때
 
-```
+```text
 // 직접 제어 예시
 TeamCreate("my-project")
 TaskCreate("백엔드 API 구현")

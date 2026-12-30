@@ -129,7 +129,7 @@ At 240 seconds, when the application gives up on the record, the server still ha
 
 ### Count the two numbers separately
 
-```
+```text
 서버로 간 전송 최대          = 애플리케이션 실행 수 × 2
 엔진에서 겹쳐 도는 사본 최대 = 애플리케이션 실행 수
 ```
@@ -172,7 +172,7 @@ The Java driver's CSOT (Client-Side Operation Timeout, `timeoutMS`) is a time li
 1. Put an interval between application retries. A `FixedBackOff` with interval 0 stacks copies up immediately. Use `ExponentialBackOffWithMaxRetries` to widen the interval, and add jitter (random variation) if there are many consumers. Even with an interval, copies pile up while the server is stalled. The interval slows the rate at which they pile up and buys time for the server to recover.
 2. Set `maxTimeMS` shorter than the socket timeout. For example, set `maxTimeMS` to 20 seconds and `socketTimeoutMS` to 30 seconds. If the server stops first, no driver resend happens.
 3. Keep the sum of retry waits and processing time below `max.poll.interval.ms` (Kafka default 300000ms). If it goes over, the consumer leaves the group and [the offset commit fails (Korean)](/ko/dev/Kafka/kafka-consumer-group-offset-commit-error-reasons-and-solutions). Spring Kafka's default BackOffHandler puts the consumer thread to sleep while it waits. A generous reference formula is below.
-   ```
+   ```text
    max.poll.records × (한 번 실행 최대 시간 × 실행 수 + 대기 합) < max.poll.interval.ms
    ```
    Take the maximum time of one execution as socket timeout × 2. In the example above, one record spends 240 seconds on 4 executions.

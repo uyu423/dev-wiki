@@ -149,7 +149,7 @@ tags: ["java","springboot","maven"]
 >
 > 다음은 Maven 다중 모듈 프로젝트 구조의 예입니다.
 >
-> ```
+> ```text
 > root
 > |-- pom.xml (parent pom)
 > |-- module1
@@ -162,7 +162,7 @@ tags: ["java","springboot","maven"]
 >
 > 상위 `pom.xml` 파일에서 모듈을 정의하려면 다음과 같이 `<modules>` 요소 아래에 `<module>` 요소를 사용할 수 있습니다.
 >
-> ```
+> ```xml
 > <modules>
 >   <module>module1</module>
 >   <module>module2</module>

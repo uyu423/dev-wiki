@@ -69,6 +69,6 @@ aws ecr get-login-password --region ap-northeast-2 | docker login --username AWS
 
 - 현재 위치의 `Dockerfile`을 사용해서 AWS ECR에 app을 배포
 
-```
+```sh
 docker build . -t 1234567890.dkr.ecr.ap-northeast-2.amazonaws.com/app:0.0.2
 ```

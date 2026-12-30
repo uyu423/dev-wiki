@@ -31,31 +31,31 @@ There are many more features and functions available in PromQL, such as arithmet
 
 - Sum the `request_latency_seconds` metric for all instances in the `production` environment:
 
-```
+```text
 sum(request_latency_seconds{env="production"})
 ```
 
 - Calculate the average `cpu_utilization` over the past hour for all instances with the `app=api` label:
 
-```
+```text
 avg(cpu_utilization{app="api"}[1h])
 ```
 
 - Select the maximum `memory_usage_bytes` over the past 24 hours, shifted 3 hours into the future:
 
-```
+```text
 max(memory_usage_bytes[24h] offset 3h)
 ```
 
 - Select the rate of change of the `request_count` metric over the past 5 minutes, grouped by the `host` label:
 
-```
+```text
 rate(request_count[5m]) by (host)
 ```
 
 ### More Complex Example
 
-```
+```text
 sum(
   rate(
     request_latency_seconds{env="production",app="api"}[5m]

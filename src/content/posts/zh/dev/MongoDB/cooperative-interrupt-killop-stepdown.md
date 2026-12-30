@@ -77,7 +77,7 @@ killOp 和 maxTimeMS 能切断的只到 ticket 等待队列中的操作为止。
 
 `src/mongo/db/db.cpp (r4.2.12)` 中的关闭路径按以下顺序进行。
 
-```
+```text
 Enqueuing the ReplicationStateTransitionLock for shutdown   # RSTL X 요청
 Killing all operations for shutdown                         # 전체 종료 표시
 Acquiring the ReplicationStateTransitionLock for shutdown   # RSTL X 대기, Date_t::max() (1013-1029행)

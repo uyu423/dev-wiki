@@ -15,7 +15,7 @@ El límite superior de calidad de RAG está determinado por la calidad del corpu
 
 ### 4.2 Tres niveles de fuentes de datos para este proyecto
 
-```
+```text
 books/
 ├── 0. 자체 정리/           ← 가장 고품질: 1차 수집 → AI 재분류 → 주제별 MD
 │   ├── 01_음양론/
@@ -34,7 +34,7 @@ books/
 Reglas aplicadas al recopilar materiales en línea para este proyecto:
 
 **1. Fuente requerida:**
-```
+```text
 모든 파일에 `출처: URL` 또는 `https://` 포함 필수.
 없으면 자동 삭제:
   grep -cE '(https?://|출처:)' "$f" → 0이면 rm
@@ -71,7 +71,7 @@ El mismo principio se aplica cuando una empresa de TI crea un plan de servicios 
 | Gestión de redundancia | similitud del coseno dedup.py | Versionado de documentos + archivo de versiones anteriores |
 
 **Ejemplo de proceso de recopilación de datos (Confluence → RAG):**
-```
+```text
 Confluence API → 페이지 추출
   → HTML → Markdown 변환 (pandoc / html2text)
   → 메타데이터 추출 (제목, 스페이스, 라벨, 최종수정일)
@@ -129,7 +129,7 @@ En el proceso de análisis de este proyecto, se descubrió un error de pérdida 
 
 Simplemente no se trunca cada 512 caracteres. **Partición jerárquica que respeta las unidades semánticas**:
 
-```
+```text
 Level 1: --- 구분선으로 섹션 분리 (atomic boundary, 절대 넘지 않음)
 Level 2: 빈 줄(\n\n)로 단락 분리
 Level 3: 문장 단위 분할 (단락이 512자 초과 시)

@@ -77,7 +77,7 @@ X를 원하는 쪽은 IX를 쥔 작업이 전부 놓을 때까지 기다린다. 
 
 `src/mongo/db/db.cpp (r4.2.12)`의 종료 경로는 다음 순서로 진행한다.
 
-```
+```text
 Enqueuing the ReplicationStateTransitionLock for shutdown   # RSTL X 요청
 Killing all operations for shutdown                         # 전체 종료 표시
 Acquiring the ReplicationStateTransitionLock for shutdown   # RSTL X 대기, Date_t::max() (1013-1029행)

@@ -77,7 +77,7 @@ La documentación de 4.2 dice que, cuando el primary recibe SIGTERM, intenta un 
 
 La ruta de apagado de `src/mongo/db/db.cpp (r4.2.12)` avanza en el siguiente orden.
 
-```
+```text
 Enqueuing the ReplicationStateTransitionLock for shutdown   # RSTL X 요청
 Killing all operations for shutdown                         # 전체 종료 표시
 Acquiring the ReplicationStateTransitionLock for shutdown   # RSTL X 대기, Date_t::max() (1013-1029행)

@@ -29,7 +29,7 @@ tags: ["ubuntu"]
 sudo lshw -C network
 ```
 
-```
+```text
   *-network
        description: Ethernet interface
        product: RTL8125 2.5GbE Controller
@@ -91,7 +91,7 @@ sudo update-initramfs -u
 sudo lshw -C network
 ```
 
-```
+```text
   *-network
        description: Ethernet interface
        product: RTL8125 2.5GbE Controller

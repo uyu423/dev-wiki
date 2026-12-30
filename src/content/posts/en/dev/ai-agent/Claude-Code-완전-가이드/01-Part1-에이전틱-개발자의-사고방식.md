@@ -43,7 +43,7 @@ By completing and validating each step before moving on, he was able to build a 
 
 ### Visualization: two ways to go from A to B
 
-```
+```text
 Direct path (high failure rate): A → B
 Stepwise path (high success rate): A → A1 → A2 → A3 → B
 ```
@@ -109,7 +109,7 @@ As conversations get long, ask for a HANDOFF.md file for the next agent, then st
 
 **ykdojo's real prompt:**
 
-```
+```text
 Put the rest of the plan in the system-prompt-extraction folder as HANDOFF.md. Explain what you have tried,
 what worked, what didn't work, so that the next agent with fresh context is able to just load that file and nothing
 else to get started on this task and finish it up.

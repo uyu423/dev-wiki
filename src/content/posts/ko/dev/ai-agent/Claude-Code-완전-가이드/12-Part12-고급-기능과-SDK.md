@@ -31,7 +31,7 @@ MAX\_THINKING\_TOKENS 설정:
 
 API에서 Extended Thinking 사용:
 
-```
+```text
 thinking: { type: "enabled", budget_tokens: 5000 }
 ```
 
@@ -51,7 +51,7 @@ LSP가 제공하는 것:
 
 > "이 함수를 리팩토링해줘"
 
-```
+```text
 # LSP 없이: Claude가 코드를 수정하고, 실행해봐야 에러 발견
 # LSP 있음: Claude가 수정하는 즉시 타입 에러 감지 및 수정
 ```

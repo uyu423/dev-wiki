@@ -31,7 +31,7 @@ Practical example: reproduce and fix a bug
 
 > "Go to localhost:3000 and click the login button. Check the console for errors, and if there are any, fix the code."
 
-```
+```text
 # Claude:
 # 1. opens localhost:3000
 # 2. finds and clicks the login button

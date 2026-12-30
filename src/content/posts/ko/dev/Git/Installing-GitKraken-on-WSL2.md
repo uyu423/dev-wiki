@@ -21,7 +21,7 @@ sudo apt install ./gitkraken-amd64.deb
 
 ## 실행
 
-```
+```sh
 gitkraken
 ```
 

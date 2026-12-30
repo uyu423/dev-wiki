@@ -45,7 +45,7 @@ cd claude-code-tips
 
 장시간 실행되는 작업을 Claude에게 맡길 때, 지수 백오프(Exponential Backoff) 전략을 사용하세요.
 
-```
+```text
 1분 후 확인 → 2분 후 확인 → 4분 후 확인 → 8분 후 확인 → ...
 ```
 
@@ -59,7 +59,7 @@ cd claude-code-tips
 
 > "대규모 코드베이스를 분석해야 해. 3개의 서브에이전트를 백그라운드에서 실행하여 각각 다른 모듈을 분석하도록 해줘."
 
-```
+```text
 # Claude가:
 # - Agent 1: /src/auth 모듈 분석
 # - Agent 2: /src/api 모듈 분석

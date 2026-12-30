@@ -129,7 +129,7 @@ retryable writes 仕様は再送の規則をこう定めている。
 
 ### 2つの数字を別々に数える
 
-```
+```text
 서버로 간 전송 최대          = 애플리케이션 실행 수 × 2
 엔진에서 겹쳐 도는 사본 최대 = 애플리케이션 실행 수
 ```
@@ -172,7 +172,7 @@ Java ドライバーの CSOT（Client-Side Operation Timeout、`timeoutMS`）は
 1. アプリケーションの再試行に間隔を置く。間隔0の `FixedBackOff` はコピーを即座に重ねる。`ExponentialBackOffWithMaxRetries` で間隔を広げ、コンシューマーが多ければジッター（ランダムな揺らぎ）を加える。間隔を置いても、サーバーが止まっていればコピーは積み上がる。間隔は積み上がる速度を遅くし、サーバーが回復する時間を稼ぐ。
 2. `maxTimeMS` をソケットタイムアウトより短くする。たとえば `maxTimeMS` 20秒、`socketTimeoutMS` 30秒にする。サーバーが先に止まれば、ドライバーの再送は起きない。
 3. 再試行の待ち時間と処理時間の合計が `max.poll.interval.ms`（Kafka のデフォルト値 300000ms）を超えないようにする。超えるとコンシューマーがグループから外れ、[オフセットコミットが失敗する（韓国語）](/ko/dev/Kafka/kafka-consumer-group-offset-commit-error-reasons-and-solutions)。Spring Kafka のデフォルトの BackOffHandler は、待機中にコンシューマースレッドを眠らせる。余裕を持って見積もる基準式は下のとおりである。
-   ```
+   ```text
    max.poll.records × (한 번 실행 최대 시간 × 실행 수 + 대기 합) < max.poll.interval.ms
    ```
    1回の実行の最大時間はソケットタイムアウト × 2 とする。上の例なら、レコード1つが4回の実行に240秒を使う。

@@ -112,7 +112,7 @@ scrape_configs:
 
 다음은 단일 레이블과 인스턴스 값이 있는 메트릭의 예입니다.
 
-```
+```text
 # HELP my_metric A metric that represents the number of requests
 # TYPE my_metric counter
 my_metric{method="GET", status_code="200"} 10
@@ -122,7 +122,7 @@ my_metric{method="GET", status_code="200"} 10
 
 다음은 여러 레이블과 누적 값이 있는 메트릭의 예입니다.
 
-```
+```text
 # HELP http_request_duration_seconds The HTTP request latencies in seconds
 # TYPE http_request_duration_seconds histogram
 http_request_duration_seconds_bucket{le="0.1"} 24054

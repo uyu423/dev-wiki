@@ -260,7 +260,7 @@ export async function createAuditLog(log: AuditLog): Promise<void> {
 
 ### 인증서 관리
 
-```
+```text
 certs/
 └── saml-idp.pem    # NAVER WORKS IdP 공개 인증서
 ```

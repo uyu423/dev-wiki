@@ -381,7 +381,7 @@ LIMIT 10;
 
 #### 언어 지정 없는 코드 블록 / Code Block Without Language
 
-```
+```text
 이것은 언어가 지정되지 않은 코드 블록입니다.
 This is a code block without a specified language.
 문법 강조가 적용되지 않습니다.

@@ -50,7 +50,7 @@ For example, take a `store_inventory` collection that uses `_id: { productId, st
 
 mongos builds child batches in `BatchWriteOp::targetBatch` in `src/mongo/s/write_ops/batch_write_op.cpp`. The comment at lines 263-292 states the ordered rule like this.
 
-```
+```cpp
 // Targeting of ordered batches is a bit more complex - to respect the ordering of the
 // batch, we can only send:
 // A) a single targeted batch to one shard endpoint
@@ -107,7 +107,7 @@ Assume a hashed shard key assigns documents to S shards evenly and independently
 
 The general formula is as follows.
 
-```
+```text
 기대 왕복 수 = 1 + (n − 1) × (1 − 1/S)
 n = 1,000, S = 5 → 1 + 999 × 0.8 = 800.2
 ```

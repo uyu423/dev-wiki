@@ -194,7 +194,7 @@ Datos efectivos gestionados con RAG:
 
 ### 13.2 Arquitectura específica del plan/salida RAG
 
-```
+```text
 ┌──────────────────────────────────────────────────┐
 │                 데이터 소스                         │
 │  Confluence │ Notion │ Google Docs │ Git (MD)     │

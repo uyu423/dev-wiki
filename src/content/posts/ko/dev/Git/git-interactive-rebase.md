@@ -12,7 +12,7 @@ Git 대화형 Rebase는 브랜치 히스토리에서 커밋을 선택적으로 �
 
 Interactive Rebase를 수행하려면 먼저 현재 HEAD가 Rebase하려는 브랜치를 체크 아웃 했는지 확인해야합니다. 그런 다음 다음 명령을 사용합니다.
 
-```
+```sh
 git rebase -i <new-base>
 ```
 
@@ -24,7 +24,7 @@ git rebase -i <new-base>
 
 정리하거나 결합할 수 있는 여러 커밋이 있는 Feature 브랜치가 있다고 가정해 보겠습니다. 이렇게 하려면 먼저 Feature 브랜치로 전환하고 다음 명령을 사용하여 대화형 Rebase를 시작합니다.
 
-```
+```sh
 git rebase -i main
 ```
 

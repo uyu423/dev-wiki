@@ -8,7 +8,7 @@ tags: []
 
 Elice DigitalCoding ver.H font: [elicedigitalcoding_ttf.zip](/files/elicedigitalcoding-ttf.zip)
 
-```
+```ini
 theme = Dracula+
 background-opacity = 0.9
 background-blur-radius = 10

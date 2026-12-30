@@ -28,7 +28,7 @@ colima start
 
 - `docker ps` 해서 정상적으로 빈 컨테이너 출력된다면 colima가 docker-engine 대체로서 정상 동작하고 있는 것
 
-```
+```text
 $ docker ps                                                                           
 
 CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES

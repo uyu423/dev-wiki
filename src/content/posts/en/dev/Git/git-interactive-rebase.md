@@ -12,7 +12,7 @@ Git interactive rebase is a more advanced form of rebasing that allows you to se
 
 To start an interactive rebase, you must first ensure that you are on the branch that you want to rebase. Then, use the following command:
 
-```
+```sh
 git rebase -i <new-base>
 ```
 
@@ -24,7 +24,7 @@ Each commit will have an action associated with it, such as `pick`, `edit`, `squ
 
 Let's say you have a feature branch with several commits that could be cleaned up or combined. To do this, first, switch to the feature branch and use the following command to start an interactive rebase:
 
-```
+```sh
 git rebase -i main
 ```
 

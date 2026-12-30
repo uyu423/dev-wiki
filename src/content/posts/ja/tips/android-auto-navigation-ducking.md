@@ -27,7 +27,7 @@ Android 8.0（Oreo）以降、アプリが `AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK` 
 
 ナビアプリが案内音声ごとにフォーカスを要求する（`req=3` = `GAIN_TRANSIENT_MAY_DUCK`）:
 
-```
+```text
 07-13 22:28:57:337 requestAudioFocus() from uid/pid 10399/10098
   AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH
   callingPack=com.nhn.android.nmap req=3 flags=0x0
@@ -35,7 +35,7 @@ Android 8.0（Oreo）以降、アプリが `AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK` 
 
 フレームワークが音楽プレーヤーを音量 1.0 → 0.2 にダッキングし、案内が終わると復帰させる:
 
-```
+```text
 07-13 22:28:57:338 ducking player piid:20199 (com.apple.android.music)
   usage=USAGE_MEDIA ... VolumeShaper.Configuration{ mDurationMs=500.0, mVolumes[]=[1.0, 0.2] }
 07-13 22:29:04:133 unducking piid:20199

@@ -27,7 +27,7 @@ ykdojo's custom status line setup:
 
 ykdojo published a `status-line.sh` script in his GitHub repo. It displays:
 
-```
+```text
 ~/project (main*) | Tokens: 45k/200k | Opus 4.5 | MCP: 3 active
 ```
 

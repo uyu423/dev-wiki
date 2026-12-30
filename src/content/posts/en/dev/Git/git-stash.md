@@ -12,7 +12,7 @@ Git stash is a feature in Git that allows you to temporarily save changes that a
 
 To stash changes, use the following command:
 
-```
+```sh
 git stash save
 ```
 
@@ -20,7 +20,7 @@ This will save your current changes and revert the working directory to the last
 
 To apply stashed changes, use the following command:
 
-```
+```sh
 git stash apply
 ```
 
@@ -34,7 +34,7 @@ Let's say you are working on a feature branch, and you receive a critical bug re
 
 To stash your changes, use the following command:
 
-```
+```sh
 git stash save "Work in progress"
 ```
 
@@ -42,7 +42,7 @@ This will save your changes and revert the working directory to the last commit.
 
 Once you have fixed the bug, you can switch back to the feature branch and apply the stashed changes using the following command:
 
-```
+```sh
 git stash apply
 ```
 

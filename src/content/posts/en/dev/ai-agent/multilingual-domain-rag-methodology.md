@@ -36,7 +36,7 @@ Here are the core terms used throughout this series. You can skip this if you're
 
 A technique that lets an LLM (Large Language Model) search for relevant documents **before** generating an answer. LLMs alone can "hallucinate" inaccurate knowledge not present in their training data. RAG mitigates this by forcing the model to answer based on retrieved source texts.
 
-```
+```text
 Standard LLM: User Question → LLM → Answer (Relies on training data, risk of hallucination)
 RAG:          User Question → [Search] → Relevant Documents → LLM + Docs → Answer (Grounded)
 ```
@@ -116,7 +116,7 @@ A single query like "Gap-mok In-wol Yong-sin" needs to search Korean textbooks, 
 
 ### 3.1 Overall Data Flow
 
-```
+```text
 ┌─────────────────────────────────────────────────────────┐
 │                 Step 0: Data Collection & Cleaning       │
 │  Raw PDF/MD/TXT → Structured Markup (--- separators)     │

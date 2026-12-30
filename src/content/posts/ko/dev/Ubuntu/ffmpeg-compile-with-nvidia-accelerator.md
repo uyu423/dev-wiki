@@ -104,7 +104,7 @@ ffmpeg -y -hwaccel cuda -i input.file output.file
 - cuda의 성능을 극대화해서 사용하려면 디코더/인코더 역시 nvidia 리소스를 사용하는 코덱으로 지정해주는 것이 좋다.
   - (결과물의 상태가 천차만별인데, CRF 옵션 테스트가 필요함)
 
-```
+```sh
 # ex) h264 코덱을 cuvid 로 디코딩하여, h265(hvec) nvenc 로 인코딩
 ffmpeg -hwaccel cuda -c:v h264_cuvid -i input.mp4 -c:v hevc_nvenc -c:a copy -crf 28 output.mp4
 ```

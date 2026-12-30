@@ -56,7 +56,7 @@ In an IT company environment, documents are constantly updated. Doing a full reb
 
 **Strategy 1: Timestamp-based incremental synchronization**
 
-```
+```text
 [변경 감지]
   최종 동기화 시각 이후 수정된 문서만 추출
   (Confluence: lastModified, Git: git log --since, 파일시스템: mtime)
@@ -79,7 +79,7 @@ In an IT company environment, documents are constantly updated. Doing a full reb
 
 If the document has versions (plan v1 → v2 → v3):
 
-```
+```text
 [신규 버전 감지]
   v3 문서가 들어옴
        │
@@ -119,7 +119,7 @@ How to automatically detect when information in the corpus is inconsistent with 
 
 Define a core set of queries and periodically retrieve them to track score changes:
 
-```
+```text
 쿼리: "결제 API v3 엔드포인트"
   - 1주 전 score: 0.85 (정상)
   - 현재 score: 0.45 (급락) → 문서가 삭제되었거나 변경됨 → 알림
@@ -135,7 +135,7 @@ When the RAG-based bot responds “Was this helpful?” Add button:
 
 When there are multiple sources on the same topic and the answers contradict each other, flag:
 
-```
+```text
 소스 A: "결제 타임아웃은 30초"
 소스 B: "결제 타임아웃은 60초"
 → 모순 감지 → 어느 것이 최신인지 확인 필요
@@ -151,7 +151,7 @@ Corpus inevitably deteriorates over time. New questions arise, existing informat
 
 ### 9.2 Cycle flow
 
-```
+```text
       ┌───────────────────────────────────────────┐
       │                                           │
       ▼                                           │
@@ -202,7 +202,7 @@ In the Saju project, the method is to “search and collect data online,” but 
 
 **Specific Scenario: Service Plan RAG**
 
-```
+```text
 [매일 02:00 크론잡]
   ↓
 Confluence API로 최근 24h 내 수정된 페이지 목록 조회
@@ -253,7 +253,7 @@ Set **expected score threshold** for each query and verify it periodically. When
 
 ### 10.1 Architecture: Orchestrator + Subagent
 
-```
+```text
 사용자: "1990-05-15 14:30 남자 사주 봐줘"
          │
          ▼

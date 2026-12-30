@@ -55,7 +55,7 @@ claude --dangerously-skip-permissions
 
 로컬의 메인 Claude가 tmux를 통해 컨테이너 안의 "워커" Claude에게 작업을 지시하고 결과를 받아오는 워크플로우:
 
-```
+```text
 # 메인 Claude가:
 # 1. docker run으로 컨테이너 시작
 # 2. tmux 세션 생성
@@ -86,7 +86,7 @@ Sandbox 설정 예시:
 
 > /sandbox
 
-```
+```text
 # Claude가 묻습니다:
 "어떤 명령어를 자동 승인할까요?"
 
@@ -97,7 +97,7 @@ Sandbox 설정 예시:
 
 와일드카드 지원:
 
-```
+```text
 > "mcp__server__* 패턴의 모든 MCP 서버 도구를 자동 승인해줘"
 ```
 

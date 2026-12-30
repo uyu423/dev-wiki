@@ -238,7 +238,7 @@ http {
 
 기본적으로 NGINX는 다음 예제와 같이 Rate Limit으로 인해 지연되거나 드롭된 요청을 기록합니다:
 
-```
+```text
 2015/06/13 04:20:00 [error] 120315#0: *32086 limiting requests, excess: 1.000 by zone "mylimit", client: 192.168.1.2, server: nginx.com, request: "GET / HTTP/1.0", host: "nginx.com"
 ```
 

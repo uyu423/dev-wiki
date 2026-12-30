@@ -13,7 +13,7 @@ tags: []
 
 IdP SSO를 사용하려면 먼저 NAVER WORKS Developer Console에서 SAML App을 등록해야 한다.
 
-```
+```text
 Developer Console → Apps → SAML Apps → 추가
 ```
 

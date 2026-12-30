@@ -288,7 +288,7 @@ todo-continuation-enforcer, ralph-loop, comment-checker, context-window-monitor,
 
 두 프로젝트는 "Sisyphus"라는 에이전트 페르소나를 공유하고, 유사한 훅 이름을 사용한다. OMC는 OMO에서 영감을 받아 출발했지만, 전혀 다른 방향으로 진화했다.
 
-```
+```text
 OMO → 해커/파워유저 방향 (모델 선택 자유, 터미널 순수주의)
 OMC → 엔터프라이즈/팀 방향 (전문화, 프로세스, 메모리)
 ```

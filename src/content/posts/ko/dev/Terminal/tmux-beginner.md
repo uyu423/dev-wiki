@@ -37,6 +37,6 @@ tmux
 
 ## tmux에서 Vim Color Scheme이 제대로 나타나지 않을 때
 - `~/.tmux.conf`에 다음 내용 추가
-```
+```text
 set -g default-terminal "screen-256color"
 ```

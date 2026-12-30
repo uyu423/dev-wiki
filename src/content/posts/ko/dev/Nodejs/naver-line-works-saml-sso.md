@@ -39,7 +39,7 @@ NAVER WORKS(구 LINE WORKS)는 국내 기업용 메신저 및 협업 플랫폼�
 
 ### 이 문서의 범위
 
-```
+```text
 NAVER WORKS IdP ←→ Next.js App Router (SP)
                     ├── SAML 인증 플로우
                     ├── 세션 관리 (JWE)
@@ -284,7 +284,7 @@ pnpm add xml-crypto @xmldom/xmldom
 
 ### 권장 파일 구조
 
-```
+```text
 src/
 ├── lib/auth/
 │   ├── config.ts        # 환경 변수 기반 설정 (SAML, 세션, 접근 제어)

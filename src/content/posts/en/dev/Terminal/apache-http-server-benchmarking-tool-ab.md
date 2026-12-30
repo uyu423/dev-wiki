@@ -48,7 +48,7 @@ ab -n 500 -c 20 http://google.com/
 
 The output of this command will provide information about the server's response time, the number of requests per second, the time taken for the test, and various other performance metrics.
 
-```
+```text
 This is ApacheBench, Version 2.3 <$Revision: 1901567 $>
 Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
 Licensed to The Apache Software Foundation, http://www.apache.org/

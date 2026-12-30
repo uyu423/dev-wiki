@@ -56,7 +56,7 @@ En el entorno de una empresa de TI, los documentos se actualizan constantemente.
 
 **Estrategia 1: sincronización incremental basada en marcas de tiempo**
 
-```
+```text
 [변경 감지]
   최종 동기화 시각 이후 수정된 문서만 추출
   (Confluence: lastModified, Git: git log --since, 파일시스템: mtime)
@@ -79,7 +79,7 @@ En el entorno de una empresa de TI, los documentos se actualizan constantemente.
 
 Si el documento tiene versiones (plan v1 → v2 → v3):
 
-```
+```text
 [신규 버전 감지]
   v3 문서가 들어옴
        │
@@ -119,7 +119,7 @@ Cómo detectar automáticamente cuando la información del corpus no coincide co
 
 Defina un conjunto básico de consultas y recupérelas periódicamente para realizar un seguimiento de los cambios en la puntuación:
 
-```
+```text
 쿼리: "결제 API v3 엔드포인트"
   - 1주 전 score: 0.85 (정상)
   - 현재 score: 0.45 (급락) → 문서가 삭제되었거나 변경됨 → 알림
@@ -135,7 +135,7 @@ Cuando el bot basado en RAG responde "¿Te resultó útil?" Botón Agregar:
 
 Cuando hay varias fuentes sobre el mismo tema y las respuestas se contradicen, marque:
 
-```
+```text
 소스 A: "결제 타임아웃은 30초"
 소스 B: "결제 타임아웃은 60초"
 → 모순 감지 → 어느 것이 최신인지 확인 필요
@@ -151,7 +151,7 @@ Corpus inevitablemente se deteriora con el tiempo. Surgen nuevas preguntas, la i
 
 ### 9.2 Flujo del ciclo
 
-```
+```text
       ┌───────────────────────────────────────────┐
       │                                           │
       ▼                                           │
@@ -202,7 +202,7 @@ En el proyecto Saju, el método es “buscar y recopilar datos en línea”, per
 
 **Escenario específico: Plan de servicio RAG**
 
-```
+```text
 [매일 02:00 크론잡]
   ↓
 Confluence API로 최근 24h 내 수정된 페이지 목록 조회
@@ -253,7 +253,7 @@ Establezca **umbral de puntuación esperado** para cada consulta y verifíquelo 
 
 ### 10.1 Arquitectura: Orquestador + Subagente
 
-```
+```text
 사용자: "1990-05-15 14:30 남자 사주 봐줘"
          │
          ▼

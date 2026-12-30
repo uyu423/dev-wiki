@@ -32,7 +32,7 @@ Possible tools:
 
 Example voice coding workflow:
 
-```
+```text
 [Voice] "Claude, build a user authentication middleware.
 Validate the JWT token and return a 401 if it's invalid.
 Use Express.js and write it in TypeScript."
@@ -91,7 +91,7 @@ ykdojo used Gemini CLI to fetch content from sites blocked to Claude's native br
 
 ### Another use: summarizing long documents
 
-```
+```text
 # After copying the entire contents of a PDF or web page
 > "Summarize the key points of this paper in 3 bullet points"
 ```
@@ -139,7 +139,7 @@ If you use Vim, enable Vim mode with `/vim`.
 
 Commands available in Vim mode:
 
-```
+```text
 hjkl : move cursor
 w, b : move by word
 0, $ : start/end of line

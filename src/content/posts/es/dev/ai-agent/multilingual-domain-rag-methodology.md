@@ -36,7 +36,7 @@ Primero, resumimos los términos clave que aparecen repetidamente en este docume
 
 Una técnica en la que un modelo de lenguaje a gran escala (LLM) primero busca documentos relacionados y hace referencia a sus contenidos **antes** de generar una respuesta. El LLM por sí solo tiene el problema de crear “alucinaciones” de conocimiento que falta o es inexacto en los datos de aprendizaje. RAG alivia este problema al obligarte a "responder según el texto original que buscaste".
 
-```
+```text
 일반 LLM:  사용자 질문 → LLM → 답변 (학습 데이터에 의존, 환각 위험)
 RAG:       사용자 질문 → [검색] → 관련 문서 발견 → LLM + 문서 → 답변 (근거 있음)
 ```
@@ -116,7 +116,7 @@ Una consulta "Gapmok Inwol Yongshin" debe buscar libros de texto coreanos, texto
 
 ### 3.1 Flujo general de datos
 
-```
+```text
 ┌─────────────────────────────────────────────────────────┐
 │                 0단계: 데이터 수집·정제                     │
 │  원본 PDF/MD/TXT → 구조화 마크업 (--- 구분선, 출처 표기)   │

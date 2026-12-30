@@ -50,7 +50,7 @@ Por ejemplo, pensemos en una colección `store_inventory` que usa `_id: { produc
 
 mongos arma los sublotes en `BatchWriteOp::targetBatch` de `src/mongo/s/write_ops/batch_write_op.cpp`. El comentario de las líneas 263-292 describe así la regla de ordered.
 
-```
+```cpp
 // Targeting of ordered batches is a bit more complex - to respect the ordering of the
 // batch, we can only send:
 // A) a single targeted batch to one shard endpoint
@@ -107,7 +107,7 @@ Suponemos que, con la shard key hashed, los documentos se asignan a los S shards
 
 La fórmula general es la siguiente.
 
-```
+```text
 기대 왕복 수 = 1 + (n − 1) × (1 − 1/S)
 n = 1,000, S = 5 → 1 + 999 × 0.8 = 800.2
 ```

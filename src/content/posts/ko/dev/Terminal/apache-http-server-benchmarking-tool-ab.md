@@ -48,7 +48,7 @@ ab -n 500 -c 20 http://google.com/
 
 이 명령어의 출력은 서버의 응답 시간, 초당 요청 수, 테스트에 소요된 시간 및 기타 다양한 성능 메트릭에 대한 정보를 제공합니다.
 
-```
+```text
 This is ApacheBench, Version 2.3 <$Revision: 1901567 $>
 Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
 Licensed to The Apache Software Foundation, http://www.apache.org/

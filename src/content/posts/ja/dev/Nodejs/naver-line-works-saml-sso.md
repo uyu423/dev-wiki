@@ -39,7 +39,7 @@ NAVER WORKS(旧LINE WORKS)は韓国の企業向けメッセンジャー及びコ
 
 ### このドキュメントの範囲
 
-```
+```text
 NAVER WORKS IdP ←→ Next.js App Router (SP)
                     ├── SAML 認証フロー
                     ├── セッション管理 (JWE)
@@ -284,7 +284,7 @@ pnpm add xml-crypto @xmldom/xmldom
 
 ### 推奨ファイル構造
 
-```
+```text
 src/
 ├── lib/auth/
 │   ├── config.ts        # 環境変数ベースの設定 (SAML, セッション, アクセス制御)

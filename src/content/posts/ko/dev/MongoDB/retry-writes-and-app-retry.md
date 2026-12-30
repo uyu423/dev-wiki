@@ -129,7 +129,7 @@ retryable writes 명세는 재전송 규칙을 이렇게 정한다.
 
 ### 두 숫자를 따로 센다
 
-```
+```text
 서버로 간 전송 최대          = 애플리케이션 실행 수 × 2
 엔진에서 겹쳐 도는 사본 최대 = 애플리케이션 실행 수
 ```
@@ -172,7 +172,7 @@ Java 드라이버의 CSOT(Client-Side Operation Timeout, `timeoutMS`)는 서버 
 1. 애플리케이션 재시도에 간격을 둔다. 간격 0의 `FixedBackOff`는 사본을 즉시 겹쳐 올린다. `ExponentialBackOffWithMaxRetries`로 간격을 늘리고 컨슈머가 많으면 지터(무작위 흔들림)를 더한다. 간격을 둬도 서버가 멈춰 있으면 사본은 쌓인다. 간격은 쌓이는 속도를 늦추고 서버가 회복할 시간을 번다.
 2. `maxTimeMS`를 소켓 타임아웃보다 짧게 둔다. 예를 들어 `maxTimeMS` 20초, `socketTimeoutMS` 30초로 둔다. 서버가 먼저 멈추면 드라이버 재전송이 생기지 않는다.
 3. 재시도 대기와 처리 시간의 합이 `max.poll.interval.ms`(Kafka 기본값 300000ms)를 넘지 않게 한다. 넘으면 컨슈머가 그룹에서 빠지고 [오프셋 커밋이 실패한다](/ko/dev/Kafka/kafka-consumer-group-offset-commit-error-reasons-and-solutions). Spring Kafka의 기본 BackOffHandler는 대기하는 동안 컨슈머 스레드를 재운다. 넉넉하게 잡는 기준식은 아래와 같다.
-   ```
+   ```text
    max.poll.records × (한 번 실행 최대 시간 × 실행 수 + 대기 합) < max.poll.interval.ms
    ```
    한 번 실행 최대 시간은 소켓 타임아웃 × 2로 잡는다. 위 예시라면 레코드 하나가 4번 실행에 240초를 쓴다.

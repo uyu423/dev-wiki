@@ -30,7 +30,7 @@ tags: ["ci-cd","changelog","release","conventional-commits","automation","github
 
 ### Conventional Commits 형식
 
-```
+```text
 type(scope): description
 
 [optional body]

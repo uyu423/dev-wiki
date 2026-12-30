@@ -31,7 +31,7 @@ If this setting is present, it takes priority over the `ultrathink` keyword.
 
 Using Extended Thinking in the API:
 
-```
+```text
 thinking: { type: "enabled", budget_tokens: 5000 }
 ```
 
@@ -51,7 +51,7 @@ Practical impact:
 
 > "Refactor this function"
 
-```
+```text
 # Without LSP: Claude edits code, and you only discover errors after running
 # With LSP: Claude detects type errors as it edits and fixes them immediately
 ```

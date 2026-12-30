@@ -129,7 +129,7 @@ retryable writes 规范这样规定重发规则。
 
 ### 两个数字分开计算
 
-```
+```text
 서버로 간 전송 최대          = 애플리케이션 실행 수 × 2
 엔진에서 겹쳐 도는 사본 최대 = 애플리케이션 실행 수
 ```
@@ -172,7 +172,7 @@ Java 驱动的 CSOT（Client-Side Operation Timeout，`timeoutMS`）是把服务
 1. 应用程序重试之间留出间隔。间隔为 0 的 `FixedBackOff` 会立即叠加副本。用 `ExponentialBackOffWithMaxRetries` 拉长间隔，消费者多时再加上抖动（随机扰动）。即使留了间隔，只要服务器停住，副本仍会累积。间隔能减缓累积速度，并为服务器争取恢复时间。
 2. 把 `maxTimeMS` 设得比 socket 超时短。例如 `maxTimeMS` 20 秒，`socketTimeoutMS` 30 秒。服务器先停止，就不会产生驱动重发。
 3. 让重试等待与处理时间之和不超过 `max.poll.interval.ms`（Kafka 默认值 300000ms）。超过时消费者会离开消费组，[偏移量提交会失败（韩语）](/ko/dev/Kafka/kafka-consumer-group-offset-commit-error-reasons-and-solutions)。Spring Kafka 默认的 BackOffHandler 在等待期间会让消费者线程休眠。留足余量的基准式如下。
-   ```
+   ```text
    max.poll.records × (한 번 실행 최대 시간 × 실행 수 + 대기 합) < max.poll.interval.ms
    ```
    单次执行最长时间按 socket 超时 × 2 估算。以上面的示例来说，一条记录执行 4 次要花 240 秒。

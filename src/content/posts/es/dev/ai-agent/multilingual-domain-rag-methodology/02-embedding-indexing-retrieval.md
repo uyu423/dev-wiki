@@ -74,7 +74,7 @@ Incluso en el ámbito de TI, las abreviaturas cortas suelen ser términos clave:
 
 JSONL (JSON Lines) es un formato que almacena un objeto JSON por línea y se puede transmitir línea por línea sin cargar todo en la memoria, lo que lo hace adecuado para manejar grandes cantidades de datos fragmentados. Una matriz JSON normal (`[{...}, {...}]`) requiere analizar el archivo completo, pero JSONL es libre de leer solo líneas específicas o agregarlas al final.
 
-```
+```text
 data/
 ├── chunks.jsonl           # 원본 청크 (chunk_id, source, page, lang, text)
 ├── chunks_meta.jsonl      # 검색 결과 반환용 메타+텍스트
@@ -92,7 +92,7 @@ Tiempo total de reconstrucción: aproximadamente de 3 a 5 minutos para 9586 frag
 
 ### 7.1 Canal de búsqueda de 2 etapas
 
-```
+```text
            쿼리: "갑목 인월 용신 조후"
                      │
           ┌──────────┼──────────┐
@@ -170,7 +170,7 @@ _KOREAN_TO_HANJA = {
 ```
 
 **Proceso de procesamiento de consultas:**
-```
+```text
 입력 쿼리: "갑목 인월 용신"
     ↓ Kiwi 토큰화
 토큰: ["갑목", "인", "월", "용신"]

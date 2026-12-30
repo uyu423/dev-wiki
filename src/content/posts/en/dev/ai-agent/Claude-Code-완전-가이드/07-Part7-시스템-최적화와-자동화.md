@@ -45,7 +45,7 @@ If you patch the system prompt incorrectly, Claude's performance can degrade sev
 
 When delegating long-running work to Claude, use an exponential backoff strategy.
 
-```
+```text
 check after 1m -> 2m -> 4m -> 8m -> ...
 ```
 
@@ -59,7 +59,7 @@ Press `Ctrl+B` while a command is running to send it to the background.
 
 > "I need to analyze a large codebase. Run 3 subagents in the background and have each analyze a different module."
 
-```
+```text
 # Claude:
 # - Agent 1: analyze /src/auth
 # - Agent 2: analyze /src/api

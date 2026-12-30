@@ -11,7 +11,7 @@ tags: ["ai-agent","oh-my-claudecode","multi-agent","orchestration","architecture
 
 ## Key Takeaway
 
-```
+```text
 ┌─────────────────────────────────────────┐
 │  OMC Team (Orchestration Layer)          │
 │  - 5-stage pipeline                      │
@@ -50,7 +50,7 @@ The built-in multi-agent collaboration tools provided by Claude Code. These serv
 
 ### File Structure
 
-```
+```text
 ~/.claude/teams/{team-name}/
 ├── config.json          # Team metadata + members array
 └── inboxes/
@@ -94,7 +94,7 @@ Tasks express dependencies through `blockedBy` and `blocks` arrays.
 
 ### Message Flow
 
-```
+```text
 Agent-A: SendMessage(type="message", recipient="Agent-B", content="...")
   ↓
 Appended to inboxes/Agent-B.json (read: false)
@@ -115,7 +115,7 @@ OMC Team **fully leverages** the native team infrastructure while adding the fol
 
 ### 5-Stage Pipeline
 
-```
+```text
 team-plan   → explore + planner decompose tasks
     ↓
 team-prd    → analyst refines requirements (optional)
@@ -131,7 +131,7 @@ team-fix    → auto-fix on failure (up to 3 retry loops)
 
 **Task assignment**: The lead pre-assigns tasks via `TaskUpdate(taskId, owner="worker-1")` before spawning workers. Workers only process tasks assigned to them.
 
-```
+```text
 Lead: TaskCreate(subject="Fix auth.ts")
 Lead: TaskUpdate(taskId="1", owner="worker-1")
 Lead: Task(team_name="my-team", name="worker-1", prompt="...")
@@ -237,7 +237,7 @@ COMMIT;
 - Needing minimal overhead for quick team setup
 - Working with Claude Code only (no OMC)
 
-```
+```text
 // Direct control example
 TeamCreate("my-project")
 TaskCreate("Implement backend API")

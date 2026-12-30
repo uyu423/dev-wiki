@@ -149,7 +149,7 @@ tags: ["java","springboot","maven","english"]
 > 
 > Here is an example of the structure of a Maven multi-module project:
 > 
-> ```
+> ```text
 > root
 > |-- pom.xml (parent pom)
 > |-- module1
@@ -162,7 +162,7 @@ tags: ["java","springboot","maven","english"]
 > 
 > To define a module in the parent `pom.xml` file, you can use the `<module>` element under the `<modules>` element, like this:
 >   
-> ```
+> ```xml
 > <modules>
 >   <module>module1</module>
 >   <module>module2</module>

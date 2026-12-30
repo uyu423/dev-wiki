@@ -74,7 +74,7 @@ Even in the IT domain, short abbreviations are often key terms: CI, CD, DB, VM, 
 
 JSONL (JSON Lines) is a format that stores one JSON object per line, and can be streamed line by line without loading the entire thing into memory, making it suitable for handling large amounts of chunk data. A regular JSON array (`[{...}, {...}]`) requires parsing the entire file, but JSONL is free to read only specific lines or append them to the end.
 
-```
+```text
 data/
 ├── chunks.jsonl           # 원본 청크 (chunk_id, source, page, lang, text)
 ├── chunks_meta.jsonl      # 검색 결과 반환용 메타+텍스트
@@ -92,7 +92,7 @@ Total rebuild time: approximately 3-5 minutes for 9,586 chunks (M1 Mac local)
 
 ### 7.1 2-Stage Search Pipeline
 
-```
+```text
            쿼리: "갑목 인월 용신 조후"
                      │
           ┌──────────┼──────────┐
@@ -170,7 +170,7 @@ _KOREAN_TO_HANJA = {
 ```
 
 **Query Processing Process:**
-```
+```text
 입력 쿼리: "갑목 인월 용신"
     ↓ Kiwi 토큰화
 토큰: ["갑목", "인", "월", "용신"]

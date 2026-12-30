@@ -12,7 +12,7 @@ Git reflog is a powerful tool for recovering lost commits or branches. Reflog ke
 
 To view the Git reflog, use the following command:
 
-```
+```sh
 git reflog
 ```
 
@@ -28,13 +28,13 @@ Let's say you accidentally deleted a branch that contained an important commit. 
 
 To do this, first, use the `git reflog` command to view the history of your Git repository:
 
-```
+```sh
 git reflog
 ```
 
 This will display a list of all the changes made to your Git repository, including commits, merges, and other operations. Identify the hash of the lost commit, and use it to create a new branch:
 
-```
+```sh
 git checkout -b new-branch <commit-hash>
 ```
 

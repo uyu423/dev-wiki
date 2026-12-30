@@ -57,7 +57,7 @@ graph LR
 
 ### Project Structure
 
-```
+```text
 requarks-wiki-mcp/
 ├── src/
 │   ├── index.ts              # Bootstrap: config → ctx → register tools → connect
@@ -307,7 +307,7 @@ By defining wiki structure, path rules, content style guides, and related docume
 
 ### Example Skill Directory Structure
 
-```
+```text
 ~/.claude/skills/wiki-knowledge-manager/
 ├── skill.md    # Skill definition (system prompt)
 └── ...

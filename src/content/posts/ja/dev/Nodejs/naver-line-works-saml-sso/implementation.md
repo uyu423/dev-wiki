@@ -13,7 +13,7 @@ tags: ["naver-works","nodejs","line-works","implementation","saml","nextjs","sso
 
 IdP SSOを使用するには、まずNAVER WORKS Developer ConsoleでSAML Appを登録する必要がある。
 
-```
+```text
 Developer Console → Apps → SAML Apps → 追加
 ```
 

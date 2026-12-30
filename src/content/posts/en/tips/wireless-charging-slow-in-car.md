@@ -49,7 +49,7 @@ Those numbers match the thresholds the phone carries.
 adb shell dumpsys thermalservice
 ```
 
-```
+```text
 SKIN  mHotThrottlingThresholds = [38.0, 40.0, 42.0, 45.0, 47.0, 60.0, 90.0]
 BAT   mHotThrottlingThresholds = [NaN, NaN, NaN, NaN, NaN, 55.0, 85.0]
 ```
@@ -182,7 +182,7 @@ To watch live, repeat that command every few seconds rather than streaming. Pipe
 
 Emitted every 10 seconds under the `E/BatteryDump` tag. Comma separated, 1-based for awk.
 
-```
+```text
 4339,1081,1500,3456,98,372,352,392,372,0,363,386,0,Charging,NO_CHARGING,Normal,Good,PDIC,...
  $1   $2   $3   $4  $5  $6  $7  $8  $9 $10 $11 $12 $13   $14        $15      $16   $17  $18
 ```

@@ -15,7 +15,7 @@ tags: []
 
 ### 증상
 
-```
+```text
 TypeError: signature reference uri not found
   at assertRequired (node-saml/lib/utility.js:10:15)
   at getVerifiedXml (node-saml/lib/xml.js:84:38)
@@ -91,7 +91,7 @@ export async function validateSAMLResponse(body) {
 
 ### 증상
 
-```
+```text
 /auth/callback?SAMLResponse=xVdZk6pKEn... 405 in 728ms
 ```
 
@@ -148,7 +148,7 @@ export async function POST(request: NextRequest) {
 
 SAML 인증은 성공하지만, 보호된 페이지로 리다이렉트 후 다시 로그인 페이지로 돌아간다. 세션이 유지되지 않음.
 
-```
+```text
 POST /auth/callback → 307 /admin → 307 /auth/login → SAML 재요청 (무한 루프)
 ```
 
@@ -199,7 +199,7 @@ return response
 
 ### 증상
 
-```
+```text
 TypeError: callbackUrl is required
   at SAML.initialize (node-saml/lib/saml.js:51:38)
 ```
@@ -220,7 +220,7 @@ TypeError: callbackUrl is required
 
 ### 증상
 
-```
+```text
 ⚠ Cross origin request detected from local.your-domain.com to /_next/* resource.
 ```
 
@@ -276,7 +276,7 @@ sudo security add-trusted-cert -d -r trustRoot \
 
 ### Step 3: /etc/hosts
 
-```
+```text
 127.0.0.1 local.your-domain.com
 ```
 
