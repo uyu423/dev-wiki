@@ -122,11 +122,14 @@ function suggestion(address: string, addresses: Set<string>): string {
   return 'Fix: look for the post with `pnpm post:find`, or remove the link';
 }
 
-/** Body without what an update of `updatedAt` is not needed for: spaces and the targets of links */
+/** Body without what an update of `updatedAt` is not needed for: spaces, targets of links, and repairs of code fences and escapes */
 const essence = (body: string): string =>
   body
     .replace(/\]\((?:\/|#)[^)\s]*\)/g, ']()')
-    .replace(/^([ \t>]*(?:`{3,}|~{3,}))[ \t]*[\w#+.-]*/gm, '$1')
+    .replace(/^([ \t>]*)(?:`{3,}|~{3,})[ \t]*[\w#+.-]*/gm, '$1```')
+    .replace(/\\$/gm, '')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
     .replace(/\s+/g, ' ')
     .trim();
 
