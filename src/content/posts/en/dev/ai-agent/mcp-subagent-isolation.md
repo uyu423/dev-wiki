@@ -249,7 +249,7 @@ Four layers matter:
 
 `plugins/acme-github/commands/pr.md`
 
-```markdown
+````markdown
 ---
 description: Look up a GitHub PR via a subagent
 argument-hint: <owner/repo> <pr-number> [query]
@@ -262,15 +262,15 @@ Look up a GitHub PR via a subagent to save the main context window.
 ## Usage
 
 ```
-/acme-github:pr <owner/repo> &lt;pr-number> [query]
-```text
+/acme-github:pr <owner/repo> <pr-number> [query]
+```
 
 ## How It Works
 
 1. Spawns a `github-researcher` subagent in a separate context
 2. The subagent fetches PR details, diff, and reviews via MCP
 3. Returns a concise summary to the main context
-```
+````
 
 ### 4) `skills/*/SKILL.md` sample (auto trigger + delegation)
 

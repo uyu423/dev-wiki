@@ -448,7 +448,7 @@ Perform security-focused code reviews to identify vulnerabilities.
 
 #### 2. 포괄적인 예시 제공
 
-```markdown
+`````markdown
 ## Examples
 
 ### Good Review Example
@@ -462,7 +462,7 @@ def login(username, password):
 ```
 
 **Review:**
-```markdown
+````markdown
 🔴 CRITICAL - SQL Injection (OWASP A03)
 - Line 2: User input directly in SQL query
 - Impact: Complete database compromise possible
@@ -475,7 +475,7 @@ user = db.query("SELECT * FROM users WHERE username=?", [username])
 - Line 3: Direct password comparison suggests plain text storage
 - Impact: Mass credential theft if DB compromised
 - Fix: Use bcrypt/argon2 for password hashing
-```text
+````
 
 ### Bad Review Example
 
@@ -490,7 +490,7 @@ user = db.query("SELECT * FROM users WHERE username=?", [username])
 ❌ No actionable fix
 "Fix the security problem"
 ```
-```text
+`````
 
 #### 3. 체크리스트 제공
 

@@ -249,7 +249,7 @@ mcp-subagent-plugins/
 
 `plugins/acme-github/commands/pr.md`
 
-```markdown
+````markdown
 ---
 description: GitHub PR을 서브에이전트로 조회
 argument-hint: <owner/repo> <pr-number> [query]
@@ -262,15 +262,15 @@ GitHub PR을 서브에이전트로 조회하여 메인 컨텍스트를 절약한
 ## Usage
 
 ```
-/acme-github:pr <owner/repo> &lt;pr-number> [query]
-```text
+/acme-github:pr <owner/repo> <pr-number> [query]
+```
 
 ## How It Works
 
 1. Spawns a `github-researcher` subagent in a separate context
 2. The subagent fetches PR details, diff, and reviews via MCP
 3. Returns a concise summary to the main context
-```
+````
 
 ### 4) `skills/*/SKILL.md` 샘플 (자동 트리거 + 위임)
 

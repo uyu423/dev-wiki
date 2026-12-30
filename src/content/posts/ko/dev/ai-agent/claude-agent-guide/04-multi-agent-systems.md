@@ -478,7 +478,7 @@ agent = Agent(
 
 #### 완벽한 CLAUDE.md 구조
 
-```markdown
+````markdown
 # Project Context
 
 ## Overview
@@ -493,17 +493,17 @@ FastAPI-based microservices platform for e-commerce.
 
 ## Directory Structure
 ```
-src/\
-├── api/          # API endpoints\
-├── models/       # SQLAlchemy models\
-├── services/     # Business logic\
-├── schemas/      # Pydantic schemas\
-└── utils/        # Utilities\
-tests/\
-├── unit/         # Unit tests\
-├── integration/  # Integration tests\
+src/
+├── api/          # API endpoints
+├── models/       # SQLAlchemy models
+├── services/     # Business logic
+├── schemas/      # Pydantic schemas
+└── utils/        # Utilities
+tests/
+├── unit/         # Unit tests
+├── integration/  # Integration tests
 └── e2e/          # End-to-end tests
-```text
+```
 
 ## Coding Standards
 
@@ -599,7 +599,7 @@ async def get_user_profile(user_id: int):
 - ❌ Commit commented-out code
 - ❌ Use mutable default arguments
 - ❌ Ignore type checker warnings
-```text
+````
 
 ### Subagent System Prompts
 
