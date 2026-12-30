@@ -38,7 +38,7 @@ const top = folder.split('/')[0];
           data-cat={category}
           aria-current={category === folder ? 'page' : category === top ? 'true' : undefined}
         >
-          {categoryName(category)}
+          {categoryName(category, lang)}
           <Icon name="arrow" />
         </a>
       </li>

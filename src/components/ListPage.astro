@@ -1,6 +1,6 @@
 ---
 // Home, category and tag lists. They look the same and differ in their set of posts.
-import { categoryName } from '../data/categories.ts';
+import { categoryName, categoryNames } from '../data/categories.ts';
 import { DEFAULT_LANG, type Lang } from '../i18n/langs.ts';
 import { fill, SITE_TITLE, UI } from '../i18n/ui.ts';
 import Base from '../layouts/Base.astro';
@@ -39,7 +39,7 @@ const noindex = tag !== undefined && isThinTag(index, lang, tag);
 // A tag page that stays out of search results is not offered as a version of the others.
 const indexed = versions.filter((v) => !tag || !isThinTag(index, v.lang, tag));
 
-const heading = tag ? `#${tag}` : folder ? ancestry(folder).map(categoryName).join(' / ') : ui.allPosts;
+const heading = tag ? `#${tag}` : folder ? categoryNames(ancestry(folder), lang) : ui.allPosts;
 const count = fill(ui.count, list.total);
 const place = page > 1 ? `, ${fill(ui.page, page)}` : '';
 const isHome = !tag && !folder;
@@ -62,7 +62,7 @@ const hasSubs = folder !== '' && index.subfolders(lang, category ?? '').length >
     : isHome
       ? [webSite(lang, absolute)]
       : folder
-        ? [breadcrumbs(index, lang, folderOf(folder), categoryName(folder), absolute)]
+        ? [breadcrumbs(index, lang, folderOf(folder), categoryName(folder, lang), absolute)]
         : []}
 >
   <a class="skip" href="#_list">{ui.skip}</a>

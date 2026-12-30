@@ -2,7 +2,7 @@
 import path from 'node:path';
 import type { APIRoute } from 'astro';
 import { siteConfig } from '../../../site.config.ts';
-import { categoryName } from '../../data/categories.ts';
+import { categoryNames } from '../../data/categories.ts';
 import { LANGS } from '../../i18n/langs.ts';
 import { UI } from '../../i18n/ui.ts';
 import { getIndex } from '../../lib/content.ts';
@@ -25,7 +25,7 @@ export async function getStaticPaths() {
         const picture: Picture = {
           lang,
           title: post.title,
-          place: ancestry(folder).map(categoryName).join(' / '),
+          place: categoryNames(ancestry(folder), lang),
           category: folder.split('/')[0] ?? '',
           siteName,
           host,

@@ -119,7 +119,7 @@ const setup = (dialog: HTMLDialogElement): void => {
         chip.type = 'button';
         chip.dataset.pick = id;
         chip.setAttribute('aria-pressed', String(id === category));
-        chip.innerHTML = `${highlight(id ? categoryName(id) : texts.all, [])} <b>${n}</b>`;
+        chip.innerHTML = `${highlight(id ? categoryName(id, lang) : texts.all, [])} <b>${n}</b>`;
         return chip;
       }),
     );

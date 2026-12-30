@@ -104,6 +104,14 @@ describe('post:check', () => {
     assert.deepEqual((await body('Text\n{.links-list}\n')).errors, ['wiki-syntax:10']);
   });
 
+  it('wants a display name for a new category', async () => {
+    const files = { [post('ko/dev/Kotlin/a')]: source(), [post('ko/dev/some-tool/a')]: source(), [post('ja/study/etc/a')]: source() };
+    const repo = setup();
+    for (const [file, content] of Object.entries(files)) write(repo, file, content);
+    const { findings } = await check(repo);
+    assert.deepEqual(findings.filter((f) => f.rule === 'category-name').map((f) => /"([^"]+)"/.exec(f.message)?.[1]).sort(), ['dev/some-tool', 'study/etc']);
+  });
+
   it('parses diagrams', async () => {
     const found = await body('```mermaid\nflowchart TD\n  A -->\n```\n');
     assert.deepEqual(rules(found.errors), ['mermaid']);

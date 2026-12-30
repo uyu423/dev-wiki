@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+import { categoryName, categoryNames, lacksName } from '../../src/data/categories.ts';
 import type { Lang } from '../../src/i18n/langs.ts';
 import {
   ancestry,
@@ -83,6 +84,17 @@ describe('categories', () => {
   });
   it('sorts subfolders by display name without regard to case', () => {
     assert.deepEqual(index.subfolders('ko', 'dev'), ['dev/ai-agent', 'dev/MongoDB', 'dev/npm', 'dev/Prometheus']);
+  });
+  it('puts Latin names before Korean ones and "Other" last', () => {
+    const some = new SiteIndex(['dev/Etc/a', 'dev/Summary/a', 'dev/ai-agent/a', 'dev/WAS/a'].map((p) => post('ko', p, '2024-01-01')));
+    assert.deepEqual(some.subfolders('ko', 'dev'), ['dev/ai-agent', 'dev/WAS', 'dev/Summary', 'dev/Etc']);
+  });
+  it('have a name in the language of the reader', () => {
+    assert.equal(categoryName('study/digging-deep-into-jvm', 'ko'), 'JVM 밑바닥까지 파헤치기');
+    assert.equal(categoryName('study/digging-deep-into-jvm', 'es'), 'Digging deep into the JVM');
+    assert.equal(categoryName('dev/Kotlin', 'ja'), 'Kotlin');
+    assert.equal(categoryNames(ancestry('dev/github-actions'), 'ko'), 'Dev / GitHub Actions');
+    assert.deepEqual(['dev/Kotlin', 'dev/WAS', 'dev/npm', 'x/some-tool', 'x/etc'].map((f) => lacksName(f, 'ko')), [false, false, false, true, true]);
   });
   it('contains folders that hold only folders', () => {
     assert.deepEqual(index.subfolders('ko', 'dev/ai-agent'), ['dev/ai-agent/papers']);

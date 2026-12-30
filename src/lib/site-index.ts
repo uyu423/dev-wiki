@@ -116,12 +116,13 @@ export class SiteIndex {
     return this.#folders.get(lang)?.has(folder) ?? false;
   }
 
-  /** Direct subfolders. The top level has a fixed order, the rest is alphabetical by display name. */
+  /** Direct subfolders. The top level has a fixed order, the rest is alphabetical by display name: Latin first, "Other" last. */
   subfolders(lang: Lang, folder: string): string[] {
     const found = this.folders(lang).filter((f) => folderOf(f) === folder);
     const rank = (f: string) => (folder ? -1 : (TOP_CATEGORIES.indexOf(f) + 1 || TOP_CATEGORIES.length + 1));
+    const isOther = (f: string) => Number(/\/etc$/i.test(f));
     return found.sort(
-      (a, b) => rank(a) - rank(b) || categoryName(a).localeCompare(categoryName(b), 'en', { sensitivity: 'base' }),
+      (a, b) => rank(a) - rank(b) || isOther(a) - isOther(b) || categoryName(a, lang).localeCompare(categoryName(b, lang), 'en', { sensitivity: 'base' }),
     );
   }
 

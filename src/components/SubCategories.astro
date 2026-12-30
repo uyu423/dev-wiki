@@ -1,5 +1,5 @@
 ---
-import { categoryName } from '../data/categories.ts';
+import { categoryName, nameWidth } from '../data/categories.ts';
 import type { Lang } from '../i18n/langs.ts';
 import { getIndex, href } from '../lib/content.ts';
 import { categoryPath } from '../lib/urls.ts';
@@ -22,8 +22,8 @@ const open = (parent: string, depth: number): { folder: string; depth: number }[
 const items = open(folder.split('/')[0] ?? '', 0);
 // Two columns are 120px wide each. Folders with long names need the full width;
 // deeper levels are indented and have room for less.
-const wide = items.some((i) => i.depth === 0 && categoryName(i.folder).length > 15);
-const long = items.some((i) => i.depth > 0 && categoryName(i.folder).length > 9);
+const wide = items.some((i) => i.depth === 0 && nameWidth(categoryName(i.folder, lang)) > 15);
+const long = items.some((i) => i.depth > 0 && nameWidth(categoryName(i.folder, lang)) > 9);
 ---
 
 <ul class:list={['plain', { wide }]}>
@@ -36,7 +36,7 @@ const long = items.some((i) => i.depth > 0 && categoryName(i.folder).length > 9)
           href={href(categoryPath(lang, f))}
           aria-current={f === folder ? 'page' : folder.startsWith(`${f}/`) ? 'true' : undefined}
         >
-          {categoryName(f)}
+          {categoryName(f, lang)}
           <Icon name="arrow" />
         </a>
       </li>

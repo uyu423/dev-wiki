@@ -1,6 +1,6 @@
 ---
 import { getEntry, render } from 'astro:content';
-import { categoryName } from '../data/categories.ts';
+import { categoryName, categoryNames } from '../data/categories.ts';
 import { seriesTitle } from '../data/series.ts';
 import type { Lang } from '../i18n/langs.ts';
 import { fill, UI } from '../i18n/ui.ts';
@@ -51,7 +51,7 @@ const searchData = {
   'data-pagefind-meta': 'tags[data-tags], topic[data-topic]',
   'data-pagefind-filter': 'category[data-category], date[data-date]',
   'data-tags': post.tags.join(' '),
-  'data-topic': ancestry(place).map(categoryName).join(' / '),
+  'data-topic': categoryNames(ancestry(place), lang),
   'data-date': post.createdAt.toISOString(),
   'data-category': category,
 };
@@ -105,7 +105,7 @@ export type PostStrings = typeof strings;
               <nav class="path" aria-label={ui.path}>
                 <ol class="plain">
                   {ancestry(folder).map((f) => (
-                    <li><a href={href(categoryPath(lang, f))}>{categoryName(f)}</a></li>
+                    <li><a href={href(categoryPath(lang, f))}>{categoryName(f, lang)}</a></li>
                   ))}
                 </ol>
               </nav>

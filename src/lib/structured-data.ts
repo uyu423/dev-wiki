@@ -23,7 +23,7 @@ export const webSite = (lang: Lang, absolute: Absolute) => ({
 export function breadcrumbs(index: SiteIndex, lang: Lang, folders: string, title: string | undefined, absolute: Absolute) {
   const items = [
     { name: UI[lang].siteName, path: homePath(lang) },
-    ...ancestry(folders).map((folder) => ({ name: categoryName(folder), path: index.categoryHref(lang, folder) })),
+    ...ancestry(folders).map((folder) => ({ name: categoryName(folder, lang), path: index.categoryHref(lang, folder) })),
     ...(title === undefined ? [] : [{ name: title, path: undefined }]),
   ];
   return {

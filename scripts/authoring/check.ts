@@ -5,9 +5,10 @@
 // posts of the old wiki do not block anybody who has not touched them.
 import fs from 'node:fs';
 import path from 'node:path';
+import { lacksName } from '../../src/data/categories.ts';
 import { REDIRECTS } from '../../src/data/redirects.ts';
 import { DEFAULT_LANG, isLang, LANGS, type Lang } from '../../src/i18n/langs.ts';
-import { SiteIndex } from '../../src/lib/site-index.ts';
+import { ancestry, folderOf, SiteIndex } from '../../src/lib/site-index.ts';
 import { postPath } from '../../src/lib/urls.ts';
 import { analyze, type Link, type Markdown } from './markdown.ts';
 import { mermaidError } from './mermaid.ts';
@@ -278,6 +279,11 @@ export async function checkPosts(repo: Repo, options: CheckOptions = {}): Promis
     for (const problem of post.problems) report(problem.line, 'frontmatter', 'error', problem.message);
     try {
       new SiteIndex([post.post]);
+      for (const folder of ancestry(folderOf(post.path))) {
+        if (lacksName(folder, post.lang)) {
+          report(1, 'category-name', 'style', `category "${folder}" has no display name for "${post.lang}", readers would see a part of the address. Fix: add it to src/data/categories.ts`);
+        }
+      }
     } catch (error) {
       report(1, 'place', 'error', `${(error as Error).message}. Fix: rename the file`);
     }

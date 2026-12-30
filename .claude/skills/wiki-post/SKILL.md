@@ -30,7 +30,7 @@ description: 요우데브위키(wiki.yowu.dev)의 글을 검색, 작성, 수정,
    pnpm -s post:new dev/Kotlin/flow-shared-in --title "…" --description "…" --tags kotlin,flow
    ```
 
-   날짜도 함께 들어가므로 `post:touch`는 필요 없다. 경고가 나오면 고친다. 새 분류라는 경고가 나오면 기존 분류를 다시 본다.
+   날짜도 함께 들어가므로 `post:touch`는 필요 없다. 경고가 나오면 고친다. 새 분류라는 경고가 나오면 기존 분류를 다시 본다. 그래도 새 분류가 필요하면 `src/data/categories.ts`에 화면에 보일 이름을 언어별로 넣는다.
 5. **본문을 쓴다.** `yowu-write-wiki` skill이 있으면 함께 쓴다. `pnpm -s post:find --related <경로>`로 관련 글을 찾아 문장 속에 링크하고 `## 관련 문서`에 적는다.
 6. **[검사하고 게시](#검사와-게시)한다.**
 7. **다른 언어로도 올릴지 묻는다.** 이미 요청했으면 묻지 않고 한다.
