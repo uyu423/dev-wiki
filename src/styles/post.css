@@ -1,8 +1,7 @@
-/* ---- Posts: the text on the left, the contents on the right. Title and text share the left edge of the page.
-   In the document the contents come first: with the keyboard they are reached before a long text ---- */
-.post .grid{--side:272px;--gap:48px;grid-template-columns:minmax(0,42.75rem) var(--side);justify-content:space-between;column-gap:var(--gap)}
+/* ---- Posts: the contents on the left, like the categories of a list. Title and text start where the list of the home page does ---- */
+.post .grid{--side:264px;--gap:48px;grid-template-columns:var(--side) minmax(0,1fr);column-gap:var(--gap)}
 .post .board{padding-block:6px 28px}
-.post .c3{grid-column:1/-1;min-width:0}
+.post .c3{grid-column:2;min-width:0}
 .post h1{max-width:21em;text-wrap:pretty}
 
 /* Where the post is, in one quiet line above its title */
@@ -31,18 +30,19 @@
 [data-share=copy].ok .done{visibility:visible;color:var(--ink);font-weight:700}
 .share [role=status]:not(.sr){flex-basis:100%;padding-inline:10px;font-size:14px;color:var(--caution)}
 
-/* ---- Table of contents ---- */
+/* ---- Table of contents. Set to the right, against the text it belongs to; an h3 is indented from there ---- */
 .read{padding-block:48px 24px}
-.side{grid-column:2;grid-row:1;position:sticky;top:28px;max-height:calc(100vh - 56px);overflow-y:auto;scrollbar-width:thin}
+.side{position:sticky;top:28px;max-height:calc(100vh - 56px);overflow-y:auto;scrollbar-width:thin}
+.toc{text-align:right;text-wrap:balance}
 .toc a{display:block;padding:7px 10px;font-size:15.5px;line-height:1.5;text-decoration:none;color:var(--muted);border-radius:var(--r)}
 .toc a:hover{color:var(--ink)}
 /* Only the h3 of the section being read are open */
 .toc .d3{display:none}
 .toc .d3.open{display:block}
-.toc .d3 a{padding:5px 10px 5px 24px;font-size:14.5px}
+.toc .d3 a{padding:5px 24px 5px 10px;font-size:14.5px}
 .toc .d2.in a{background:var(--mark);color:var(--ink);font-weight:700}
 .toc .d3 a[aria-current]{color:var(--ink);font-weight:700}
-.col{grid-column:1;grid-row:1;min-width:0}
+.col{min-width:0}
 
 /* ---- End of a post ---- */
 .end h2{margin:44px 0 8px;font-size:18px;font-weight:700;letter-spacing:-.022em}

@@ -153,7 +153,11 @@ Object.assign(tests, {
     assert.equal(Math.round(title.left), Math.round(text.left));
     assert.ok(text.width >= 560 && text.width <= 700, `text ${text.width}px`);
     assert.ok(side.width <= text.width * 0.42, `contents ${side.width}px beside ${text.width}px`);
-    assert.ok(side.left >= text.right + 24, 'the contents are on the right');
+    assert.ok(side.right <= text.left - 24, 'the contents are on the left');
+    assert.equal(await page.$eval('.toc a', (a) => getComputedStyle(a).textAlign), 'right');
+    await page.goto(`${server.url}/`, { waitUntil: 'load' });
+    assert.equal(await page.$eval('.list .row h2', (h) => Math.round(h.getBoundingClientRect().left)), Math.round(text.left), 'posts and the home list start at the same place');
+    await page.goBack({ waitUntil: 'load' });
     await Promise.all([page.waitForNavigation(), page.click('.path li:first-child a')]);
     assert.ok(page.url().endsWith('/ko/dev'));
   },
@@ -211,6 +215,22 @@ Object.assign(tests, {
         await page.close();
       }
     }
+  },
+  async 'the letter after a link to another host is visible'(open) {
+    const page = await open(POST);
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    const widths = await page.$$eval('.md p a[target=_blank]', (links) =>
+      links.flatMap((a) => {
+        const next = a.nextSibling;
+        if (next?.nodeType !== Node.TEXT_NODE || !/^[가-힣]/.test(next.textContent ?? '')) return [];
+        const letter = document.createRange();
+        letter.setStart(next, 0);
+        letter.setEnd(next, 1);
+        return [letter.getBoundingClientRect().width];
+      }),
+    );
+    assert.ok(widths.length > 0, 'the test post has a link with a Korean particle behind it');
+    assert.ok(widths.every((w) => w > 9), `widths ${widths.join(', ')}`);
   },
   async 'links to other hosts open a new window and say so'(open) {
     for (const address of ['/', POST]) {
