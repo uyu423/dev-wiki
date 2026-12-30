@@ -8,7 +8,7 @@ import { serve } from './serve.ts';
 
 const args = process.argv.slice(2);
 const option = (name: string) => args.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
-const out = option('to') ?? '/opt/data/cache/scratch/wiki-shots';
+const out = option('to') ?? 'tmp/shots';
 const chosen = args.filter((arg) => !arg.startsWith('--'));
 const pages = chosen.length
   ? chosen.map((arg) => arg.split('=') as [string, string])
