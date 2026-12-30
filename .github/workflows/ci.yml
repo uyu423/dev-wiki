@@ -1,0 +1,30 @@
+name: Checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # The same steps as in deploy.yml. The uploaded artifact is not deployed.
+      - uses: withastro/action@v6
+        with:
+          node-version: 24
+          build-cmd: pnpm run verify
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+      - run: pnpm test:ui
+        env:
+          # Part of the runner image
+          CHROME_PATH: /usr/bin/google-chrome
