@@ -1,6 +1,6 @@
 ---
-title: "도커 핸드북"
-description: "내가 볼려고 필요한 것들만 정리함"
+title: "Docker 설치, 빌드, ECR 로그인 핸드북"
+description: "필요한 것만 추린 개인용 정리다. 설치와 데몬 확인, WSL2의 iptables 문제, 이미지 빌드와 AWS ECR 사용을 담았다."
 createdAt: 2023-01-27T07:59:02.025Z
 updatedAt: 2026-02-17T10:08:18.754Z
 tags: ["docker"]

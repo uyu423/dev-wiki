@@ -1,6 +1,6 @@
 ---
-title: "MCP 서브에이전트 격리 패턴 (Context7 아이디어를 Atlassian/GitHub에 확장)"
-description: "MCP 도구 응답 노이즈/폭발 문제를 서브에이전트 격리 패턴으로 해결하는 구조와 정량적 이득(33~94%) + 샘플 구성 정리"
+title: "MCP 응답을 서브에이전트로 격리하는 패턴"
+description: "MCP 도구 응답이 메인 컨텍스트를 채우는 문제를 서브에이전트 격리, 요약/전문 모드, 읽기/쓰기 분리로 푼다. 33~94% 이득이다."
 createdAt: 2026-03-16T15:27:31.503Z
 updatedAt: 2026-03-16T16:35:25.539Z
 tags: ["context-window","context7","atlassian","progressive-disclosure","read-write-separation","subagent","mcp","github"]

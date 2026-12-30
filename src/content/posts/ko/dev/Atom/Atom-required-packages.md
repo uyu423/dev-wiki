@@ -1,6 +1,6 @@
 ---
-title: "Atom Editor 초보자의 필수 패키지 정리"
-description: ""
+title: "Atom 초보자를 위한 필수 패키지"
+description: "vim을 쓰던 사람이 Node.js 개발 환경을 목표로 고른 패키지다. 터미널, 코드 정렬, linter, 미니맵 등을 담았다."
 createdAt: 2022-11-24T04:40:28.290Z
 updatedAt: 2026-02-17T10:08:10.228Z
 tags: ["atom"]

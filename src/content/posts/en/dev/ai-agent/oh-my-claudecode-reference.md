@@ -1,6 +1,6 @@
 ---
-title: "Oh My ClaudeCode (OMC) Built-in Reference"
-description: "Developer-focused reference for OMC built-in agents, skills, and hooks: what they do, why they exist, and when to use them."
+title: "Oh My ClaudeCode built-in agents, skills and hooks"
+description: "A developer reference for what each built-in item of OMC does, why it exists, when to reach for it and when it is better to avoid it."
 createdAt: 2026-02-17T16:55:03.253Z
 updatedAt: 2026-02-17T16:55:04.518Z
 tags: ["skills","claude-code","mcp","ai-agent","oh-my-claudecode","plugin","hooks","omc","agents"]

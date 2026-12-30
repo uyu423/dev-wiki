@@ -1,5 +1,5 @@
 ---
-title: "Kotlin Flow retryWhenで試行回数が保証される再試行を作る"
+title: "Kotlin Flow retryWhenで回数が保証される再試行"
 description: "Kotlin Flowのflow、retryWhen、single、Result.foldを組み合わせて、試行回数の上限が保証される再試行を作る方法を、背景知識・シナリオ別の図・テストとともに説明する。"
 createdAt: 2026-09-29T14:00:43.033Z
 updatedAt: 2026-09-29T14:00:44.273Z

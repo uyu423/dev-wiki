@@ -1,6 +1,6 @@
 ---
-title: "Part 2: 埋め込み・インデキシング・検索"
-description: "デンス埋め込み、BM25、ハイブリッド検索、多言語クエリ拡張、ソースダイバーシティペナルティまでの検索エンジン設計をカバーしたドキュメント。"
+title: "多言語RAG 2: 埋め込み・インデックス・検索"
+description: "デンス埋め込みと BM25 を組み合わせたハイブリッド検索に、多言語クエリ拡張とソース多様性ペナルティを加えた検索エンジンの設計を扱う。"
 createdAt: 2026-03-17T13:25:41.446Z
 updatedAt: 2026-03-17T13:25:42.593Z
 tags: ["multilingual","embedding","bm25","hybrid-search","retrieval","rag"]

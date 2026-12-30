@@ -1,6 +1,6 @@
 ---
-title: "Part 12: Advanced Features and SDK"
-description: "Advanced Claude Code features, LSP integration, and SDK usage."
+title: "Claude Code Guide 12: Advanced features and SDK"
+description: "Extended thinking with ultrathink, LSP integration, building agents with the Claude Agent SDK and sharing settings with your team."
 createdAt: 2026-02-17T10:13:35.577Z
 updatedAt: 2026-02-17T10:13:36.759Z
 tags: ["sdk","claude-code"]

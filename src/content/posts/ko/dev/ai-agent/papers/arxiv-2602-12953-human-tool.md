@@ -1,6 +1,6 @@
 ---
-title: "Human Tool: An MCP-Style Framework for Human-Agent Collaboration (arXiv:2602.12953v1) 번역"
-description: "arXiv:2602.12953v1 논문 한국어 번역본 (원문 의미 최대 보존, 섹션별 페이지 분할)"
+title: "Human Tool 논문 번역: 인간-AI 협업 프레임워크"
+description: "arXiv 2602.12953v1을 원문 의미를 최대한 살려 섹션별로 옮겼다. AI가 워크플로를 이끌고 사람을 필요할 때 부르는 구조를 다룬다."
 createdAt: 2026-02-20T02:20:44.666Z
 updatedAt: 2026-02-20T03:04:43.620Z
 tags: []

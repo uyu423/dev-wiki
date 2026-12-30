@@ -1,6 +1,6 @@
 ---
-title: "Docker Engine 대체가능한 colima"
-description: ""
+title: "Docker Engine 대신 colima 쓰기"
+description: "라이선스 문제로 docker-engine을 버리고 docker-cli는 그대로 쓰려고 찾은 대안이다. 이름이 자꾸 안 떠올라 적어 둔다."
 createdAt: 2024-01-04T02:51:38.909Z
 updatedAt: 2026-02-17T10:08:17.315Z
 tags: ["docker"]

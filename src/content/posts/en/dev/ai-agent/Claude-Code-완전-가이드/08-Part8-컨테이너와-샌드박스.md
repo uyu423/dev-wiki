@@ -1,6 +1,6 @@
 ---
-title: "Part 08: Containers and Sandboxes"
-description: "English translation of Part 08: containers and sandboxing."
+title: "Claude Code Guide 08: Containers and sandboxes"
+description: "Keep risky work such as --dangerously-skip-permissions inside a container, set boundaries with /sandbox and drive a worker Claude."
 createdAt: 2026-02-17T10:18:43.350Z
 updatedAt: 2026-02-17T10:18:44.487Z
 tags: ["claude-code","docker","sandbox"]

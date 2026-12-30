@@ -1,6 +1,6 @@
 ---
-title: "Optimizing ffmpeg performance with Java"
-description: "Small tips for using ffmpeg in Java environment"
+title: "Tuning ffmpeg quality and CPU usage from Java"
+description: "Balance quality and file size with CRF and audio quality scale, and cap CPU use with -threads, with test results for a 1080p video."
 createdAt: 2023-01-25T13:29:26.894Z
 updatedAt: 2026-02-17T10:12:26.282Z
 tags: ["java","ffmpeg","english"]

@@ -1,6 +1,6 @@
 ---
-title: "06. 논의 — Human Tool (arXiv:2602.12953v1)"
-description: "arXiv:2602.12953v1 Section 6 (Discussion) 한국어 번역"
+title: "Human Tool 06: 논의"
+description: "주요 발견을 요약하고 사람을 호출 가능한 자원으로 다시 보는 관점이 더해 주는 것과 한계, 향후 연구를 다룬다."
 createdAt: 2026-02-20T02:32:34.757Z
 updatedAt: 2026-02-20T02:32:35.921Z
 tags: ["paper","discussion","hci","arxiv"]

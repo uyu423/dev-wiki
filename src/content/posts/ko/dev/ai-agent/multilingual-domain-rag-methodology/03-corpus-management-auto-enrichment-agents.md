@@ -1,6 +1,6 @@
 ---
-title: "Part 3: 코퍼스 관리·자동 강화·에이전트"
-description: "코퍼스 열화 유형, 중복 검사, 증분 최신화, self-improving RAG, LLM 에이전트 활용 아키텍처를 다룬 문서."
+title: "다국어 RAG 3: 코퍼스 관리와 자동 강화"
+description: "코퍼스가 낡는 유형과 중복 검사, 증분 최신화, 스스로 보강하는 RAG 사이클, LLM 에이전트가 검색을 쓰는 구조를 다룬다."
 createdAt: 2026-03-17T12:52:59.397Z
 updatedAt: 2026-03-17T12:55:10.476Z
 tags: ["agent","multilingual","corpus","retrieval","rag","automation"]

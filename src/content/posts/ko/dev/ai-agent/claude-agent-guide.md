@@ -1,6 +1,6 @@
 ---
 title: "Claude Agent 완전 가이드"
-description: "Anthropic 공식 가이드 기반 Claude Agent 설계, 구현, 프로덕션 배포를 위한 종합 가이드 (2026)"
+description: "Anthropic 공식 가이드를 바탕으로 설계 원칙, 워크플로우 패턴, Tool 설계, Multi-Agent, 프로덕션 배포까지 안내하는 목차다."
 createdAt: 2026-02-13T13:29:20.179Z
 updatedAt: 2026-02-17T10:14:16.336Z
 tags: []

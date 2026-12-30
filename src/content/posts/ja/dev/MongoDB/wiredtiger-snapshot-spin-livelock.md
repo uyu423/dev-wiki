@@ -1,6 +1,6 @@
 ---
-title: "MongoDB WiredTiger スナップショットの pause ループは、実行待ちスレッドがコアより多いと livelock を起こしうる"
-description: "WiredTiger がスナップショットを作るときに使う pause ループには、yield も反復回数の上限もない。そのため実行待ちスレッドがコアより多いと、CPU を使い切りながら何の操作も終えられない livelock が起きうる。"
+title: "MongoDB 書き込み経路 3: WiredTiger の livelock"
+description: "WiredTiger のスナップショット作成の pause ループには yield も回数の上限もない。実行待ちスレッドがコアより多いと、CPU を使い切るのに何も終わらなくなりうる。"
 createdAt: 2026-11-05T04:59:46.864Z
 updatedAt: 2026-11-05T05:05:43.321Z
 tags: ["troubleshooting","concurrency","spinlock","livelock","wiredtiger","mongodb"]

@@ -1,6 +1,6 @@
 ---
-title: "Part 4: 확장·Production·IT 적용"
-description: "10K에서 1M+까지의 확장 전략, 프로덕션 구성 옵션, IT 조직 Knowledge Base 적용 구조와 운영 요구사항을 정리한 문서."
+title: "다국어 RAG 4: 확장, 프로덕션, IT 조직 적용"
+description: "약 1만 청크에서 100만 이상으로 키우는 단계별 전략, 프로덕션 구성 옵션, IT 회사 Knowledge Base에 적용하는 구조를 다룬다."
 createdAt: 2026-03-17T12:52:59.118Z
 updatedAt: 2026-03-17T12:53:02.155Z
 tags: ["retrieval","knowledge-base","production","multilingual","scaling","rag"]

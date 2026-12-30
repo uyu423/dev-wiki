@@ -1,6 +1,6 @@
 ---
-title: "requarks-wiki-mcp — Wiki.js MCP Server"
-description: "Wiki.js 인스턴스를 AI 에이전트의 지식 베이스로 활용할 수 있게 해주는 MCP 서버. 29개 도구(읽기 19 + 쓰기 10), 3개 내장 리소스, 다중 안전장치, LLM 친화적 에러 처리 포함."
+title: "requarks-wiki-mcp: Wiki.js MCP 서버"
+description: "AI 에이전트가 Wiki.js를 지식 베이스로 쓰게 해 주는 서버다. 읽기 19개와 쓰기 10개 도구, 다중 안전장치를 갖췄다."
 createdAt: 2026-02-16T13:27:31.879Z
 updatedAt: 2026-02-17T10:14:48.390Z
 tags: ["ai-agent","knowledge-base","graphql","wikijs","claude-code","typescript","mcp"]

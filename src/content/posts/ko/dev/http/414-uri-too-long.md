@@ -1,6 +1,6 @@
 ---
-title: "414 URI Too Long 대응 — nginx와 Reactor Netty 양쪽 확인"
-description: "리버스 프록시(nginx)와 Reactor Netty(Spring WebFlux) 양쪽의 요청 라인 길이 한계를 점검하는 414 Request-URI Too Long 트러블슈팅 가이드. nginx 버퍼만으로는 부족한 이유와 레이어 판별법."
+title: "414 URI Too Long 대응: nginx와 Reactor Netty"
+description: "요청 라인 길이 한계는 프록시와 WAS에 따로 있어 nginx 버퍼만 키워서는 안 풀릴 수 있다. 어느 쪽이 414를 내는지 판별한다."
 createdAt: 2026-06-04T06:18:30.115Z
 updatedAt: 2026-06-04T06:45:16.982Z
 tags: ["http","troubleshooting","netty","reactor-netty","spring-boot","webflux","414","reverse-proxy","nginx"]

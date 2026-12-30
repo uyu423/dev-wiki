@@ -1,6 +1,6 @@
 ---
 title: "다국어 도메인 특화 RAG 구축 방법론"
-description: "다국어 코퍼스를 대상으로 한 도메인 특화 RAG 파이프라인의 전체 설계, 핵심 용어, 아키텍처, 설계 원칙을 정리한 개요 문서."
+description: "사주명리학을 주제로 로컬에서 만든 토이 프로젝트를 역분석해 용어, 아키텍처, 설계 원칙을 정리한 4편의 개요다."
 createdAt: 2026-03-17T12:53:00.178Z
 updatedAt: 2026-03-17T12:53:01.467Z
 tags: ["retrieval","rag","ai-agent","embedding","multilingual","bm25","hybrid-search"]

@@ -1,6 +1,6 @@
 ---
-title: "Part 3: Corpus Management, Auto-Enrichment, and Agents"
-description: "Documents covering types of corpus deterioration, redundancy checking, incremental updating, self-improving RAG, and LLM agent utilization architecture."
+title: "Multilingual RAG 3: corpus upkeep and auto-enrichment"
+description: "How a corpus goes stale, duplicate checks, incremental updates, a self-improving RAG cycle and how LLM agents search through the pipeline."
 createdAt: 2026-03-17T13:14:04.098Z
 updatedAt: 2026-03-17T13:14:05.273Z
 tags: ["rag","agent","automation","retrieval","corpus","multilingual"]

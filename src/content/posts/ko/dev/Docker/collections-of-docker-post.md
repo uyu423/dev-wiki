@@ -1,6 +1,6 @@
 ---
-title: "Docker 관련 좋은 기술 포스트 모음집"
-description: ""
+title: "Docker 기술 포스트 모음"
+description: "Docker Compose 개발 환경 구성, fly.io 무료 배포, Elastic Beanstalk 멀티 컨테이너 배포 글의 링크를 모았다."
 createdAt: 2022-11-24T15:10:23.365Z
 updatedAt: 2026-02-17T10:08:15.911Z
 tags: ["collections","docker"]

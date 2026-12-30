@@ -1,6 +1,6 @@
 ---
-title: "10. 코루틴의 활용과 마무리"
-description: ""
+title: "코틀린 코루틴 10: 활용과 마무리"
+description: "callback hell을 푸는 코루틴의 특징과 활용처를 정리하고 RestTemplate, WebClient, WebFlux, 동시성 테스트 예제를 담았다."
 createdAt: 2024-07-22T07:01:16.400Z
 updatedAt: 2026-02-17T10:10:48.276Z
 tags: ["study","coroutine","kotlin"]

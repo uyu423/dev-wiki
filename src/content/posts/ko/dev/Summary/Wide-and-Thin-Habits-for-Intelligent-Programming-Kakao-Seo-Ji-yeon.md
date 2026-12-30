@@ -1,6 +1,6 @@
 ---
-title: "지적 프로그래밍을 위한 넓고 얇은 습관 - 카카오 서지연"
-description: ""
+title: "지적 프로그래밍을 위한 넓고 얇은 습관 (카카오 서지연)"
+description: "codacy, codecov와 CI로 자동 검증하고 고수를 follow하며 발표와 SNS로 지식을 나누는 습관을 적은 발표 메모다."
 createdAt: 2022-11-24T04:41:05.585Z
 updatedAt: 2026-02-17T10:09:28.268Z
 tags: ["seminar"]

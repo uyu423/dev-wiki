@@ -1,6 +1,6 @@
 ---
-title: "Part 3: コーパス管理・自動強化・エージェント"
-description: "コーパス劣化タイプ、冗長検査、増分最新化、self-improving RAG、LLMエージェント活用アーキテクチャを扱った文書。"
+title: "多言語RAG 3: コーパス管理と自動強化"
+description: "コーパスが劣化する型と重複検査、増分更新、自ら補強する RAG のサイクル、LLM エージェントが検索を使うアーキテクチャを扱う。"
 createdAt: 2026-03-17T13:27:34.428Z
 updatedAt: 2026-03-17T13:27:35.602Z
 tags: ["rag","automation","retrieval","agent","corpus","multilingual"]

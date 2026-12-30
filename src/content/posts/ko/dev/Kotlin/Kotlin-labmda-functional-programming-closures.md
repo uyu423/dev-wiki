@@ -1,6 +1,6 @@
 ---
-title: "코틀린 람다 표현식으로 살펴보는 함수형 프로그래밍의 클로져(Closure)"
-description: ""
+title: "Kotlin 람다로 보는 클로저(Closure)"
+description: "람다가 바깥 범위의 자유 변수를 캡처해 읽고 고치는 방식을 예제로 보고, 고차 함수와 partial application까지 연결한다."
 createdAt: 2022-12-22T14:18:13.961Z
 updatedAt: 2026-02-17T10:08:48.722Z
 tags: ["lambda","closure","kotlin"]

@@ -1,6 +1,6 @@
 ---
-title: "Part 04: 컨텍스트 관리의 예술"
-description: ""
+title: "Claude Code 가이드 04: 컨텍스트 관리"
+description: "HANDOFF.md로 미리 압축하고 터미널 탭으로 작업을 나누며, /clone과 /half-clone, /context로 대화를 다루는 방법이다."
 createdAt: 2026-02-12T03:41:52.717Z
 updatedAt: 2026-02-17T10:13:36.367Z
 tags: ["claude-code"]

@@ -1,6 +1,6 @@
 ---
-title: "2016 OSS 개발자 포럼 AWS 입문 세미나"
-description: ""
+title: "2016 OSS 개발자 포럼 AWS 입문 세미나 후기"
+description: "조교로 참여한 세미나에서 주운 팁이다. awesome-aws, aws-shell, AWS 한국 사용자 모임과 발표 자료를 모았다."
 createdAt: 2022-11-24T04:41:01.386Z
 updatedAt: 2026-02-17T10:09:20.274Z
 tags: ["aws","seminar"]

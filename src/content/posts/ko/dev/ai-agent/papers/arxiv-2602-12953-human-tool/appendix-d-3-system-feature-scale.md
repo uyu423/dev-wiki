@@ -1,6 +1,6 @@
 ---
-title: "부록 D.3 시스템 평가용 자체 척도 — Human Tool (arXiv:2602.12953v1)"
-description: "arXiv:2602.12953v1 Appendix D.3 + Table 3 한국어 번역"
+title: "Human Tool 부록 D.3: 시스템 평가 척도"
+description: "인간 역량, 개입 시점, 인간과 LLM의 소통을 평가하려고 직접 설계한 System Feature Scale과 Table 3을 옮겼다."
 createdAt: 2026-02-20T02:43:27.318Z
 updatedAt: 2026-02-20T02:43:28.503Z
 tags: ["scale","paper","evaluation","arxiv"]

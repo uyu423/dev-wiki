@@ -1,6 +1,6 @@
 ---
-title: "Part 01: 에이전틱 개발자의 사고방식"
-description: ""
+title: "Claude Code 가이드 01: 에이전틱 개발자의 사고방식"
+description: "큰 문제를 분해하는 습관, 계획 모드와 YOLO 모드를 고르는 기준, 컨텍스트를 관리하는 전략을 다룬다."
 createdAt: 2026-02-12T03:39:45.365Z
 updatedAt: 2026-02-17T10:13:30.332Z
 tags: ["claude-code"]

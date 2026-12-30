@@ -1,6 +1,6 @@
 ---
-title: "PromQL"
-description: ""
+title: "PromQL basics: selecting and aggregating metrics"
+description: "How metric names, labels, functions and ranges select and aggregate Prometheus data, with simple samples and more complex queries."
 createdAt: 2022-12-26T10:55:45.428Z
 updatedAt: 2026-02-17T10:12:42.294Z
 tags: ["promql","prometheus","english"]

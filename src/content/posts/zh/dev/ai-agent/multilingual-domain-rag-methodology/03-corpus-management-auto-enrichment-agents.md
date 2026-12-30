@@ -1,6 +1,6 @@
 ---
-title: "Part 3: 语料库管理、自动增强与代理"
-description: "文档涵盖语料库退化、冗余检查、增量更新、自我改进 RAG 和 LLM 代理利用架构的类型。"
+title: "多语言 RAG 3：语料库管理与自动增强"
+description: "介绍语料库变质的几种类型、新文档的重复检查和增量更新，以及能够自我补充语料的 RAG 循环和 LLM 代理使用检索的整体架构。"
 createdAt: 2026-03-17T13:41:46.924Z
 updatedAt: 2026-03-17T13:41:48.116Z
 tags: ["retrieval","rag","agent","automation","multilingual","corpus"]

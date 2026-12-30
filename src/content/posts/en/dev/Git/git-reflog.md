@@ -1,6 +1,6 @@
 ---
-title: "Git Reflog"
-description: ""
+title: "Git reflog: recovering lost commits"
+description: "The reflog keeps track of changes even after you delete them, so you can find the hash of a lost commit and restore it on a new branch."
 createdAt: 2023-02-17T17:22:03.886Z
 updatedAt: 2026-02-17T10:12:18.295Z
 tags: ["git"]

@@ -1,6 +1,6 @@
 ---
-title: "Por qué la carga inalámbrica es tan lenta en el coche — el móvil recorta la corriente desde 38 °C (Audi A5 + Galaxy S25+)"
-description: "¿La carga solo va lenta en la base inalámbrica del coche? Suele ser el calor, no un ajuste. Medido: el límite de entrada baja de 1500 a 1000 mA a 38 °C, y cómo sortear el tope de 5 MiB del búfer de logs de Samsung."
+title: "Carga inalámbrica lenta en el coche: el móvil frena a 38 °C"
+description: "Un Galaxy S25+ baja su límite de entrada de 1500 a 1000 mA a 38 °C. Mediciones con adb y cómo registrar la carga mientras se conduce."
 createdAt: 2026-07-29T01:40:59.634Z
 updatedAt: 2026-07-29T01:41:00.886Z
 tags: ["thermal","adb","troubleshooting","android-auto","android-16","wireless-charging","battery","samsung"]

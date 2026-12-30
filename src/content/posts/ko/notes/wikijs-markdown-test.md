@@ -1,6 +1,6 @@
 ---
-title: "Wiki.js 마크다운 요소 테스트 페이지"
-description: "Wiki.js에서 지원하는 모든 마크다운 요소의 렌더링을 확인하기 위한 테스트 페이지"
+title: "Wiki.js 마크다운 요소 렌더링 테스트"
+description: "제목, 목록, 텍스트 서식, 첨자, 키보드 키처럼 Wiki.js가 지원하는 마크다운 요소가 어떻게 보이는지 확인하는 페이지다."
 createdAt: 2026-02-16T16:00:12.510Z
 updatedAt: 2026-02-17T10:15:06.423Z
 tags: ["test","reference","wiki.js","마크다운","markdown"]

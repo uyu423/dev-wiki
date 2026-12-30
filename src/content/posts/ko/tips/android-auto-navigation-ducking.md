@@ -1,6 +1,6 @@
 ---
-title: "Android Auto 네비 안내 시 음악이 작아지는 원인은 폰의 프레임워크 자동 덕킹 (Audi A5 + 네이버 지도 + Apple Music)"
-description: "Android Auto로 네비 안내 음성이 나올 때 음악이 20%로 작아지는 원인은 차량(MMI)이 아니라 폰의 Android 프레임워크 자동 덕킹. dumpsys audio로 확인한 근거와 삼성 Sound Assistant 해결책."
+title: "Android Auto 내비 안내 때 음악이 작아지는 원인"
+description: "Audi A5에서 음악이 20%로 줄던 원인은 차량이 아니라 폰의 자동 덕킹이었다. dumpsys audio 근거와 Sound Assistant 설정이다."
 createdAt: 2026-07-13T14:38:29.383Z
 updatedAt: 2026-07-14T10:34:20.699Z
 tags: []

@@ -1,6 +1,6 @@
 ---
-title: "Bitnami Apache2 SSL 설정 삽질기"
-description: ""
+title: "Bitnami Apache SSL 설정 삽질기"
+description: "모바일에서만 CA 인증이 실패한 원인은 Apache가 두 벌 설치되어 엉뚱한 conf를 고친 것이었다. mod_ssl 주요 지시어도 정리했다."
 createdAt: 2022-11-24T04:40:20.350Z
 updatedAt: 2026-02-17T10:10:06.302Z
 tags: ["apache","ssl","bitnami"]

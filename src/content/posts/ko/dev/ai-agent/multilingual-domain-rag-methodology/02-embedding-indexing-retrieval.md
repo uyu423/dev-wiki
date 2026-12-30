@@ -1,6 +1,6 @@
 ---
-title: "Part 2: 임베딩·인덱싱·검색"
-description: "Dense 임베딩, BM25, 하이브리드 검색, 다국어 쿼리 확장, 소스 다양성 페널티까지 검색 엔진 설계를 다룬 문서."
+title: "다국어 RAG 2: 임베딩, 인덱싱, 검색"
+description: "dense 임베딩과 BM25를 섞는 하이브리드 검색에 다국어 쿼리 확장과 소스 다양성 페널티를 더한 검색 엔진 설계다."
 createdAt: 2026-03-17T12:52:57.670Z
 updatedAt: 2026-03-17T12:53:02.155Z
 tags: ["embedding","multilingual","bm25","rag","retrieval","hybrid-search"]

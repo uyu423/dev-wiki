@@ -1,6 +1,6 @@
 ---
-title: "MongoDB 的 killOp·stepDown·SIGTERM 无法切断在引擎内运行的线程"
-description: "killOp·maxTimeMS·replSetStepDown·SIGTERM 都是留下终止标记、等待目标线程自行停下的协作式手段，无法切断引擎内的线程。所以要先停下写入方，再让 primary 降级。"
+title: "MongoDB 写入路径 4：killOp 切不断的线程"
+description: "killOp、stepDown 和 SIGTERM 都是留下终止标记后等待的协作式手段，切不断引擎内的线程。应先停下写入方，再让 primary 降级。"
 createdAt: 2026-11-05T05:01:01.833Z
 updatedAt: 2026-11-05T05:04:54.037Z
 tags: ["runbook","mongodb","killop","replsetstepdown","replica-set","incident-response"]

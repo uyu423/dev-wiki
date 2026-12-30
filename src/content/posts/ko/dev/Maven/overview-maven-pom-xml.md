@@ -1,6 +1,6 @@
 ---
-title: "Maven pom.xml 개요"
-description: ""
+title: "Maven pom.xml의 구조와 주요 요소"
+description: "project, modelVersion, groupId, artifactId, packaging 등 pom.xml에 들어가는 요소가 각각 무엇을 뜻하는지 정리했다."
 createdAt: 2022-12-23T09:49:18.780Z
 updatedAt: 2026-02-17T10:08:58.663Z
 tags: ["java","springboot","maven"]

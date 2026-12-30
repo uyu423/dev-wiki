@@ -1,6 +1,6 @@
 ---
-title: "The pause loop in MongoDB WiredTiger snapshots can cause a livelock when runnable threads outnumber cores"
-description: "The pause loop WiredTiger uses to build snapshots has no yield and no iteration cap. With more runnable threads than cores, a livelock can follow: all CPU in use, no work finishing."
+title: "MongoDB write path 3: a livelock in WiredTiger snapshots"
+description: "The pause loop WiredTiger uses to build snapshots never yields, so with more runnable threads than cores all CPU is used and nothing finishes."
 createdAt: 2026-11-05T04:58:53.594Z
 updatedAt: 2026-11-05T05:04:04.425Z
 tags: ["troubleshooting","mongodb","wiredtiger","livelock","spinlock","concurrency"]

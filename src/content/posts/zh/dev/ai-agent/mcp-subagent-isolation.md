@@ -1,6 +1,6 @@
 ---
-title: "MCP 子代理隔离模式（将 Context7 的思路扩展到 Atlassian/GitHub）"
-description: "通过子代理隔离减少读类 MCP 工具输出噪音（33-94% 节省）并概述可复用的中间层模式"
+title: "用子代理隔离 MCP 响应的模式"
+description: "MCP 工具的响应会挤满主上下文。把读取类调用隔离到子代理并分离读写，可节省 33-94%。本文整理这一中间层模式，并给出最小示例。"
 createdAt: 2026-03-16T16:20:00.843Z
 updatedAt: 2026-03-16T16:45:21.683Z
 tags: ["mcp","github","atlassian","context-window","subagent","progressive-disclosure","context7","read-write-separation"]

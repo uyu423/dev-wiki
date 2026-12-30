@@ -1,6 +1,6 @@
 ---
-title: "PHP에서 웹 브라우저를 다른 페이지로 이동시키기"
-description: ""
+title: "PHP에서 브라우저를 다른 페이지로 이동시키기"
+description: "header()는 HTTP 응답 헤더로 이동시키므로 alert() 같은 동기 코드가 무시된다. 그럴 때는 window.location.href를 쓴다."
 createdAt: 2022-12-24T16:29:12.043Z
 updatedAt: 2026-02-17T10:09:12.263Z
 tags: ["php"]

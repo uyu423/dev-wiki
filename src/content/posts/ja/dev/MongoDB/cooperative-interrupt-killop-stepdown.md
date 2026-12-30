@@ -1,6 +1,6 @@
 ---
-title: "MongoDB の killOp・stepDown・SIGTERM はエンジン内で動くスレッドを止められない"
-description: "killOp・maxTimeMS・replSetStepDown・SIGTERM は終了の印を残して対象スレッドが止まるのを待つ協調型なので、エンジン内のスレッドを止められない。そのため書き込み主体を先に止めてから primary を降ろす。"
+title: "MongoDB 書き込み経路 4: killOp で止まらないスレッド"
+description: "killOp・stepDown・SIGTERM は終了の印を残して待つ協調型なので、エンジン内のスレッドを止められない。書き込み主体を先に止めてから primary を降ろす。"
 createdAt: 2026-11-05T05:01:45.780Z
 updatedAt: 2026-11-05T05:05:43.321Z
 tags: ["killop","mongodb","runbook","incident-response","replica-set","replsetstepdown"]

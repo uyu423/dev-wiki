@@ -1,6 +1,6 @@
 ---
 title: "Mission Control 三指上滑手势间歇性失灵的原因与排查步骤"
-description: "蓝牙 Magic Trackpad 上 Mission Control 三指手势间歇性失灵的可能原因与排查步骤。基于 macOS 26.1(Tahoe),截至 2026-09。"
+description: "蓝牙 Magic Trackpad 的三指手势时而失灵，本文整理可能的原因，以及区分是哪一个原因的排查步骤。在 macOS 26.1(Tahoe)上确认。"
 createdAt: 2026-09-18T09:28:19.256Z
 updatedAt: 2026-09-18T09:28:20.434Z
 tags: ["bluetooth","macos","troubleshooting","trackpad","mission-control"]

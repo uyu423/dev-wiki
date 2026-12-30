@@ -1,6 +1,6 @@
 ---
-title: "ab - 아파치 웹서버 성능검사 도구"
-description: ""
+title: "ab(Apache Bench)로 웹 서버 성능 측정하기"
+description: "apache2-utils의 ab로 요청 수와 동시성을 지정해 부하를 주는 방법이다. -n, -c, -k, -t 등 옵션과 샘플 결과를 담았다."
 createdAt: 2023-02-09T11:49:37.008Z
 updatedAt: 2026-02-17T10:09:34.301Z
 tags: ["benchmark","linux","ab","terminal","http"]

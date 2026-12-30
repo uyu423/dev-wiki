@@ -1,6 +1,6 @@
 ---
-title: "실행 파일을 Ubuntu Application으로 등록하기"
-description: ""
+title: "실행 파일을 Ubuntu 앱 목록에 등록하기"
+description: "텔레그램 ELF 파일을 예로 .desktop 파일을 만들어 desktop-file-install로 등록하면 검색과 사이드바에서 쓸 수 있다."
 createdAt: 2022-11-24T04:41:17.822Z
 updatedAt: 2026-02-17T10:09:46.278Z
 tags: ["ubuntu"]

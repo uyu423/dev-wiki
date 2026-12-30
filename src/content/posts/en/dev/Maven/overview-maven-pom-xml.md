@@ -1,6 +1,6 @@
 ---
-title: "pom.xml"
-description: ""
+title: "The structure and main elements of Maven pom.xml"
+description: "What goes into pom.xml and what each element such as project, modelVersion, groupId, artifactId, version and packaging is for."
 createdAt: 2022-12-24T19:31:23.956Z
 updatedAt: 2026-02-17T10:12:36.308Z
 tags: ["java","springboot","maven","english"]

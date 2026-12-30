@@ -1,6 +1,6 @@
 ---
-title: "MongoDB primary는 heartbeat에 대답하면서 쓰기를 하나도 끝내지 못할 수 있다"
-description: "heartbeat는 정상인데 쓰기가 멈춘 MongoDB primary를 자동 failover·Flow Control·Storage Node Watchdog이 왜 놓치는지, 진행을 감시하는 알림은 어떻게 짜는지 정리한다."
+title: "MongoDB 쓰기 경로 5: 살아 있는데 멈춘 primary"
+description: "heartbeat는 정상인데 쓰기가 멈추면 failover, Flow Control, Watchdog이 모두 놓친다. 쓰기 진행을 감시하는 알림이 필요하다."
 createdAt: 2026-11-05T04:58:27.377Z
 updatedAt: 2026-11-05T04:59:29.059Z
 tags: ["monitoring","mongodb","wiredtiger","replica-set","failover","flow-control"]

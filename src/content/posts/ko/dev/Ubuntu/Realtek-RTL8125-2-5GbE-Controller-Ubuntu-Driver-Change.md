@@ -1,6 +1,6 @@
 ---
-title: "Realtek RTL8125 2.5GbE Controller 우분투 드라이버 변경 (r8125)"
-description: ""
+title: "Ubuntu에서 Realtek RTL8125 드라이버를 r8125로 바꾸기"
+description: "24.04 기본 드라이버 r8169 대신 컨트롤러에 맞는 r8125를 apt나 수동으로 설치한다. 우분투의 Realtek LAN은 늘 고통이다."
 createdAt: 2024-07-26T09:36:21.336Z
 updatedAt: 2026-02-17T10:12:50.275Z
 tags: ["ubuntu"]

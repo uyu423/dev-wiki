@@ -1,6 +1,6 @@
 ---
-title: "MongoDB killOp·stepDown·SIGTERM은 엔진 안에서 도는 스레드를 끊지 못한다"
-description: "killOp·maxTimeMS·replSetStepDown·SIGTERM은 종료 표시를 남기고 대상 스레드가 멈추기를 기다리는 협조형이라 엔진 안 스레드를 끊지 못한다. 그래서 쓰기 주체를 먼저 멈춘 뒤 primary를 내린다."
+title: "MongoDB 쓰기 경로 4: killOp이 끊지 못하는 스레드"
+description: "killOp, stepDown, SIGTERM은 표시를 남기고 기다리는 협조형이라 엔진 안 스레드를 못 끊는다. 쓰기 주체를 먼저 멈추고 primary를 내린다."
 createdAt: 2026-11-05T04:57:19.759Z
 updatedAt: 2026-11-05T04:59:29.059Z
 tags: ["runbook","mongodb","killop","replsetstepdown","replica-set","incident-response"]

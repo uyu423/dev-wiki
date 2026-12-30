@@ -1,6 +1,6 @@
 ---
-title: "Sending a 1,000-document ORDERED bulk to a MongoDB collection with a hashed shard key costs about 800 serial round trips"
-description: "When you send an ORDERED bulk to a collection sharded on a hashed shard key, mongos cuts the batch and waits for a response every time the target shard changes. With 5 shards, 1,000 documents turn into about 800 serial round trips."
+title: "MongoDB write path 1: serial round trips of an ORDERED bulk"
+description: "With a hashed shard key, mongos cuts an ORDERED bulk at every shard change, so 1,000 documents on 5 shards cost about 800 serial round trips."
 createdAt: 2026-11-05T04:54:36.116Z
 updatedAt: 2026-11-05T05:04:04.425Z
 tags: ["hashed-shard-key","spring-data-mongodb","mongos","bulk-write","sharding","mongodb"]

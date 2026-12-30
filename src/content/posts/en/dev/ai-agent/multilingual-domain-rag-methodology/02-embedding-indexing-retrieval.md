@@ -1,6 +1,6 @@
 ---
-title: "Part 2: Embedding, Indexing, and Retrieval"
-description: "Documents covering search engine design, including dense embedding, BM25, hybrid search, multilingual query expansion, and source diversity penalties."
+title: "Multilingual RAG 2: embedding, indexing and retrieval"
+description: "A search engine design that mixes dense embeddings with BM25 and adds multilingual query expansion and a source diversity penalty."
 createdAt: 2026-03-17T13:12:24.634Z
 updatedAt: 2026-03-17T13:12:25.757Z
 tags: ["bm25","rag","retrieval","hybrid-search","multilingual","embedding"]

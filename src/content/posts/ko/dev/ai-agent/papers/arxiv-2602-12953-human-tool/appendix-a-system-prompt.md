@@ -1,6 +1,6 @@
 ---
-title: "부록 A. System Prompt — Human Tool (arXiv:2602.12953v1)"
-description: "arXiv:2602.12953v1 Appendix A (System Prompt) 한국어 번역"
+title: "Human Tool 부록 A: System Prompt"
+description: "인간의 속성과 과제 구조를 LLM이 실제로 다룰 수 있게 모듈로 나눠 적은 시스템 프롬프트를 번역했다."
 createdAt: 2026-02-20T02:37:53.525Z
 updatedAt: 2026-02-20T02:37:54.684Z
 tags: ["paper","mcp","arxiv","prompt"]

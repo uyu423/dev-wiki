@@ -1,6 +1,6 @@
 ---
-title: "03. Human Tool 프레임워크 — Human Tool (arXiv:2602.12953v1)"
-description: "arXiv:2602.12953v1 Section 3 (Human Tool Framework) 한국어 번역"
+title: "Human Tool 03: 프레임워크"
+description: "Human Tool을 어떻게 정의하고 언제 호출하며 어떻게 소통할지, MCP 스타일 인터페이스로 구현하는 방법까지 옮겼다."
 createdAt: 2026-02-20T02:29:06.906Z
 updatedAt: 2026-02-20T02:29:08.081Z
 tags: ["arxiv","mcp","human-ai-collaboration","agent","paper"]

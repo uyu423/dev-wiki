@@ -1,6 +1,6 @@
 ---
-title: "jenv (Java 버전 관리 도구)"
-description: "여러 버전의 Java를 관리하고 프로젝트별로 Java 환경을 설정할 수 있는 Java 버전 관리 도구"
+title: "jenv로 Java 버전 관리하기"
+description: "설치부터 global, local 버전 지정까지 정리했다. jenv로 바꿔도 Maven이 쓰는 Java가 안 바뀔 때의 해결법도 있다."
 createdAt: 2023-10-06T07:02:41.996Z
 updatedAt: 2026-02-17T10:08:43.028Z
 tags: ["java","jenv"]

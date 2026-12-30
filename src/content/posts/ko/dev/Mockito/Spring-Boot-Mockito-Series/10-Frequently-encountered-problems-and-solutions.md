@@ -1,6 +1,6 @@
 ---
-title: "[Spring Boot + Mockito] 10. 자주 만나는 문제점 및 해결 방안"
-description: ""
+title: "Spring Boot Mockito 10: 자주 만나는 문제"
+description: "stubbing하지 않은 호출의 null 반환, InOrder 순서 검증, 과도한 mocking으로 실제 동작과 어긋나는 문제의 해결법이다."
 createdAt: 2023-09-15T10:11:08.960Z
 updatedAt: 2026-02-17T10:11:44.321Z
 tags: []

@@ -1,6 +1,6 @@
 ---
-title: "Un primary de MongoDB puede responder al heartbeat sin terminar ni una sola escritura"
-description: "Por qué failover automático, Flow Control y Storage Node Watchdog no detectan un primary de MongoDB con heartbeat sano y escrituras detenidas, y cómo diseñar alertas que vigilen el progreso."
+title: "Escritura en MongoDB 5: un primary vivo pero detenido"
+description: "Failover, Flow Control y Watchdog no detectan un primary con heartbeat sano y escrituras detenidas. Las alertas deben vigilar el progreso."
 createdAt: 2026-11-05T05:06:07.895Z
 updatedAt: 2026-11-05T05:08:14.052Z
 tags: ["flow-control","monitoring","mongodb","wiredtiger","replica-set","failover"]

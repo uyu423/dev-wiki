@@ -1,6 +1,6 @@
 ---
-title: "무선 안드로이드 오토 반복 끊김 — 원인과 조치 효과 (실측 사례)"
-description: "무선 Android Auto가 주행 중 반복 끊김/재시작될 때 adb로 좁힌 실제 원인과 조치별 실측 효과. 원인이 시점마다 Wi-Fi(WPA3/SAE 인증)→메모리 압박(LMK)→RF(전파 약화·비콘 상실)로 옮겨다닌 다주행 실측 사례."
+title: "무선 Android Auto 반복 끊김의 원인과 조치 효과"
+description: "주행 중 끊김을 adb로 좁혀 보니 원인이 Wi-Fi 인증, 메모리 압박, 전파 약화로 옮겨 다녔다. 조치마다 효과를 기록했다."
 createdAt: 2026-07-10T08:49:23.303Z
 updatedAt: 2026-07-29T01:15:39.430Z
 tags: ["rf","wpa3","troubleshooting","android-16","memory","wifi","android-auto"]

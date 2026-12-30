@@ -1,6 +1,6 @@
 ---
-title: "Why the Mission Control Three-Finger Swipe Intermittently Stops Working, and How to Diagnose It"
-description: "Candidate causes and a diagnostic sequence for the Mission Control three-finger swipe on a Bluetooth Magic Trackpad intermittently not responding. Confirmed on macOS 26.1 (Tahoe), as of 2026-09."
+title: "Mission Control three-finger swipe stops working: diagnosis"
+description: "Why the three-finger swipe on a Bluetooth Magic Trackpad sometimes stops responding on macOS 26.1 (Tahoe), and how to tell the causes apart."
 createdAt: 2026-09-18T09:28:06.007Z
 updatedAt: 2026-09-18T09:28:07.197Z
 tags: ["mission-control","macos","troubleshooting","trackpad","bluetooth"]

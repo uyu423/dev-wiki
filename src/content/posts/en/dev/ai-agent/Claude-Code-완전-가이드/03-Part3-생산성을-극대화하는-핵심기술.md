@@ -1,6 +1,6 @@
 ---
-title: "Part 03: Core Techniques to Maximize Productivity"
-description: "English translation of Part 03: productivity techniques for Claude Code."
+title: "Claude Code Guide 03: Techniques for productivity"
+description: "Dictating instead of typing, pulling text out of the terminal, pasting whole pages with select all, and working with Markdown and Notion."
 createdAt: 2026-02-17T10:16:35.342Z
 updatedAt: 2026-02-17T10:16:36.503Z
 tags: ["claude-code"]

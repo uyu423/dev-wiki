@@ -1,6 +1,6 @@
 ---
-title: "부록 F. 시스템 UI — Human Tool (arXiv:2602.12953v1)"
-description: "arXiv:2602.12953v1 Appendix F (System User Interface) 한국어 번역 + Figures 15-17"
+title: "Human Tool 부록 F: 시스템 UI"
+description: "참가자가 AI 시스템 TATA와 스토리를 함께 만들 때 쓴 사용자 인터페이스를 Figure 15~17로 보여 주는 부분이다."
 createdAt: 2026-02-20T02:46:35.250Z
 updatedAt: 2026-02-20T02:46:36.418Z
 tags: ["paper","arxiv","hci","ui"]

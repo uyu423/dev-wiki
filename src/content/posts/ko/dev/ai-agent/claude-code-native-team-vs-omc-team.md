@@ -1,6 +1,6 @@
 ---
-title: "Claude Code Native Team vs OMC Team/Swarm — 아키텍처 심층 비교"
-description: "Claude Code 네이티브 팀 인프라와 Oh My ClaudeCode(OMC)의 Team/Swarm 기능의 관계를 분석한 기술 문서. 레이어 구조, 내부 동작, 상황별 활용 가이드 포함."
+title: "Claude Code 네이티브 팀과 OMC Team/Swarm 비교"
+description: "OMC Team은 네이티브 팀 도구를 감싸 오케스트레이션을 더한 레이어다. 내부 동작과 상황별로 무엇을 쓸지 분석했다."
 createdAt: 2026-02-17T10:56:05.002Z
 updatedAt: 2026-02-17T10:56:06.202Z
 tags: ["multi-agent","ai-agent","claude-code","team","swarm","architecture","orchestration","oh-my-claudecode"]

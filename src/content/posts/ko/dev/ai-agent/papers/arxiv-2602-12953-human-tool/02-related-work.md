@@ -1,6 +1,6 @@
 ---
-title: "02. 관련 연구 — Human Tool (arXiv:2602.12953v1)"
-description: "arXiv:2602.12953v1 Section 2 (Related Work) 한국어 번역"
+title: "Human Tool 02: 관련 연구"
+description: "인간-AI 협업의 기존 방식과 한계, 사람이 관리하던 구조에서 AI 주도 오케스트레이션으로의 전환, MCP식 도구 호출을 살핀다."
 createdAt: 2026-02-20T02:28:00.892Z
 updatedAt: 2026-02-20T02:28:02.057Z
 tags: ["paper","mcp","arxiv","human-ai-collaboration","hci"]

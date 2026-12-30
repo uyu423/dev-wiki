@@ -1,6 +1,6 @@
 ---
-title: "부록 D.5 스토리 평가 프롬프트 — Human Tool (arXiv:2602.12953v1)"
-description: "arXiv:2602.12953v1 Appendix D.5 (Story Writing Evaluation Prompt) 한국어 번역 + Figure 14"
+title: "Human Tool 부록 D.5: 스토리 평가 프롬프트"
+description: "핵심 콘셉트부터 클라이맥스까지 단계별 평가 기준을 담은 스토리 평가 프롬프트를 Figure 14, Table 4와 함께 옮겼다."
 createdAt: 2026-02-20T02:45:26.985Z
 updatedAt: 2026-02-20T02:45:28.153Z
 tags: ["paper","arxiv","prompt","evaluation"]

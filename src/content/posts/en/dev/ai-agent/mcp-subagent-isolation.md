@@ -1,6 +1,6 @@
 ---
-title: "MCP Subagent Isolation Pattern (Extending the Context7 idea to Atlassian/GitHub)"
-description: "A pattern for isolating noisy MCP read tool outputs via subagents, with measured savings (33-94%) and a minimal sample layout"
+title: "Isolating MCP responses with subagents"
+description: "Noisy MCP read results flood the main context. Isolating them in subagents and splitting reads from writes saves 33-94%, with a sample layout."
 createdAt: 2026-03-16T16:20:00.712Z
 updatedAt: 2026-03-16T16:45:21.674Z
 tags: ["context-window","context7","atlassian","progressive-disclosure","read-write-separation","github","mcp","subagent"]

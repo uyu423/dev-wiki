@@ -1,6 +1,6 @@
 ---
-title: "NAVER(Line) WORKS SAML SSO 트러블슈팅 & 로컬 개발"
-description: "NAVER WORKS IdP SAML SSO 연동 시 만나는 고유 이슈(URI 빈값, 405, 쿠키 누락)와 로컬 HTTPS 개발 환경 구성 가이드"
+title: "NAVER WORKS SAML SSO 트러블슈팅과 로컬 개발"
+description: "서명 URI 빈값, 405, 쿠키 누락처럼 연동하며 만난 문제의 원인과 해결, 로컬 HTTPS 개발 환경 구성 방법이다."
 createdAt: 2026-02-16T13:14:33.975Z
 updatedAt: 2026-02-17T10:14:44.346Z
 tags: []

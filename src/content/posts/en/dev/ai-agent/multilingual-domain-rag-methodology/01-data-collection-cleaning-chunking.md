@@ -1,6 +1,6 @@
 ---
-title: "Part 1: Data Collection, Cleaning, and Chunking"
-description: "A document that summarizes the data collection, purification rules, structuring strategy, and paragraph-aware chunking design that determine RAG quality."
+title: "Multilingual RAG 1: collecting, cleaning and chunking"
+description: "Corpus quality caps RAG quality. Covers cleaning rules at collection time, structuring the sources and paragraph-aware 512-character chunking."
 createdAt: 2026-03-17T13:11:16.803Z
 updatedAt: 2026-03-17T13:11:17.980Z
 tags: ["rag","retrieval","chunking","corpus","multilingual"]

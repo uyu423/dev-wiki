@@ -1,6 +1,6 @@
 ---
-title: "Part 01: 왜 Claude Code가 ‘에이전트형 개발’에 강한가?"
-description: "컨텍스트 엔지니어링, 서브 에이전트, 병렬 처리의 관점에서 Claude Code의 차별점을 운영 모델로 설명합니다."
+title: "에이전트 공장 01: Claude Code가 강한 이유"
+description: "컨텍스트 엔지니어링, 서브 에이전트, 병렬 처리를 기능 나열이 아닌 운영 모델의 관점에서 설명한다."
 createdAt: 2026-02-16T21:02:26.709Z
 updatedAt: 2026-02-17T10:15:12.297Z
 tags: []

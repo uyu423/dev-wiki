@@ -1,6 +1,6 @@
 ---
-title: "Handling 414 URI Too Long — Check Both nginx and Reactor Netty"
-description: "414 Request-URI Too Long troubleshooting: the request-line limit exists on both nginx and Reactor Netty (Spring WebFlux). Why raising nginx buffers alone isn't enough, and how to tell which layer returns the 414."
+title: "414 URI Too Long: check both nginx and Reactor Netty"
+description: "The request-line limit exists separately on the proxy and the app server, so bigger nginx buffers may not help. How to find the layer at fault."
 createdAt: 2026-06-04T06:46:38.668Z
 updatedAt: 2026-06-04T06:46:39.830Z
 tags: ["reverse-proxy","webflux","spring-boot","reactor-netty","netty","troubleshooting","http","nginx","414"]

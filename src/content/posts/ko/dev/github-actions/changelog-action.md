@@ -1,6 +1,6 @@
 ---
 title: "requarks/changelog-action으로 Release 자동화"
-description: "requarks/changelog-action을 사용하여 Conventional Commits 기반 changelog 자동 생성 및 GitHub Release를 만드는 방법. 실제 적용 사례 포함."
+description: "Conventional Commits를 분석해 changelog를 만들고 GitHub Release까지 올리는 Action의 설정법과 적용 예시, 주의사항이다."
 createdAt: 2026-02-13T05:04:09.819Z
 updatedAt: 2026-02-17T10:14:04.353Z
 tags: ["ci-cd","changelog","release","conventional-commits","automation","github-actions"]

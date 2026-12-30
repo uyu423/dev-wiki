@@ -1,6 +1,6 @@
 ---
-title: "Part 3: Tool 설계와 Agent Skills"
-description: "Agent-Computer Interface (ACI) 설계 베스트 프랙티스, Tool 설계 원칙, Agent Skills 개발 및 활용 가이드"
+title: "Claude Agent 가이드 3: Tool 설계와 Agent Skills"
+description: "Agent-Computer Interface를 사람용 인터페이스만큼 공들여 설계하는 원칙과 Agent Skills를 만들고 쓰는 방법을 다룬다."
 createdAt: 2026-02-13T13:34:46.287Z
 updatedAt: 2026-02-17T10:14:22.328Z
 tags: ["aci","tool-design","ai-agent","best-practices","documentation","poka-yoke","agent-skills"]

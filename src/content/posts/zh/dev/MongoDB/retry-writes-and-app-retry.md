@@ -1,6 +1,6 @@
 ---
-title: "MongoDB 写入重试在两层相乘：应用程序重试 × retryWrites，socketTimeoutMS 只让客户端放弃"
-description: "应用程序重试与驱动的 retryWrites 各自发生、相互叠乘。socketTimeoutMS 只让客户端停止等待。因此在服务器上重叠运行的写入副本数等于应用程序的执行次数。"
+title: "MongoDB 写入路径 2：成倍叠加的写入重试"
+description: "应用程序重试与驱动的 retryWrites 相互叠乘，而 socketTimeoutMS 只让客户端停止等待，因此服务器上会出现与应用执行次数相同的重叠写入副本。"
 createdAt: 2026-11-05T04:57:23.889Z
 updatedAt: 2026-11-05T05:04:54.037Z
 tags: ["java-driver","retryable-writes","socket-timeout","maxtimems","spring-kafka","mongodb"]

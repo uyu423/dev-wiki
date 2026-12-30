@@ -1,6 +1,6 @@
 ---
-title: "Kotlin Flow retryWhen으로 시도 횟수가 보장되는 재시도 만들기"
-description: "flow → retryWhen → single → Result.fold로 단발 suspend 호출을 시도 횟수 안에서 재시도하는 패턴과, cold flow·retryWhen·single의 동작을 도식으로 설명한다."
+title: "Kotlin Flow retryWhen으로 횟수가 보장되는 재시도"
+description: "flow, retryWhen, single, Result.fold로 suspend 호출을 정해진 횟수 안에서 재시도하는 패턴을 도식과 테스트로 설명한다."
 createdAt: 2026-09-29T13:56:49.602Z
 updatedAt: 2026-09-29T13:56:51.265Z
 tags: ["retry","kotlin","coroutines","flow","retrywhen","cold-flow"]

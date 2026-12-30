@@ -1,6 +1,6 @@
 ---
-title: "ワイヤレス Android Auto の繰り返し切断 — 原因と各対策の実測効果"
-description: "ワイヤレス Android Auto が走行中に繰り返し切断・再起動する際、adb で絞り込んだ実際の原因と対策ごとの実測効果。原因が Wi-Fi(WPA3/SAE 認証)→メモリ圧迫(LMK)→RF(電波弱化・ビーコン喪失)へ走行ごとに移り変わった複数走行の実測事例。"
+title: "ワイヤレス Android Auto の切断原因と対策の効果"
+description: "走行中の切断を adb で絞り込むと、原因は Wi-Fi 認証、メモリ圧迫、電波の弱まりへと移り変わった。対策ごとの実測効果を記録した。"
 createdAt: 2026-07-10T09:01:38.058Z
 updatedAt: 2026-07-29T01:23:52.119Z
 tags: ["memory","android-auto","wifi","wpa3","rf","android-16","troubleshooting"]

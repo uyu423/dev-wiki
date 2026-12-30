@@ -1,6 +1,6 @@
 ---
-title: "MongoDB の primary は heartbeat に応答しながら、書き込みを1つも終えられないことがある"
-description: "heartbeat は正常なのに書き込みが止まった MongoDB の primary を、自動 failover・Flow Control・Storage Node Watchdog がなぜ見逃すのか、進行を監視するアラートをどう組むのかをまとめる。"
+title: "MongoDB 書き込み経路 5: 生きたまま止まる primary"
+description: "heartbeat は正常なのに書き込みが止まると、自動 failover も Flow Control も Watchdog も見逃す。書き込みの進行を監視するアラートの組み方をまとめる。"
 createdAt: 2026-11-05T05:03:50.919Z
 updatedAt: 2026-11-05T05:05:43.321Z
 tags: ["wiredtiger","monitoring","mongodb","replica-set","failover","flow-control"]

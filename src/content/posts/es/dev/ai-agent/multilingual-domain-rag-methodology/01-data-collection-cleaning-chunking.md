@@ -1,6 +1,6 @@
 ---
-title: "Parte 1: Recolección, limpieza y chunking de datos"
-description: "Un documento que resume la recopilación de datos, las reglas de purificación, la estrategia de estructuración y el diseño de fragmentación teniendo en cuenta los párrafos que determinan la calidad de RAG."
+title: "RAG multilingüe 1: recolección, limpieza y chunking"
+description: "La calidad del corpus limita la del RAG: reglas de limpieza al recopilar, estructura de las fuentes y chunks de 512 caracteres por párrafos."
 createdAt: 2026-03-17T13:46:52.671Z
 updatedAt: 2026-03-17T13:46:53.875Z
 tags: ["retrieval","chunking","corpus","multilingual","rag"]

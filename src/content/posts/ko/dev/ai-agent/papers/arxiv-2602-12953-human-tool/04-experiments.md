@@ -1,6 +1,6 @@
 ---
-title: "04. 실험 — Human Tool (arXiv:2602.12953v1)"
-description: "arXiv:2602.12953v1 Section 4 (Experiments) 한국어 번역"
+title: "Human Tool 04: 실험 설계"
+description: "성과와 작업부담, 일반화, 사용성을 묻는 연구 질문과 과제, 참가자, 절차, 측정 지표를 설명하는 부분이다."
 createdAt: 2026-02-20T02:30:02.926Z
 updatedAt: 2026-02-20T02:30:04.114Z
 tags: ["arxiv","experiment","paper","hci"]

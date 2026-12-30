@@ -1,6 +1,6 @@
 ---
-title: "단순 RAG를 넘어서: 하이브리드 검색·리랭크·GraphRAG·긴 컨텍스트의 현실"
-description: "단순(naive) RAG가 왜 자주 실패하는지(문맥 손실, 검색 품질, 긴 컨텍스트 한계)를 정리하고, 하이브리드 검색+리랭크, Anthropic Contextual Retrieval, GraphRAG, full-context 접근을 상황별로 선택하는 실전 가이드를 제공한다."
+title: "단순 RAG를 넘어: 하이브리드 검색과 GraphRAG"
+description: "문서를 자르는 순간 문맥이 사라지는 문제에서 출발해 리랭크, Contextual Retrieval, GraphRAG, 긴 컨텍스트를 고르는 법을 정리했다."
 createdAt: 2026-02-22T09:57:27.253Z
 updatedAt: 2026-02-22T09:57:28.573Z
 tags: ["reranking","ai-agent","context-window","evaluation","rag","retrieval","hybrid-search","bm25","contextual-retrieval","graphrag"]

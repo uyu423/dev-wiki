@@ -1,6 +1,6 @@
 ---
 title: "WSL2에 GitKraken 설치하기"
-description: ""
+description: "의존성 체크 실패, OAuth 로그인 실패, 한글 폰트와 이모지가 안 나오는 문제까지 설치하며 만나는 것들을 적었다."
 createdAt: 2023-02-26T10:40:06.640Z
 updatedAt: 2026-02-17T10:08:25.846Z
 tags: ["gitkraken","wsl2","git"]

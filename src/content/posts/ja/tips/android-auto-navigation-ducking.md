@@ -1,6 +1,6 @@
 ---
-title: "Android Autoのナビ音声で音楽が小さくなる原因はスマホ側フレームワークの自動ダッキング（Audi A5 + Naver Map + Apple Music）"
-description: "Android Autoでナビ音声が流れるたびに音楽が20%まで下がる。原因は車（MMI）ではなくスマホのAndroidフレームワークの自動ダッキング。dumpsys audioによる根拠とSamsung Sound Assistantでの解決法。"
+title: "Android Auto のナビ音声で音楽が小さくなる原因"
+description: "Audi A5 で音楽が20%まで下がる原因は車ではなくスマホの自動ダッキングだった。dumpsys audio の根拠と Sound Assistant の設定を示す。"
 createdAt: 2026-07-14T10:41:00.116Z
 updatedAt: 2026-07-14T10:41:01.330Z
 tags: ["good-lock","car-audio","apple-music","one-ui","sound-assistant","audio-ducking","android-auto","troubleshooting","adb"]

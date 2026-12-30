@@ -1,6 +1,6 @@
 ---
-title: "hyper.js 개인화 설정"
-description: ""
+title: "Hyper 터미널 개인화 설정 파일 (.hyper.js)"
+description: "개인화 설정 파일은 ~/.hyper.js에 두어도 동작한다. 직접 쓰는 Hyper 터미널 설정 내용을 그대로 옮겨 두었다."
 createdAt: 2022-11-24T04:41:09.487Z
 updatedAt: 2026-02-17T10:09:36.241Z
 tags: ["terminal"]

@@ -1,6 +1,6 @@
 ---
-title: "[Spring Boot + Mockito] 07. Argument Matchers 활용"
-description: ""
+title: "Spring Boot Mockito 07: Argument Matchers"
+description: "any(), eq() 같은 기본 matcher와 직접 만드는 custom matcher의 작성법, 인자를 섞어 쓸 때의 주의점을 정리했다."
 createdAt: 2023-09-15T09:46:47.857Z
 updatedAt: 2026-02-17T10:11:58.303Z
 tags: []

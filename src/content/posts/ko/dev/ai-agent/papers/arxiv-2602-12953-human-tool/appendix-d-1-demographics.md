@@ -1,6 +1,6 @@
 ---
-title: "부록 D.1 Demographics — Human Tool (arXiv:2602.12953v1)"
-description: "arXiv:2602.12953v1 Appendix D.1 (Demographics) 한국어 번역 + Table 2"
+title: "Human Tool 부록 D.1: 참가자 인구통계"
+description: "여행 계획과 스토리 작성 두 과제에 참여한 사람들의 연령, 성별, AI 사용 빈도를 Table 2와 함께 정리한 부분이다."
 createdAt: 2026-02-20T02:41:05.590Z
 updatedAt: 2026-02-20T02:41:06.787Z
 tags: ["paper","arxiv","experiment","demographics"]

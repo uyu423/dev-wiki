@@ -1,6 +1,6 @@
 ---
-title: "Part 4: スケーリング・Production・IT適用"
-description: "10Kから1M+までの拡張戦略、本番構成オプション、IT組織Knowledge Baseの適用構造と運用要件をまとめた文書。"
+title: "多言語RAG 4: 拡張、本番、IT組織への適用"
+description: "1万チャンクから100万超まで広げる段階的な戦略、本番構成の選択肢、IT 組織の Knowledge Base に適用する構造と運用要件をまとめる。"
 createdAt: 2026-03-17T13:35:12.458Z
 updatedAt: 2026-03-17T13:35:13.690Z
 tags: ["production","knowledge-base","scaling","rag","retrieval","multilingual"]

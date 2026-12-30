@@ -1,6 +1,6 @@
 ---
-title: "MongoDB WiredTiger 스냅샷의 pause 루프는 실행 대기 스레드가 코어보다 많으면 livelock을 만들 수 있다"
-description: "WiredTiger가 스냅샷을 만들 때 쓰는 pause 루프에는 yield도 반복 상한도 없다. 그래서 실행 대기 스레드가 코어보다 많으면 CPU를 다 쓰면서 아무 작업도 끝내지 못하는 livelock이 생길 수 있다."
+title: "MongoDB 쓰기 경로 3: WiredTiger 스냅샷의 livelock"
+description: "CPU는 100%인데 쓰기가 끝나지 않는 상황이다. yield 없는 pause 루프에서 실행 대기 스레드가 코어보다 많으면 livelock이 생길 수 있다."
 createdAt: 2026-11-05T04:56:18.693Z
 updatedAt: 2026-11-05T04:59:29.059Z
 tags: ["concurrency","troubleshooting","mongodb","wiredtiger","livelock","spinlock"]

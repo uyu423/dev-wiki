@@ -1,6 +1,6 @@
 ---
-title: "Wiki.js Group Permission (Page Rules) Sample"
-description: "Wiki.js 그룹 사용자 권한 (Page Rules) 샘플"
+title: "Wiki.js 그룹 권한 Page Rules 예시"
+description: "읽기 전용, 접근 불가, 특정 디렉토리만 CRUD를 주는 설정 샘플이다. 전역 권한이 없으면 Page Rules가 적용되지 않는다."
 createdAt: 2022-12-07T09:36:53.363Z
 updatedAt: 2026-02-17T10:10:16.278Z
 tags: ["wikijs"]

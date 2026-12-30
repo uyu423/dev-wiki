@@ -1,6 +1,6 @@
 ---
-title: "Metodología para construir RAG especializado en dominios multilingües"
-description: "Un documento general que resume el diseño general, los términos clave, la arquitectura y los principios de diseño de un canal RAG de dominio específico dirigido a corpus multilingües."
+title: "RAG multilingüe especializado: cómo construirlo"
+description: "Visión general de términos, arquitectura y principios de diseño, a partir del análisis de un proyecto local sobre los cuatro pilares coreanos."
 createdAt: 2026-03-17T13:48:22.255Z
 updatedAt: 2026-03-17T14:00:08.057Z
 tags: ["ai-agent","retrieval","hybrid-search","bm25","multilingual","embedding","rag"]

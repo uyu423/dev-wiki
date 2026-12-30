@@ -1,6 +1,6 @@
 ---
-title: "NAVER(Line) WORKS IdP SAML SSO 적용 가이드 (Next.js)"
-description: "NAVER WORKS(LINE WORKS) IdP 모드로 Next.js App Router 기반 앱에 SAML 2.0 SSO를 연동하는 실전 Best Practice 가이드"
+title: "NAVER WORKS SAML SSO 적용 가이드 (Next.js)"
+description: "NAVER WORKS(LINE WORKS)를 IdP로 삼아 Next.js App Router 앱에 SAML 2.0 SSO를 연동한다. 원리, 플로우, 설계를 다룬다."
 createdAt: 2026-02-16T13:11:31.966Z
 updatedAt: 2026-02-17T10:14:40.280Z
 tags: []

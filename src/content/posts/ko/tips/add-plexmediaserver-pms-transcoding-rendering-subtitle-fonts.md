@@ -1,6 +1,6 @@
 ---
-title: "Plex Media Server 트랜스코딩되는 자막 폰트 파일 추가 (Ubuntu)"
-description: ""
+title: "Plex Media Server에 자막 폰트 추가하기 (Ubuntu)"
+description: "ass처럼 폰트를 지정하는 자막은 Plex의 Fonts 디렉토리에 폰트를 넣고 서비스를 재시작해야 트랜스코딩에 반영된다."
 createdAt: 2024-08-28T11:32:57.594Z
 updatedAt: 2026-02-17T10:13:08.254Z
 tags: ["tips"]

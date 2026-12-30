@@ -1,6 +1,6 @@
 ---
-title: "Event Loop"
-description: ""
+title: "The Node.js event loop, phase by phase"
+description: "How a single-threaded event loop handles non-blocking I/O, phase by phase from timers to close callbacks, with examples and pseudo code."
 createdAt: 2022-12-26T12:34:04.672Z
 updatedAt: 2026-02-17T10:12:38.354Z
 tags: ["nodejs","v8","english"]

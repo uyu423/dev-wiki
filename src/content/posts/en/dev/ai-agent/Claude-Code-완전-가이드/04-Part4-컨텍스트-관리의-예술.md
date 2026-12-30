@@ -1,6 +1,6 @@
 ---
-title: "Part 04: The Art of Context Management"
-description: "English translation of Part 04: context management strategies."
+title: "Claude Code Guide 04: Managing context"
+description: "Compact early with HANDOFF.md, split work across terminal tabs, and handle conversations with /clone, /half-clone and /context."
 createdAt: 2026-02-17T10:16:35.329Z
 updatedAt: 2026-02-17T10:16:36.494Z
 tags: ["claude-code"]

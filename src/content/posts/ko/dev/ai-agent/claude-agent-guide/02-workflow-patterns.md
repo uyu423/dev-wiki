@@ -1,6 +1,6 @@
 ---
-title: "Part 2: 5가지 워크플로우 패턴"
-description: "Anthropic이 제시하는 프로덕션 검증 워크플로우 패턴: Prompt Chaining, Routing, Parallelization, Orchestrator-Workers, Evaluator-Optimizer"
+title: "Claude Agent 가이드 2: 워크플로우 패턴 5가지"
+description: "Prompt Chaining, Routing, Parallelization, Orchestrator-Workers, Evaluator-Optimizer를 코드와 함께 익힌다."
 createdAt: 2026-02-13T13:32:55.914Z
 updatedAt: 2026-02-17T10:14:20.301Z
 tags: ["orchestrator","ai-agent","anthropic","workflow-patterns","prompt-chaining","routing","parallelization","evaluator"]

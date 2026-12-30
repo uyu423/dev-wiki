@@ -1,6 +1,6 @@
 ---
-title: "NAVER(Line) WORKS SAML SSO トラブルシューティング & ローカル開発"
-description: "NAVER WORKS IdP SAML SSO連携時に遭遇する固有の問題(URI空値、405、Cookie欠落)とローカルHTTPS開発環境構成ガイド"
+title: "NAVER WORKS SAML SSO トラブルシューティング"
+description: "署名の URI 空値、405、Cookie 欠落など連携で出会う問題の原因と解決策、ローカル HTTPS 開発環境の構成方法をまとめる。"
 createdAt: 2026-02-16T14:52:35.293Z
 updatedAt: 2026-02-17T10:15:02.469Z
 tags: ["nextjs","troubleshooting","naver-works","line-works","saml","sso"]

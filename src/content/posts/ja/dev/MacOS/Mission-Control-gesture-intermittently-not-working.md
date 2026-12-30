@@ -1,6 +1,6 @@
 ---
 title: "Mission Control の3本指スワイプが間欠的に効かなくなる原因と切り分け方法"
-description: "Bluetooth接続のMagic TrackpadでMission Controlの3本指ジェスチャーが間欠的に反応しなくなる問題の原因候補と切り分け手順。macOS 26.1(Tahoe)、2026年9月時点で確認。"
+description: "Bluetooth 接続の Magic Trackpad で3本指ジェスチャーが時々反応しなくなる原因の候補と切り分け手順。macOS 26.1(Tahoe)で確認した。"
 createdAt: 2026-09-18T09:28:53.560Z
 updatedAt: 2026-09-18T09:28:54.742Z
 tags: ["bluetooth","macos","troubleshooting","trackpad","mission-control"]

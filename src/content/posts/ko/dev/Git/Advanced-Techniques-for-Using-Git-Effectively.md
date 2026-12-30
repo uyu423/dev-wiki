@@ -1,6 +1,6 @@
 ---
-title: "Git을 효율적으로 사용하는 추가 명령어들"
-description: ""
+title: "Git을 효율적으로 쓰는 고급 명령어"
+description: "rebase, interactive rebase, cherry-pick, stash, reflog가 각각 언제 쓸모 있고 무엇을 조심해야 하는지 명령어와 함께 정리했다."
 createdAt: 2023-02-17T17:37:53.651Z
 updatedAt: 2026-02-17T10:08:21.565Z
 tags: ["git"]

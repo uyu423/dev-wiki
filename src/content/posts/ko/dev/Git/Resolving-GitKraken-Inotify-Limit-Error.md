@@ -1,6 +1,6 @@
 ---
-title: "GitKraken Inotify Limit Error 해결"
-description: ""
+title: "GitKraken Inotify Limit 에러 해결"
+description: "리눅스에서 GitKraken이 파일 변경을 추적하다 만나는 에러다. Inotify Limit을 일시적으로, 영구적으로 늘리는 방법을 적었다."
 createdAt: 2022-11-24T08:58:14.603Z
 updatedAt: 2026-02-17T10:08:27.261Z
 tags: ["gitkraken"]

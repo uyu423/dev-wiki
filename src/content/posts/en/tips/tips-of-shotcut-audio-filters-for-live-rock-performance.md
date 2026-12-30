@@ -1,6 +1,6 @@
 ---
-title: "Shotcut 라이브 락 공연 Audio Filter 조절 수치 (개인적)"
-description: "단일 마이크로 촬영된 락 공연의 노이즈와 음향 최적화를 위한 개인적은 Audio Filters 설정"
+title: "Shotcut audio filter settings for a live rock show"
+description: "Personal values for a rock gig recorded with a single microphone: noise gate, pass filters, 15-band EQ, normalize, compressor and limiter."
 createdAt: 2024-07-23T20:57:49.506Z
 updatedAt: 2026-02-17T10:08:00.301Z
 tags: ["shotcut"]

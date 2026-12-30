@@ -1,6 +1,6 @@
 ---
-title: "多言語ドメイン特化RAG構築手法"
-description: "多言語コーパスを対象としたドメイン特化RAGパイプラインの全体設計、核心用語、アーキテクチャ、設計原則をまとめた概要ドキュメント。"
+title: "多言語ドメイン特化RAGの構築手法"
+description: "四柱推命を題材にローカルで作ったトイプロジェクトを逆分析し、用語、アーキテクチャ、設計原則をまとめた全4回の概要である。"
 createdAt: 2026-03-17T12:59:27.112Z
 updatedAt: 2026-03-17T13:35:14.391Z
 tags: ["retrieval","rag","ai-agent","embedding","multilingual","bm25","hybrid-search"]

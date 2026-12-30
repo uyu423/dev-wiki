@@ -1,6 +1,6 @@
 ---
-title: "向 MongoDB hashed 分片键集合发送 1,000 条 ORDERED bulk，会变成约 800 次串行往返"
-description: "向以 hashed 分片键分片的集合发送 ORDERED bulk 时，目标 shard 每变一次，mongos 就切断批次并等待响应。因此在 5 个 shard 上，1,000 条会变成约 800 次串行往返。"
+title: "MongoDB 写入路径 1：ORDERED bulk 的串行往返"
+description: "在 hashed 分片键的集合上，目标 shard 每变一次 mongos 就切断批次并等待响应。向 5 个 shard 发送 1,000 条 ORDERED bulk，约需 800 次串行往返。"
 createdAt: 2026-11-05T04:54:48.618Z
 updatedAt: 2026-11-05T05:04:54.037Z
 tags: ["sharding","bulk-write","hashed-shard-key","mongodb","mongos","spring-data-mongodb"]

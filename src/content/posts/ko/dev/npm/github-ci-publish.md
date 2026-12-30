@@ -1,6 +1,6 @@
 ---
-title: "GitHub Actions를 통한 npm 패키지 자동 배포"
-description: "GitHub Actions CI/CD에서 npm 패키지를 자동 publish하는 방법. Trusted Publishing(OIDC)과 Granular Access Token 두 가지 방식 비교 및 설정 가이드."
+title: "GitHub Actions로 npm 패키지 자동 배포하기"
+description: "토큰이 필요 없는 Trusted Publishing(OIDC)과 Granular Access Token 방식을 비교하고 각각의 설정 절차를 정리했다."
 createdAt: 2026-02-12T12:40:14.284Z
 updatedAt: 2026-02-17T10:13:58.311Z
 tags: ["automation","npm","github-actions","ci-cd","trusted-publishing","oidc","devops"]

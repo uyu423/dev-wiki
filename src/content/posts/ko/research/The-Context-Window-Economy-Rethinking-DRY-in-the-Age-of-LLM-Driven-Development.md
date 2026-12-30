@@ -1,6 +1,6 @@
 ---
-title: "컨텍스트 창 경제학: LLM 기반 개발 시대의 DRY 원칙 재고"
-description: ""
+title: "컨텍스트 창 경제학: LLM 시대의 DRY 재고"
+description: "LLM 에이전트에게는 참조를 따라가는 비용이 코드를 생성하는 비용보다 클 수 있다. 비용 모델로 의도적 복제를 논증한 논문이다."
 createdAt: 2026-02-27T06:44:29.348Z
 updatedAt: 2026-02-27T08:27:25.250Z
 tags: []

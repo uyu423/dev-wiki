@@ -1,6 +1,6 @@
 ---
-title: "03. 코루틴 빌더와 Job"
-description: ""
+title: "코틀린 코루틴 03: 코루틴 빌더와 Job"
+description: "runBlocking, launch, async로 코루틴을 만드는 방법과 각각의 반환 값, Job 객체로 코루틴을 제어하는 법을 정리했다."
 createdAt: 2024-07-21T16:44:17.567Z
 updatedAt: 2026-02-17T10:10:34.293Z
 tags: ["coroutine","kotlin","study"]

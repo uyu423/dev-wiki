@@ -1,6 +1,6 @@
 ---
-title: "부록 G. 기준선 시스템 — Human Tool (arXiv:2602.12953v1)"
-description: "arXiv:2602.12953v1 Appendix G (Baseline System) 한국어 번역"
+title: "Human Tool 부록 G: 비교 대상 시스템"
+description: "비교 조건으로 쓴 baseline 시스템이다. 참가자가 채팅으로 전통적인 tool-augmented LLM 에이전트와 직접 대화한다."
 createdAt: 2026-02-20T02:47:01.510Z
 updatedAt: 2026-02-20T02:47:02.683Z
 tags: ["agent","paper","arxiv","baseline"]

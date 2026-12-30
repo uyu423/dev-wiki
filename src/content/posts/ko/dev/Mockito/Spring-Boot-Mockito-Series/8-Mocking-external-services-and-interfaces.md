@@ -1,6 +1,6 @@
 ---
-title: "[Spring Boot + Mockito] 08. Mocking 외부 서비스와 인터페이스"
-description: ""
+title: "Spring Boot Mockito 08: 외부 서비스 mocking"
+description: "RestTemplate, WebClient, MongoTemplate, KafkaTemplate, RedisTemplate을 mock으로 바꿔 실제 호출 없이 테스트하는 예제다."
 createdAt: 2023-09-15T09:57:55.323Z
 updatedAt: 2026-02-17T10:12:00.305Z
 tags: []

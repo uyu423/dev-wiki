@@ -1,6 +1,6 @@
 ---
-title: "우분투 개인 초기 설정 (17.10, 18.04 기준)"
-description: ""
+title: "Ubuntu 17.10, 18.04 개인 초기 설정"
+description: "root 비밀번호, 국내 미러 저장소 변경부터 zsh, 폰트, Chrome, Node.js, GitKraken 설치까지 적어 둔 체크리스트다."
 createdAt: 2022-11-24T04:41:19.854Z
 updatedAt: 2026-02-17T10:09:48.267Z
 tags: ["ubuntu"]

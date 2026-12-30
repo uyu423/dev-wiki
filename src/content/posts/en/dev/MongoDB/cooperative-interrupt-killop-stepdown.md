@@ -1,6 +1,6 @@
 ---
-title: "MongoDB killOp, stepDown, and SIGTERM cannot stop a thread running inside the engine"
-description: "killOp, maxTimeMS, replSetStepDown, and SIGTERM only leave a kill mark and wait, so they cannot stop a thread inside the engine. Stop the writers first, then take down the primary."
+title: "MongoDB write path 4: threads that killOp cannot stop"
+description: "killOp, stepDown and SIGTERM only mark a thread and wait, so none stops one stuck inside the engine. Stop the writers before the primary."
 createdAt: 2026-11-05T05:00:35.896Z
 updatedAt: 2026-11-05T05:04:04.425Z
 tags: ["killop","runbook","incident-response","replica-set","replsetstepdown","mongodb"]

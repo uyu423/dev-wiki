@@ -1,6 +1,6 @@
 ---
-title: "当等待运行的线程多于 CPU 核心时，MongoDB WiredTiger 快照的 pause 循环可能造成 livelock"
-description: "WiredTiger 创建快照时使用的 pause 循环既没有 yield，也没有重复次数上限。因此当等待运行的线程多于 CPU 核心时，可能出现耗尽 CPU 却完成不了任何操作的 livelock。"
+title: "MongoDB 写入路径 3：WiredTiger 快照的 livelock"
+description: "WiredTiger 创建快照的 pause 循环既不 yield 也没有次数上限。当等待运行的线程多于 CPU 核心时，可能耗尽 CPU 却完成不了任何操作。"
 createdAt: 2026-11-05T04:59:11.769Z
 updatedAt: 2026-11-05T05:04:54.037Z
 tags: ["troubleshooting","mongodb","wiredtiger","livelock","spinlock","concurrency"]

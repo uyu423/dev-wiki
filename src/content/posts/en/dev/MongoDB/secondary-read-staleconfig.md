@@ -1,6 +1,6 @@
 ---
-title: "Even MongoDB secondaryPreferred reads get blocked by StaleConfig on a shard whose primary is stuck"
-description: "A sharded cluster secondary gets its ownership list (routing metadata) via a write on its own primary. So a secondary restarted on a shard whose primary is stuck refuses reads with StaleConfig."
+title: "MongoDB write path 6: secondary reads hit StaleConfig"
+description: "A secondary gets routing metadata through writes on its own primary, so one restarted on a shard with a stuck primary refuses reads."
 createdAt: 2026-11-05T05:04:01.737Z
 updatedAt: 2026-11-05T05:04:03.551Z
 tags: ["mongodb","replica-set","read-preference","staleconfig","sharding","orphan-document"]

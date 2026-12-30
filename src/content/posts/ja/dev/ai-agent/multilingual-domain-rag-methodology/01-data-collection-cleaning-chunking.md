@@ -1,6 +1,6 @@
 ---
-title: "Part 1: データ収集・精製・チャンク化"
-description: "RAGの品質を決定するためのデータ収集、精製ルール、構造化戦略、paragraph-aware chunking設計をまとめた文書。"
+title: "多言語RAG 1: データ収集・精製・チャンク化"
+description: "RAG の品質の上限はコーパスが決める。収集段階の精製ルールと構造化、段落の境界を守る512文字のチャンク設計を扱う。"
 createdAt: 2026-03-17T13:24:23.342Z
 updatedAt: 2026-03-17T13:24:24.532Z
 tags: ["rag","retrieval","chunking","corpus","multilingual"]

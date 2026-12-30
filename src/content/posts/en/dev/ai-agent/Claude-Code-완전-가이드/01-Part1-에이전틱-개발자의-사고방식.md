@@ -1,6 +1,6 @@
 ---
-title: "Part 01: The Agentic Developer Mindset"
-description: "English translation of Part 01: agentic developer mindset."
+title: "Claude Code Guide 01: The agentic developer mindset"
+description: "Breaking big problems into small ones, choosing between plan mode and YOLO mode, and strategies for keeping the context under control."
 createdAt: 2026-02-17T10:14:42.725Z
 updatedAt: 2026-02-17T10:14:43.884Z
 tags: ["claude-code"]

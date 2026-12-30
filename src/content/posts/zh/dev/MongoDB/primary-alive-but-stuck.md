@@ -1,6 +1,6 @@
 ---
-title: "MongoDB primary 可能一边应答 heartbeat，一边连一个写入都完成不了"
-description: "整理 heartbeat 正常而写入停住的 MongoDB primary 为何会被自动 failover·Flow Control·Storage Node Watchdog 漏掉，以及如何设计监控写入进展的告警。"
+title: "MongoDB 写入路径 5：活着却停住的 primary"
+description: "heartbeat 正常而写入停住时，自动 failover、Flow Control 和 Storage Node Watchdog 都会漏掉。需要设计监控写入进展本身的告警。"
 createdAt: 2026-11-05T05:03:07.909Z
 updatedAt: 2026-11-05T05:04:54.037Z
 tags: ["flow-control","mongodb","wiredtiger","replica-set","failover","monitoring"]

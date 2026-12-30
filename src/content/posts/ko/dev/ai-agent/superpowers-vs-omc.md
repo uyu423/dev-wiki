@@ -1,6 +1,6 @@
 ---
-title: "Superpowers vs Oh My ClaudeCode(OMC) — Claude Code 플러그인 비교 보고서"
-description: "Claude Code 플러그인 Superpowers(obra)와 Oh My ClaudeCode(OMC, Yeachan-Heo)의 철학/방향/장단점/상황별 선택 전략 비교 보고서"
+title: "Superpowers vs Oh My ClaudeCode 플러그인 비교"
+description: "개발 방법론을 강제하는 Superpowers와 오케스트레이션으로 처리량을 올리는 OMC를 2026-02-19 공개 자료 기준으로 비교했다."
 createdAt: 2026-02-13T06:39:46.332Z
 updatedAt: 2026-02-19T10:56:42.666Z
 tags: []

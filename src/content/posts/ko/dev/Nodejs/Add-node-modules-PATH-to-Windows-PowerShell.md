@@ -1,6 +1,6 @@
 ---
-title: "Windows PowerShell에 ./node_modules/.bin PATH 추가"
-description: ""
+title: "PowerShell PATH에 node_modules/.bin 추가하기"
+description: "pm2, TypeScript, eslint 같은 devDependencies 바이너리를 쓰려고 현재 프로젝트의 .bin을 명령 한 줄로 PATH에 넣는다."
 createdAt: 2022-11-24T04:40:44.963Z
 updatedAt: 2026-02-17T10:09:02.883Z
 tags: ["powershell","windows","nodejs"]

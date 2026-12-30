@@ -1,6 +1,6 @@
 ---
-title: "개인 실험: 멀티 에이전트 Team 실행 vs Pipeline 실행 워크플로우 비교"
-description: "역할 기반 멀티 에이전트 팀(Team)과 단계형 파이프라인(Pipeline) 오케스트레이션을 직접 운영하며 비교한 실험 기록. 운영 비용(토큰/컨텍스트), 완결성, 병렬성, 산출물/메모리 구조 관점에서 정리."
+title: "멀티 에이전트 Team과 Pipeline 실행 비교 실험"
+description: "두 방식을 직접 돌려 보니 작업 하나를 끝까지 마칠 때는 Pipeline이 비용이 낮고 결과가 안정적이었다. 그 관찰 기록이다."
 createdAt: 2026-02-18T08:19:26.263Z
 updatedAt: 2026-02-18T08:24:32.136Z
 tags: ["omc","ai-agent","multi-agent","orchestration","workflow","token","team","pipeline","context"]

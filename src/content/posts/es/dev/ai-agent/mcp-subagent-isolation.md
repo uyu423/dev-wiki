@@ -1,6 +1,6 @@
 ---
-title: "Patrón de aislamiento con subagentes en MCP (extender la idea de Context7 a Atlassian/GitHub)"
-description: "Patrón para aislar salidas ruidosas de herramientas MCP de lectura usando subagentes (33-94% ahorro) + ejemplo mínimo"
+title: "Aislar respuestas MCP con subagentes"
+description: "Las respuestas de herramientas MCP llenan el contexto principal. Aislar las lecturas en subagentes ahorra 33-94%; incluye un ejemplo mínimo."
 createdAt: 2026-03-16T16:20:00.690Z
 updatedAt: 2026-03-16T16:45:21.930Z
 tags: ["progressive-disclosure","read-write-separation","github","mcp","subagent","context-window","context7","atlassian"]

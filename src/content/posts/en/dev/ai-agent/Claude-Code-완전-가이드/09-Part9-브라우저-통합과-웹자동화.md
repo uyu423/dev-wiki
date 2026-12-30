@@ -1,6 +1,6 @@
 ---
-title: "Part 09: Browser Integration and Web Automation"
-description: "English translation of Part 09: browser and automation workflows."
+title: "Claude Code Guide 09: Browser and web automation"
+description: "Control a browser with the Chrome extension or Playwright MCP to reproduce bugs and run end-to-end tests, with Gemini CLI as a fallback."
 createdAt: 2026-02-17T10:18:43.355Z
 updatedAt: 2026-02-17T10:18:44.491Z
 tags: ["claude-code","browser","playwright"]

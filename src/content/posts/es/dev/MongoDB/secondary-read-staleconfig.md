@@ -1,6 +1,6 @@
 ---
-title: "Incluso las lecturas secondaryPreferred de MongoDB se bloquean con StaleConfig en un shard cuyo primary está detenido"
-description: "En un clúster fragmentado, el secondary recibe la lista de propiedad (metadatos de enrutamiento) vía escrituras de su primary. Si este se detiene, un secondary reiniciado rechaza leer con StaleConfig."
+title: "Escritura en MongoDB 6: lecturas secondary y StaleConfig"
+description: "El secondary recibe los metadatos de enrutamiento vía su primary: si este se detiene, un secondary reiniciado rechaza leer con StaleConfig."
 createdAt: 2026-11-05T05:08:10.612Z
 updatedAt: 2026-11-05T05:08:12.780Z
 tags: ["replica-set","sharding","mongodb","orphan-document","staleconfig","read-preference"]

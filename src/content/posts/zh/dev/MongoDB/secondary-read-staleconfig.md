@@ -1,6 +1,6 @@
 ---
-title: "即使是 MongoDB secondaryPreferred 读取，在 primary 停住的 shard 上也会被 StaleConfig 挡住"
-description: "分片集群的 secondary 要经由自己 primary 的写入来获取归属清单（路由元数据）。因此在 primary 停住的 shard 上，重启后的 secondary 会以 StaleConfig 拒绝读取。"
+title: "MongoDB 写入路径 6：secondary 读取遇到 StaleConfig"
+description: "secondary 要经由自己 primary 的写入获取路由元数据，因此在 primary 停住的 shard 上重启后，它会以 StaleConfig 拒绝读取。"
 createdAt: 2026-11-05T05:04:51.050Z
 updatedAt: 2026-11-05T05:04:52.945Z
 tags: ["replica-set","mongodb","orphan-document","staleconfig","read-preference","sharding"]

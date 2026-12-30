@@ -1,6 +1,6 @@
 ---
-title: "Part 1: 数据收集、清洗与切块"
-description: "总结了决定 RAG 质量的数据收集、纯化规则、结构化策略和段落感知分块设计的文档。"
+title: "多语言 RAG 1：数据收集、清洗与切块"
+description: "RAG 质量的上限由语料库决定。本文介绍收集阶段的清洗规则与结构化方法，以及尊重段落边界、按 512 字符切块的设计。"
 createdAt: 2026-03-17T13:37:33.319Z
 updatedAt: 2026-03-17T13:37:34.508Z
 tags: ["retrieval","rag","chunking","corpus","multilingual"]

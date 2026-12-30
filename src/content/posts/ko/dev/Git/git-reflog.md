@@ -1,6 +1,6 @@
 ---
-title: "Git Reflog"
-description: ""
+title: "Git reflog로 잃어버린 커밋 복구하기"
+description: "reflog에는 삭제한 변경까지 기록이 남는다. 실수로 지운 브랜치의 커밋 해시를 찾아 새 브랜치로 되살리는 방법이다."
 createdAt: 2023-02-17T17:54:28.705Z
 updatedAt: 2026-02-17T10:08:34.359Z
 tags: ["git"]

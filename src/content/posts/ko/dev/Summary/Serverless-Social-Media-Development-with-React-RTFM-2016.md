@@ -1,6 +1,6 @@
 ---
-title: "React와 함께하는 서버리스 소셜 미디어 개발기 - RT:FM 2016"
-description: ""
+title: "React 서버리스 소셜 미디어 개발기 (RT:FM 2016)"
+description: "삼성 SDS 애자일 코어팀의 발표 메모다. 팀에서 잘 안 쓰던 공유 서비스의 패인을 분석해 웹 버전을 만든 과정이 담겼다."
 createdAt: 2022-11-24T04:40:12.239Z
 updatedAt: 2026-02-17T10:09:24.264Z
 tags: ["react","serverless"]

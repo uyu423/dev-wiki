@@ -1,6 +1,6 @@
 ---
-title: "MongoDB write retries multiply across two layers: application retry × retryWrites, and socketTimeoutMS only makes the client give up"
-description: "Application retries and driver retryWrites happen separately and multiply. socketTimeoutMS only makes the client stop waiting, so the server runs one overlapping copy per application execution."
+title: "MongoDB write path 2: write retries that multiply"
+description: "Application retries multiply with retryWrites, and socketTimeoutMS only makes the client give up, so overlapping copies pile up on the server."
 createdAt: 2026-11-05T04:57:08.982Z
 updatedAt: 2026-11-05T05:04:04.425Z
 tags: ["socket-timeout","mongodb","java-driver","spring-kafka","maxtimems","retryable-writes"]

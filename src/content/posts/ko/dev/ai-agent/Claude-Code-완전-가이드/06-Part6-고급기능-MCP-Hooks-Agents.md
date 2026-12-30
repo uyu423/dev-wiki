@@ -1,6 +1,6 @@
 ---
-title: "Part 06: 고급 기능 - MCP, Hooks, Agents"
-description: ""
+title: "Claude Code 가이드 06: MCP, Hooks, Agents"
+description: "MCP로 외부 서비스에 연결하고 Hooks로 규칙을 강제하며 Skills, 서브에이전트, Plugins를 쓰는 방법을 다룬다."
 createdAt: 2026-02-12T03:42:57.923Z
 updatedAt: 2026-02-17T10:13:40.316Z
 tags: ["claude-code"]

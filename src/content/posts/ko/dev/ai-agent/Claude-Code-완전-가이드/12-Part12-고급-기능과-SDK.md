@@ -1,6 +1,6 @@
 ---
-title: "Part 12: 고급 기능과 SDK"
-description: ""
+title: "Claude Code 가이드 12: 고급 기능과 SDK"
+description: "ultrathink와 Extended Thinking, LSP 통합, Claude Agent SDK로 에이전트 만들기, 팀 설정 공유를 다룬다."
 createdAt: 2026-02-12T03:47:51.761Z
 updatedAt: 2026-02-17T10:13:52.256Z
 tags: ["claude-code"]

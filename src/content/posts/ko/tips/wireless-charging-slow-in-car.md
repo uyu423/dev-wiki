@@ -1,6 +1,6 @@
 ---
-title: "차에서 무선 충전이 유독 느린 이유 — 38°C부터 폰이 충전 전류를 스스로 깎는다 (Audi A5 + Galaxy S25+)"
-description: "차량 무선 충전 패드에서만 충전이 느릴 때, 폰 설정이 아니라 발열이 범인인 경우. 38°C에서 입력 전류 상한이 1500→1000mA로 깎이는 과정을 adb로 실측한 기록과, 삼성 폰의 5MiB 로그 버퍼 상한을 우회해 주행 중 충전을 계측하는 방법."
+title: "차에서만 무선 충전이 느린 이유: 38°C 발열"
+description: "Galaxy S25+는 38°C부터 입력 전류 상한을 1500에서 1000mA로 깎는다. adb 실측과 주행 중 충전을 계측하는 방법을 정리했다."
 createdAt: 2026-07-29T01:33:45.036Z
 updatedAt: 2026-07-29T01:33:46.274Z
 tags: ["android-16","adb","troubleshooting","android-auto","wireless-charging","battery","thermal","samsung"]

@@ -1,6 +1,6 @@
 ---
-title: "Claude Code 6개월 사용 시스템 정리"
-description: "Claude Code 6개월 사용기에서 공개된 자동 매뉴얼·작업 기억·자동 품질 검사·전문 에이전트 운영 시스템 요약"
+title: "Claude Code 6개월 사용자의 운영 시스템"
+description: "6개월 사용기를 다룬 영상 스크립트를 요약했다. 자동 매뉴얼, 작업 기억, 자동 품질 검사, 전문 에이전트를 시스템으로 강제한다."
 createdAt: 2026-02-22T12:32:41.807Z
 updatedAt: 2026-02-22T12:32:42.988Z
 tags: ["claude-code","hooks","workflow","checklist","skills","ai-agent","automation"]

@@ -1,6 +1,6 @@
 ---
-title: "Wireless Android Auto Repeated Disconnects — Causes and Measured Effect of Each Fix"
-description: "Real causes and measured per-fix effect when wireless Android Auto repeatedly drops mid-drive, narrowed with adb. A multi-drive case where the cause shifted over time: Wi-Fi (WPA3/SAE auth) → memory pressure (LMK) → RF (signal fade / beacon loss)."
+title: "Wireless Android Auto disconnects: causes and what fixed them"
+description: "Tracked with adb over many drives, the cause moved from Wi-Fi authentication to memory pressure to weak signal, with each fix measured."
 createdAt: 2026-07-10T08:59:40.428Z
 updatedAt: 2026-07-29T01:17:43.966Z
 tags: ["android-auto","troubleshooting","memory","rf","android-16","wpa3","wifi"]

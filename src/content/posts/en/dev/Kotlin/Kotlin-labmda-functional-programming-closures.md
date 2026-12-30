@@ -1,6 +1,6 @@
 ---
-title: "Closures in Functional Programming with Kotlin Lambda Expressions"
-description: ""
+title: "Closures explained with Kotlin lambda expressions"
+description: "How a lambda captures free variables from the surrounding scope and can read and change them, and why that matters in functional code."
 createdAt: 2022-12-24T19:15:11.615Z
 updatedAt: 2026-02-17T10:12:32.389Z
 tags: ["kotlin","lambda","english","closure"]

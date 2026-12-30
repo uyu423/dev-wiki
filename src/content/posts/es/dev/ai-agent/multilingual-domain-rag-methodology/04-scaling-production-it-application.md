@@ -1,6 +1,6 @@
 ---
-title: "Parte 4: Escalado, producción y aplicación en TI"
-description: "Documento que resume la estrategia de expansión de 10K a 1M+, opciones de configuración de producción, estructura de aplicaciones de la base de conocimientos de la organización de TI y requisitos operativos."
+title: "RAG multilingüe 4: escalado, producción y uso en TI"
+description: "Plan por fases para pasar de 10K a más de 1M de chunks, opciones de producción y cómo aplicarlo a la base de conocimiento de una empresa de TI."
 createdAt: 2026-03-17T13:58:04.611Z
 updatedAt: 2026-03-17T13:58:05.833Z
 tags: ["retrieval","multilingual","production","knowledge-base","scaling","rag"]

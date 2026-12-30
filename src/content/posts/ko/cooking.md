@@ -1,6 +1,6 @@
 ---
-title: "Cooking"
-description: "자취 1x년차 요우의 비밀 레시피 👨‍🍳"
+title: "자취 요리 레시피"
+description: "자취 1x년차 요우의 비밀 레시피를 모은 목록이다. 인스타그램과 병행하며 위키에는 레시피를 주로 적는다."
 createdAt: 2022-11-24T07:47:51.115Z
 updatedAt: 2026-02-17T10:11:00.269Z
 tags: []

@@ -1,6 +1,6 @@
 ---
-title: "MongoDB の書き込み再試行は2つの層で掛け算になる: アプリケーションの再試行 × retryWrites、socketTimeoutMS はクライアントだけをあきらめさせる"
-description: "アプリケーションの再試行とドライバーの retryWrites は別々に起きて掛け算になる。socketTimeoutMS はクライアントが待つのをやめさせるだけである。そのためサーバーで重なって動く書き込みのコピーは、アプリケーションの実行回数だけ生まれる。"
+title: "MongoDB 書き込み経路 2: 掛け算になる書き込み再試行"
+description: "アプリケーションの再試行と retryWrites は掛け算になる。socketTimeoutMS はクライアントが待つのをやめるだけなので、サーバーには重なって動く書き込みが残る。"
 createdAt: 2026-11-05T04:57:52.433Z
 updatedAt: 2026-11-05T05:05:43.321Z
 tags: ["mongodb","java-driver","spring-kafka","maxtimems","socket-timeout","retryable-writes"]

@@ -1,6 +1,6 @@
 ---
-title: "Part 2: 嵌入、索引与检索"
-description: "涵盖搜索引擎设计的文档，包括密集嵌入、BM25、混合搜索、多语言查询扩展和源多样性惩罚。"
+title: "多语言 RAG 2：嵌入、索引与检索"
+description: "介绍结合密集嵌入与 BM25 的混合搜索引擎设计，并加入多语言查询扩展和来源多样性惩罚，同时说明索引文件的结构。"
 createdAt: 2026-03-17T13:37:22.688Z
 updatedAt: 2026-03-17T13:37:23.823Z
 tags: ["bm25","embedding","rag","retrieval","hybrid-search","multilingual"]

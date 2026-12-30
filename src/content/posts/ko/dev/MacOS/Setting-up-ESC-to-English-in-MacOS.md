@@ -1,6 +1,6 @@
 ---
-title: "MacOS 에서 ESC to English 설정하기"
-description: ""
+title: "macOS에서 ESC를 누르면 영문으로 전환하기"
+description: "vim을 쓰는 사람에게 편한 설정이다. Karabiner-Elements에 설정 값을 import하고 Touch Bar 모델의 ESC 매핑 문제도 해결한다."
 createdAt: 2022-11-24T04:40:36.716Z
 updatedAt: 2026-02-17T10:08:55.845Z
 tags: ["macos"]

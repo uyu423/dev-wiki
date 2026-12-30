@@ -1,6 +1,6 @@
 ---
-title: "Part 4: 扩展、Production 与 IT 应用"
-description: "文档总结了从 10K 到 1M+ 的扩展策略、生产配置选项、IT 组织知识库应用程序结构和操作要求。"
+title: "多语言 RAG 4：扩展、生产与 IT 应用"
+description: "介绍从 1 万到 100 万以上切块的分阶段扩展策略、各步骤的生产配置选项，以及在 IT 组织知识库中的应用结构和运维要求。"
 createdAt: 2026-03-17T13:48:38.970Z
 updatedAt: 2026-03-17T13:48:40.182Z
 tags: ["multilingual","retrieval","production","rag","scaling","knowledge-base"]

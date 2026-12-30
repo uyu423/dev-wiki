@@ -1,6 +1,6 @@
 ---
-title: "부록 D.2 자기평가 척도 — Human Tool (arXiv:2602.12953v1)"
-description: "arXiv:2602.12953v1 Appendix D.2 (Self-evaluation Scales) 한국어 번역"
+title: "Human Tool 부록 D.2: 자기평가 척도"
+description: "사용자마다 다른 협업 프로필을 만들려고 여행 계획용과 창의적 글쓰기용으로 만든 단일선택 문항 척도다."
 createdAt: 2026-02-20T02:42:38.522Z
 updatedAt: 2026-02-20T02:42:39.661Z
 tags: ["paper","arxiv","questionnaire","human-tool"]

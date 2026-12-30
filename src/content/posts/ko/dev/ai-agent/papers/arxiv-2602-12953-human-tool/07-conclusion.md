@@ -1,6 +1,6 @@
 ---
-title: "07. 결론 — Human Tool (arXiv:2602.12953v1)"
-description: "arXiv:2602.12953v1 Section 7 (Conclusion) 한국어 번역"
+title: "Human Tool 07: 결론"
+description: "사람의 전문성을 AI 주도 워크플로의 호출 가능한 인터페이스로 내놓는 MCP 스타일 추상화라는 결론을 옮겼다."
 createdAt: 2026-02-20T02:33:28.688Z
 updatedAt: 2026-02-20T02:33:29.829Z
 tags: ["conclusion","arxiv","paper","mcp"]

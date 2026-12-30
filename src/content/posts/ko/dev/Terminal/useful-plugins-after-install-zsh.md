@@ -1,6 +1,6 @@
 ---
 title: "zsh 설치 후 유용한 플러그인"
-description: ""
+description: "Oh My Zsh와 자동완성 추천, 명령어 하이라이팅, npm 완성, bullet-train 테마, scm_breeze를 설치하고 설정한다."
 createdAt: 2022-11-24T04:01:35.651Z
 updatedAt: 2026-02-17T10:09:40.261Z
 tags: ["zsh","dev"]

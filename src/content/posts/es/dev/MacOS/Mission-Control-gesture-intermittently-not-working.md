@@ -1,6 +1,6 @@
 ---
-title: "Por qué el gesto de tres dedos de Mission Control falla de forma intermitente, y cómo diagnosticarlo"
-description: "Posibles causas y una secuencia de diagnóstico para cuando el gesto de tres dedos de Mission Control en un Magic Trackpad por Bluetooth deja de responder de forma intermitente. Confirmado en macOS 26.1 (Tahoe), a partir de 2026-09."
+title: "El gesto de tres dedos de Mission Control falla: diagnóstico"
+description: "Por qué el gesto en un Magic Trackpad por Bluetooth a veces deja de responder en macOS 26.1 (Tahoe) y cómo distinguir las posibles causas."
 createdAt: 2026-09-18T09:28:36.532Z
 updatedAt: 2026-09-18T09:28:37.724Z
 tags: ["bluetooth","macos","troubleshooting","trackpad","mission-control"]

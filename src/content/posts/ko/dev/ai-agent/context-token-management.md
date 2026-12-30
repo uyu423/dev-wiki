@@ -1,6 +1,6 @@
 ---
-title: "AI Agent/Claude Code 컨텍스트·토큰 관리 효율화 (Anthropic 공식 자료 기반)"
-description: "Anthropic 공식 자료 기반으로 Claude Code와 Claude API(에이전트)에서 컨텍스트/토큰을 효율적으로 관리하는 실전 전략 정리"
+title: "Claude Code 컨텍스트와 토큰 관리 전략"
+description: "컨텍스트가 쌓이면 성능과 비용이 나빠진다. Anthropic 공식 자료를 바탕으로 Claude Code와 API에서 관리하는 방법을 모았다."
 createdAt: 2026-02-17T09:43:30.606Z
 updatedAt: 2026-02-17T10:15:28.341Z
 tags: ["ai-agent","context-window","compaction","prompt-caching","token","context-engineering","claude-code"]

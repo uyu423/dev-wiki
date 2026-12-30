@@ -1,6 +1,6 @@
 ---
-title: "Why Wireless Charging Is So Slow in the Car — the Phone Cuts Charge Current from 38°C (Audi A5 + Galaxy S25+)"
-description: "Charging slow only on the car's wireless pad? Heat is often the culprit, not a setting. Measured: input limit cut 1500→1000mA at 38°C, plus how to beat Samsung's 5MiB log buffer cap."
+title: "Slow wireless charging in the car: the phone throttles at 38°C"
+description: "A Galaxy S25+ cuts its input limit from 1500 to 1000mA at 38°C. Measurements with adb and a way to log charging while driving."
 createdAt: 2026-07-29T01:36:22.517Z
 updatedAt: 2026-07-29T01:36:23.772Z
 tags: ["samsung","troubleshooting","adb","android-auto","android-16","wireless-charging","battery","thermal"]

@@ -1,6 +1,6 @@
 ---
-title: "부록 C. 과제 상세 — Human Tool (arXiv:2602.12953v1)"
-description: "arXiv:2602.12953v1 Appendix C (Task Detail) 한국어 번역 + Table 1"
+title: "Human Tool 부록 C: 과제 상세"
+description: "사용자 연구에 쓴 여행 계획과 스토리 창작 과제의 시나리오 전문이다. 재현을 위해 영어 원문과 Table 1을 함께 실었다."
 createdAt: 2026-02-20T02:39:36.724Z
 updatedAt: 2026-02-20T02:39:37.861Z
 tags: ["paper","arxiv","experiment","dataset"]

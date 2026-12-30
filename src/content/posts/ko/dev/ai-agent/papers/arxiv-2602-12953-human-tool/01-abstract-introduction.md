@@ -1,6 +1,6 @@
 ---
-title: "01. 초록 + 1. 서론 — Human Tool (arXiv:2602.12953v1)"
-description: "arXiv:2602.12953v1 초록 및 1장 서론 한국어 번역 (원문 병기)"
+title: "Human Tool 01: 초록과 서론"
+description: "AI가 복잡한 과제에서 사람을 앞서는데 조율과 검증은 사람에게 남는 문제를 제기한 부분이다. 영어 원문을 함께 실었다."
 createdAt: 2026-02-20T02:23:01.369Z
 updatedAt: 2026-02-20T02:23:02.526Z
 tags: ["human-ai-collaboration","mcp","paper","arxiv"]

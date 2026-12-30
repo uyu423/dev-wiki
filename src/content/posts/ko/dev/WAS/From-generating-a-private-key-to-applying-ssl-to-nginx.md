@@ -1,6 +1,6 @@
 ---
 title: "nginx 개인키 생성부터 SSL 적용까지"
-description: ""
+description: "만료된 회사 SSL 인증서를 새로 발급받은 과정이다. openssl로 key와 CSR을 만들고 CA 파일을 받아 nginx에 적용한다."
 createdAt: 2022-11-24T04:40:42.908Z
 updatedAt: 2026-02-17T10:10:04.284Z
 tags: ["nginx","ssl"]

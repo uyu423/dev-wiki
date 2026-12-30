@@ -1,6 +1,6 @@
 ---
-title: "Apache2와 nginx에서 certbot으로 SSL 인증서 설정하기"
-description: "Apache2 / nginx 에서 certbot 으로 https 초간단 설정"
+title: "certbot으로 Apache2, nginx에 SSL 설정하기"
+description: "Ubuntu에서 certbot을 설치하고 virtual host 설정을 준비해 https를 붙인 뒤 인증서 자동 갱신을 테스트하는 방법이다."
 createdAt: 2022-11-24T11:10:15.837Z
 updatedAt: 2026-02-17T10:10:10.286Z
 tags: ["nginx","certbot","apache","ssl"]

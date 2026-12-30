@@ -1,6 +1,6 @@
 ---
-title: "Part 08: 컨테이너와 샌드박스"
-description: ""
+title: "Claude Code 가이드 08: 컨테이너와 샌드박스"
+description: "--dangerously-skip-permissions처럼 위험한 작업은 컨테이너에 가둔다. /sandbox 권한 설정과 워커 Claude 운영법도 다룬다."
 createdAt: 2026-02-12T03:44:07.401Z
 updatedAt: 2026-02-17T10:13:44.276Z
 tags: ["claude-code"]

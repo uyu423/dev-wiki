@@ -1,6 +1,6 @@
 ---
-title: "Desconexiones repetidas de Android Auto inalámbrico — causas y efecto medido de cada solución"
-description: "Causas reales y efecto medido por solución cuando Android Auto inalámbrico se desconecta al conducir. Caso multi-trayecto donde la causa cambió con el tiempo: Wi-Fi (WPA3/SAE) → presión de memoria (LMK) → RF (señal débil / pérdida de baliza)."
+title: "Android Auto inalámbrico se desconecta: causas y soluciones"
+description: "Analizada con adb en varios trayectos, la causa pasó de la autenticación Wi-Fi a la memoria y a la señal débil. Cada arreglo, medido."
 createdAt: 2026-07-10T09:07:09.058Z
 updatedAt: 2026-07-29T01:25:37.685Z
 tags: ["memory","rf","troubleshooting","android-auto","wifi","wpa3","android-16"]

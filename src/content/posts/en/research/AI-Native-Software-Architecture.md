@@ -1,6 +1,6 @@
 ---
-title: "AI-Native Software Architecture: Design Principles for LLM-Driven Development"
-description: ""
+title: "AI-Native architecture: design principles for LLM development"
+description: "Principles such as SOLID and DRY suit human minds. This paper derives five principles from an industry project that fit the limits of LLMs."
 createdAt: 2026-02-26T13:11:23.869Z
 updatedAt: 2026-02-26T13:11:53.484Z
 tags: []

@@ -1,6 +1,6 @@
 ---
 title: "SOLID Principles for Object-Oriented Programming"
-description: ""
+description: "The five principles SRP, OCP, LSP, ISP and DIP explained one by one, with what following them does for flexibility and reuse."
 createdAt: 2022-12-24T21:41:54.164Z
 updatedAt: 2026-02-17T10:12:24.310Z
 tags: ["oop","java"]

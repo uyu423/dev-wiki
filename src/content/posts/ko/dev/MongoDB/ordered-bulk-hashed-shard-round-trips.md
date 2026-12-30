@@ -1,6 +1,6 @@
 ---
-title: "MongoDB hashed 샤드키 컬렉션에 ORDERED bulk 1,000건을 보내면 약 800번의 직렬 왕복이 된다"
-description: "hashed 샤드키로 샤딩한 컬렉션에 ORDERED bulk를 보내면 mongos는 대상 shard가 바뀔 때마다 묶음을 끊고 응답을 기다린다. 그래서 shard 5개에서 1,000건이 약 800번의 직렬 왕복이 된다."
+title: "MongoDB 쓰기 경로 1: ORDERED bulk의 직렬 왕복"
+description: "hashed 샤드키 컬렉션에 ORDERED bulk 1,000건을 보내면 shard 5개에서 약 800번 직렬로 왕복한다. mongos가 묶음을 끊기 때문이다."
 createdAt: 2026-11-05T04:53:39.102Z
 updatedAt: 2026-11-05T04:59:29.059Z
 tags: ["mongodb","sharding","bulk-write","hashed-shard-key","mongos","spring-data-mongodb"]

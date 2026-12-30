@@ -1,6 +1,6 @@
 ---
-title: "JDK 라이센스(LISENCE)"
-description: "Oracle JDK 라이센스 이슈와 오픈 소스 대안에 대하여..."
+title: "Oracle JDK 라이선스와 오픈 소스 대안"
+description: "Oracle JDK를 상용 제품에 쓸 때의 제약과 OpenJDK, AdoptOpenJDK, Corretto, GraalVM, Zulu 같은 대안을 영문으로 정리했다."
 createdAt: 2022-12-27T09:54:47.450Z
 updatedAt: 2026-02-17T10:08:37.238Z
 tags: ["lisence","java","jdk"]

@@ -1,6 +1,6 @@
 ---
-title: "Parte 3: Gestión del corpus, autoenriquecimiento y agentes"
-description: "Documentos que cubren tipos de deterioro del corpus, verificación de redundancia, actualización incremental, RAG de mejora automática y arquitectura de utilización del agente LLM."
+title: "RAG multilingüe 3: gestión y enriquecimiento del corpus"
+description: "Cómo se degrada un corpus, detección de duplicados, actualización incremental, un ciclo de RAG que se mejora y su uso por agentes LLM."
 createdAt: 2026-03-17T13:50:50.762Z
 updatedAt: 2026-03-17T13:50:51.948Z
 tags: ["corpus","multilingual","automation","agent","rag","retrieval"]

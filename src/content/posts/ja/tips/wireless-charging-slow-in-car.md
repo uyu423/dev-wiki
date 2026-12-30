@@ -1,6 +1,6 @@
 ---
-title: "車内でワイヤレス充電が極端に遅い理由 — 38°C からスマホが自分で充電電流を削る（Audi A5 + Galaxy S25+）"
-description: "車のワイヤレス充電パッドだけ充電が遅いとき、原因は設定ではなく発熱だった事例。38°C で入力電流上限が 1500→1000mA に削られる過程の実測と、Samsung の 5MiB ログバッファ上限を回避する計測方法。"
+title: "車内でだけワイヤレス充電が遅い理由: 38°C の発熱"
+description: "Galaxy S25+ は 38°C で入力電流の上限を 1500 から 1000mA に下げる。adb での実測と走行中の充電を計測する方法をまとめた。"
 createdAt: 2026-07-29T01:37:57.906Z
 updatedAt: 2026-07-29T01:37:59.165Z
 tags: ["samsung","adb","troubleshooting","android-auto","android-16","wireless-charging","battery","thermal"]

@@ -1,6 +1,6 @@
 ---
-title: "2시간으로 끝내는 코루틴"
-description: ""
+title: "2시간으로 끝내는 코틀린 코루틴 (강의 노트)"
+description: "최태현의 강의를 따라 루틴과 코루틴부터 빌더, 취소, 예외 처리, Structured Concurrency, 활용까지 정리한 10편의 목차다."
 createdAt: 2024-07-21T15:40:20.527Z
 updatedAt: 2026-02-17T10:11:22.261Z
 tags: []

@@ -1,6 +1,6 @@
 ---
-title: "macOS 회의 녹음 구성 가이드 (Zoom + QuickTime + BlackHole + LadioCast)"
-description: ""
+title: "macOS 회의 녹음: BlackHole과 LadioCast 구성"
+description: "Zoom에서 상대 음성과 내 마이크를 QuickTime으로 함께 녹음하면서 귀로도 듣기 위한 macOS 오디오 라우팅 설정 방법이다."
 createdAt: 2026-04-22T04:42:42.014Z
 updatedAt: 2026-04-22T04:42:43.303Z
 tags: ["ladiocast","macos","zoom","recording","blackhole"]

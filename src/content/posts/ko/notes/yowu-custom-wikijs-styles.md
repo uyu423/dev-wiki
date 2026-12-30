@@ -1,6 +1,6 @@
 ---
-title: "Yowu's Custom Wiki.js Styles"
-description: "Wiki.js 기본 스타일 대비 가독성과 UI/UX를 대폭 개선한 커스텀 CSS 테마. 적용 방법, 변경 사항, 주의 사항, 전체 코드 포함."
+title: "Wiki.js 가독성을 높이는 커스텀 CSS 테마"
+description: "기본 스타일을 유지하며 타이포그래피, 코드 블록, 테이블, 콜아웃을 다시 정의했다. 적용 방법과 주의 사항, 전체 코드를 담았다."
 createdAt: 2026-02-16T16:23:39.840Z
 updatedAt: 2026-02-17T10:15:08.449Z
 tags: ["wikijs","custom-style","theme","css","ui-ux"]

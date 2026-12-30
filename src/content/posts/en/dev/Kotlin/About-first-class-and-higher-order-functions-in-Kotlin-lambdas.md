@@ -1,6 +1,6 @@
 ---
-title: "About first-class/higher-order functions in Kotlin lambdas"
-description: ""
+title: "First-class and higher-order functions in Kotlin lambdas"
+description: "Examples of storing, passing and returning functions show what first-class and higher-order functions are and why they help reuse code."
 createdAt: 2022-12-24T19:24:06.482Z
 updatedAt: 2026-02-17T10:12:28.291Z
 tags: ["english","kotlin","lambda"]

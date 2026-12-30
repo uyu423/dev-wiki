@@ -1,6 +1,6 @@
 ---
-title: "요우의 Visual Studio 개인화 설정 JSON"
-description: ""
+title: "VS Code 개인화 settings.json"
+description: "회사 MacBook Pro에서 쓰는 설정과 예전 설정을 옮겨 두었다. Ubuntu Mono 폰트와 Bash on Ubuntu 터미널 설정도 포함한다."
 createdAt: 2022-11-24T04:41:30.250Z
 updatedAt: 2026-02-17T10:10:00.268Z
 tags: ["vscode"]

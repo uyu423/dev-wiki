@@ -1,6 +1,6 @@
 ---
-title: "MacOS 초기화 후 개발 환경 세팅"
-description: ""
+title: "macOS 초기화 후 개발 환경 세팅"
+description: "회사 맥북을 초기화하며 남긴 체크리스트다. 재설치, 키보드 설정부터 Homebrew, zsh, Vim, IDE, Claude Code까지 순서대로 적었다."
 createdAt: 2022-11-24T04:40:34.287Z
 updatedAt: 2026-06-23T06:35:28.167Z
 tags: ["macos"]

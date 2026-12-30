@@ -1,6 +1,6 @@
 ---
-title: "Building a Retry with Guaranteed Attempt Count Using Kotlin Flow retryWhen"
-description: "Explains how to wrap a one-shot suspend call with flow, retryWhen, single, and Result.fold to build a retry whose attempt count is guaranteed, with background knowledge, diagrams, and a test."
+title: "Bounded retries with Kotlin Flow retryWhen"
+description: "Wrap a one-shot suspend call with flow, retryWhen, single and Result.fold so the attempt count is guaranteed, with diagrams and a test."
 createdAt: 2026-09-29T13:58:35.010Z
 updatedAt: 2026-09-29T13:58:36.285Z
 tags: ["retry","kotlin","coroutines","flow","cold-flow","retrywhen"]

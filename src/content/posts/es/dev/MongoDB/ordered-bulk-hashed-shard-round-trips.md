@@ -1,6 +1,6 @@
 ---
-title: "Un bulk ORDERED de 1,000 escrituras sobre una colección MongoDB con shard key hashed genera unos 800 viajes de ida y vuelta en serie"
-description: "Con shard key hashed, mongos corta un bulk ORDERED y espera la respuesta cada vez que cambia el shard de destino. Con 5 shards, 1,000 escrituras son unos 800 viajes de ida y vuelta en serie."
+title: "Escritura en MongoDB 1: los viajes en serie de un bulk ORDERED"
+description: "Con shard key hashed, mongos corta el bulk en cada cambio de shard: 1,000 escrituras en 5 shards cuestan unos 800 viajes de ida y vuelta."
 createdAt: 2026-11-05T04:56:33.976Z
 updatedAt: 2026-11-05T05:08:14.052Z
 tags: ["mongodb","spring-data-mongodb","sharding","bulk-write","hashed-shard-key","mongos"]

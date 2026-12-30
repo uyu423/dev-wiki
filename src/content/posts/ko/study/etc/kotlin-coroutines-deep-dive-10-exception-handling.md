@@ -1,6 +1,6 @@
 ---
-title: "코를린 코루틴: Deep Dive - 10장. 예외 처리"
-description: ""
+title: "코틀린 코루틴 Deep Dive 10장: 예외 처리"
+description: "잡히지 않는 예외는 부모와 자식 양쪽으로 퍼져 코루틴을 취소시킨다. SupervisorJob, supervisorScope, 예외 핸들러로 다룬다."
 createdAt: 2024-08-26T11:25:13.077Z
 updatedAt: 2026-02-17T10:13:02.305Z
 tags: ["study"]

@@ -1,6 +1,6 @@
 ---
-title: "NAVER(Line) WORKS SAML SSO 実装ガイド"
-description: "NAVER WORKS IdP SAML SSOをNext.js App Routerに実装するステップバイステップガイド — 設定モジュール、SAMLプロトコル、ACSエンドポイント、ログイン"
+title: "NAVER WORKS SAML SSO 実装ガイド"
+description: "Developer Console の登録から設定モジュール、AuthnRequest の生成、SAML Response の検証、ACS エンドポイントまでを順に実装する。"
 createdAt: 2026-02-16T14:51:19.502Z
 updatedAt: 2026-02-17T10:15:00.334Z
 tags: ["naver-works","nodejs","line-works","implementation","saml","nextjs","sso"]

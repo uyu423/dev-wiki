@@ -1,6 +1,6 @@
 ---
-title: "[Spring Boot + Mockito] 09. BDD (Behavior Driven Development) 스타일로 Mockito 활용하기"
-description: ""
+title: "Spring Boot Mockito 09: BDD 스타일 테스트"
+description: "BDDMockito의 given, when, then 패턴으로 테스트의 의도를 드러내는 방법과 예외 상황을 mocking하는 예제를 담았다."
 createdAt: 2023-09-15T10:03:47.333Z
 updatedAt: 2026-02-17T10:12:02.283Z
 tags: []

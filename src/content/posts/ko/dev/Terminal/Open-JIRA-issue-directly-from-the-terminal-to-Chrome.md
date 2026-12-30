@@ -1,6 +1,6 @@
 ---
-title: "터미널에서 Chrome 으로 JIRA 이슈 바로 띄우기"
-description: "터미널 성애자가 아니면 쓸 일이 없다."
+title: "터미널에서 JIRA 이슈를 Chrome으로 바로 열기"
+description: ".zshrc나 .bashrc에 함수를 추가해 이슈 번호만 치면 브라우저가 뜨게 한다. 터미널 성애자가 아니면 쓸 일이 없다."
 createdAt: 2022-11-24T04:01:33.704Z
 updatedAt: 2026-02-17T10:09:32.245Z
 tags: ["terminal","chrome","jira"]

@@ -1,6 +1,6 @@
 ---
-title: "ElasticBeanstalk EC2 인스턴스를 private subnet 에서 실행시 VPC endpoint 설정"
-description: "EC2 인스턴스를 prviate subnet 에 띄울 경우에 VPC endpoint 를 몇가지 생성해줘야 인스턴스가 정상적으로 프로비저닝 된다."
+title: "Beanstalk private subnet의 VPC endpoint"
+description: "EC2를 private subnet에 띄우면 elasticbeanstalk, cloudformation 등의 VPC endpoint를 만들어야 인스턴스가 정상 프로비저닝된다."
 createdAt: 2022-11-26T15:31:40.385Z
 updatedAt: 2026-02-17T10:08:03.172Z
 tags: ["ec2","elasticbeanstalk","aws","vpc"]

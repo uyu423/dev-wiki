@@ -1,6 +1,6 @@
 ---
-title: "부록 B. 상세 실험 결과 — Human Tool (arXiv:2602.12953v1)"
-description: "arXiv:2602.12953v1 Appendix B (Detailed Experimental Results) 한국어 번역"
+title: "Human Tool 부록 B: 상세 실험 결과"
+description: "사용자 자기보고, 시스템 행동 패턴, 조건에 따른 협업 양상을 그림과 함께 보여 주는 보충 정량 결과다."
 createdAt: 2026-02-20T02:38:52.697Z
 updatedAt: 2026-02-20T02:38:53.865Z
 tags: ["paper","arxiv","results","figures"]

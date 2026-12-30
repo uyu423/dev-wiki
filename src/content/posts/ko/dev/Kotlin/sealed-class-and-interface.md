@@ -1,6 +1,6 @@
 ---
-title: "Kotlin sealed 완전 정복: sealed class와 sealed interface"
-description: "Kotlin의 sealed class와 sealed interface를 왜 쓰고 어떻게 잘 쓰는지, when 망라성·ADT·실전 패턴(Result/UiState/MVI)·직렬화·안티패턴·사용하면 안 되는 케이스까지 한 번에 정리"
+title: "Kotlin sealed class와 sealed interface 완전 정복"
+description: "when 망라성과 ADT, Result, UiState, MVI 같은 실전 패턴부터 직렬화, 안티패턴, 쓰면 안 되는 경우까지 정리한다."
 createdAt: 2026-05-11T07:02:09.518Z
 updatedAt: 2026-05-11T07:15:43.542Z
 tags: ["sealed-interface","kotlin","sealed","sealed-class","when","adt","type-system","uistate","result","mvi"]

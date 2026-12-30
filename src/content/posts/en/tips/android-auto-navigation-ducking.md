@@ -1,6 +1,6 @@
 ---
-title: "Android Auto navigation prompts duck music because of the phone's framework auto-ducking (Audi A5 + Naver Map + Apple Music)"
-description: "When Android Auto plays a navigation prompt, music drops to 20%. The cause is not the car (MMI) but the phone's Android framework auto-ducking. Evidence from dumpsys audio and a Samsung Sound Assistant fix."
+title: "Android Auto ducks music on navigation prompts: the cause"
+description: "Music dropping to 20% in an Audi A5 came from the phone's framework auto-ducking, not the car. Evidence from dumpsys audio and a Samsung fix."
 createdAt: 2026-07-13T14:40:38.031Z
 updatedAt: 2026-07-14T10:35:03.533Z
 tags: []

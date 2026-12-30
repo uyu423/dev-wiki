@@ -1,6 +1,6 @@
 ---
-title: "Part 4: Scaling, Production, and IT Application"
-description: "Document summarizing expansion strategy from 10K to 1M+, production configuration options, IT organization Knowledge Base application structure, and operational requirements."
+title: "Multilingual RAG 4: scaling, production and IT use"
+description: "A staged plan for growing from 10K to over 1M chunks, production options for each step and how to apply it to the knowledge base of an IT firm."
 createdAt: 2026-03-17T13:18:46.328Z
 updatedAt: 2026-03-17T13:18:47.555Z
 tags: ["production","knowledge-base","scaling","rag","retrieval","multilingual"]

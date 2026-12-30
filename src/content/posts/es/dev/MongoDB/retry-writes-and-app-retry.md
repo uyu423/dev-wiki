@@ -1,6 +1,6 @@
 ---
-title: "Los reintentos de escritura en MongoDB se multiplican en dos capas: reintento de la aplicación × retryWrites; socketTimeoutMS solo hace desistir al cliente"
-description: "El reintento de la aplicación y retryWrites del driver se multiplican. socketTimeoutMS solo hace que el cliente deje de esperar: en el servidor quedan tantas copias como ejecuciones de la aplicación."
+title: "Escritura en MongoDB 2: reintentos que se multiplican"
+description: "El reintento de la aplicación se multiplica con retryWrites y socketTimeoutMS solo hace desistir al cliente: en el servidor se solapan copias."
 createdAt: 2026-11-05T04:59:36.701Z
 updatedAt: 2026-11-05T05:08:14.052Z
 tags: ["mongodb","java-driver","spring-kafka","maxtimems","socket-timeout","retryable-writes"]

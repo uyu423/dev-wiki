@@ -1,6 +1,6 @@
 ---
-title: "Correct SpringBoot WebClient URI assembly usage"
-description: ""
+title: "Assembling URIs correctly with Spring Boot WebClient"
+description: "Passing a finished URI to uri() can create a metric per URL and eat memory. Pass the URI template and its arguments instead."
 createdAt: 2024-06-13T09:45:39.129Z
 updatedAt: 2026-02-17T10:12:54.278Z
 tags: ["springboot","webclient","java","kotlin"]

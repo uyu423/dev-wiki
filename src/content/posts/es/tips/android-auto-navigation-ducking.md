@@ -1,6 +1,6 @@
 ---
-title: "Los avisos de navegación de Android Auto bajan la música por el auto-ducking del framework del teléfono (Audi A5 + Naver Map + Apple Music)"
-description: "Con Android Auto, cada aviso de navegación baja la música al 20%. La causa no es el coche (MMI) sino el auto-ducking del framework de Android del teléfono. Evidencia con dumpsys audio y solución con Samsung Sound Assistant."
+title: "Android Auto baja la música al navegar: la causa"
+description: "La música caía al 20% en un Audi A5 por el auto-ducking del teléfono, no por el coche. Evidencia con dumpsys audio y ajuste en Samsung."
 createdAt: 2026-07-14T10:40:07.607Z
 updatedAt: 2026-07-14T10:40:08.801Z
 tags: ["one-ui","audio-ducking","car-audio","sound-assistant","android-auto","good-lock","adb","troubleshooting","apple-music"]

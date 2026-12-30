@@ -1,6 +1,6 @@
 ---
-title: "05. 결과 — Human Tool (arXiv:2602.12953v1)"
-description: "arXiv:2602.12953v1 Section 5 (Results) 한국어 번역"
+title: "Human Tool 05: 결과"
+description: "Human Tool 조건이 과제 성과와 작업부담, 과제 유형 적응성, 조정 부담을 어떻게 바꿨는지 보고하는 부분이다."
 createdAt: 2026-02-20T02:31:33.035Z
 updatedAt: 2026-02-20T02:31:34.189Z
 tags: ["arxiv","results","paper","hci"]

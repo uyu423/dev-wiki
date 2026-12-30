@@ -1,6 +1,6 @@
 ---
 title: "用 Kotlin Flow retryWhen 实现尝试次数有保证的重试"
-description: "介绍用 flow、retryWhen、single 和 Result.fold 包装单次 suspend 调用，实现尝试次数有保证的重试的模式，并配有背景知识、场景图示和测试示例。"
+description: "用 flow、retryWhen、single 和 Result.fold 包装单次 suspend 调用，让重试次数不超过上限。附背景知识、各场景图示和测试示例。"
 createdAt: 2026-09-29T14:01:43.167Z
 updatedAt: 2026-09-29T14:01:44.362Z
 tags: ["kotlin","coroutines","flow","retrywhen","retry","cold-flow"]

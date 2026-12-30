@@ -1,6 +1,6 @@
 ---
-title: "无线 Android Auto 反复断开 — 原因与各项措施的实测效果"
-description: "无线 Android Auto 在行车中反复断开/重启时，用 adb 收窄的真实原因与各项措施的实测效果。原因随时间在 Wi-Fi（WPA3/SAE 认证）→内存压力（LMK）→RF（信号弱化・信标丢失）之间转移的多次行车实测案例。"
+title: "无线 Android Auto 反复断开的原因与措施效果"
+description: "用 adb 多次行车排查发现，断开原因从 Wi-Fi 认证转到内存压力，再到信号减弱。本文记录了每项措施的实测效果。"
 createdAt: 2026-07-10T08:59:45.510Z
 updatedAt: 2026-07-29T01:27:24.162Z
 tags: ["memory","troubleshooting","android-auto","wifi","wpa3","android-16","rf"]

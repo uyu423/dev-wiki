@@ -1,6 +1,6 @@
 ---
-title: "A MongoDB primary can keep replying to heartbeats while finishing no writes at all"
-description: "Why automatic failover, Flow Control, and Storage Node Watchdog miss a MongoDB primary whose heartbeat is fine but whose writes have stalled, and how to design alerts that watch progress."
+title: "MongoDB write path 5: a primary that is alive but stuck"
+description: "Failover, Flow Control and Storage Node Watchdog all miss a primary whose heartbeat works while writes stall. Alerts have to watch progress."
 createdAt: 2026-11-05T05:02:29.288Z
 updatedAt: 2026-11-05T05:04:04.425Z
 tags: ["mongodb","flow-control","failover","replica-set","wiredtiger","monitoring"]

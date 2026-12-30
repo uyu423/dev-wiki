@@ -1,6 +1,6 @@
 ---
-title: "MongoDB hashed シャードキーのコレクションに ORDERED bulk 1,000件を送ると約800回の直列往復になる"
-description: "hashed シャードキーでシャーディングしたコレクションに ORDERED bulk を送ると、mongos は送信先の shard が変わるたびにバッチを区切って応答を待つ。そのため shard 5個では1,000件が約800回の直列往復になる。"
+title: "MongoDB 書き込み経路 1: ORDERED bulk の直列往復"
+description: "hashed シャードキーでは mongos が shard の切り替わりごとに応答を待つ。shard 5個に ORDERED bulk 1,000件を送ると、約800回の直列往復になる。"
 createdAt: 2026-11-05T04:55:00.989Z
 updatedAt: 2026-11-05T05:05:43.321Z
 tags: ["mongodb","sharding","bulk-write","hashed-shard-key","mongos","spring-data-mongodb"]

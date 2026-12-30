@@ -1,6 +1,6 @@
 ---
-title: "Cómo crear reintentos con número de intentos garantizado usando retryWhen de Kotlin Flow"
-description: "Explica el patrón flow, retryWhen y single, junto con Result.fold, para reintentar una llamada suspend con un número de intentos garantizado, e incluye el conocimiento previo, diagramas por escenario y una prueba."
+title: "Reintentos acotados con retryWhen de Kotlin Flow"
+description: "Envuelve una llamada suspend con flow, retryWhen, single y Result.fold para garantizar el número de intentos, con diagramas y una prueba."
 createdAt: 2026-09-29T13:59:42.068Z
 updatedAt: 2026-09-29T13:59:43.307Z
 tags: ["flow","kotlin","coroutines","retrywhen","retry","cold-flow"]

@@ -1,6 +1,6 @@
 ---
-title: "Part 1: 데이터 수집·정제·청킹"
-description: "RAG 품질을 결정하는 데이터 수집, 정제 규칙, 구조화 전략, paragraph-aware chunking 설계를 정리한 문서."
+title: "다국어 RAG 1: 데이터 수집, 정제, 청킹"
+description: "RAG 품질의 상한은 코퍼스가 정한다. 수집 단계의 정제 규칙과 구조화, 단락 경계를 존중하는 512자 chunking 설계를 다룬다."
 createdAt: 2026-03-17T12:52:56.263Z
 updatedAt: 2026-03-17T12:53:02.155Z
 tags: ["chunking","multilingual","corpus","retrieval","rag"]

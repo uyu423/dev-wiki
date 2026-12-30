@@ -1,6 +1,6 @@
 ---
-title: "Parte 2: Embeddings, indexación y recuperación"
-description: "Documentos que cubren el diseño de motores de búsqueda, incluida la incrustación densa, BM25, búsqueda híbrida, expansión de consultas multilingües y penalizaciones por diversidad de fuentes."
+title: "RAG multilingüe 2: embeddings, índices y recuperación"
+description: "Diseño de un buscador híbrido que combina embeddings densos con BM25 y añade expansión multilingüe de consultas y diversidad de fuentes."
 createdAt: 2026-03-17T13:50:22.035Z
 updatedAt: 2026-03-17T13:50:23.210Z
 tags: ["multilingual","embedding","bm25","hybrid-search","retrieval","rag"]

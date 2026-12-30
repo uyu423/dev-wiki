@@ -1,6 +1,6 @@
 ---
-title: "ab - Apache HTTP server benchmarking tool"
-description: ""
+title: "Load testing a web server with ab (Apache Bench)"
+description: "How to simulate concurrent requests with ab, the meaning of options such as -n, -c, -k and -t, and a sample run with its results."
 createdAt: 2023-02-09T07:22:40.676Z
 updatedAt: 2026-02-17T10:12:44.271Z
 tags: ["ab","linux","benchmark","http","terminal"]

@@ -1,6 +1,6 @@
 ---
-title: "AI-Native 소프트웨어 아키텍처: LLM 기반 개발을 위한 설계 원칙"
-description: ""
+title: "AI-Native 아키텍처: LLM 개발을 위한 설계 원칙"
+description: "SOLID, DRY 같은 원칙은 사람의 인지에 맞춰져 있다. 산업 프로젝트를 역공학해 LLM 제약을 반영한 다섯 가지 원칙을 제안한 논문이다."
 createdAt: 2026-02-26T13:10:35.570Z
 updatedAt: 2026-02-27T08:26:23.935Z
 tags: []

@@ -1,6 +1,6 @@
 ---
-title: "부록 E. 스토리 평가 인적 평가자 — Human Tool (arXiv:2602.12953v1)"
-description: "arXiv:2602.12953v1 Appendix E (Human Raters) 한국어 번역 + Table 5"
+title: "Human Tool 부록 E: 인적 평가자"
+description: "생성한 스토리의 품질을 평가하려고 모집한 20~30세 평가자 20명의 구성과 인구통계를 Table 5와 함께 옮겼다."
 createdAt: 2026-02-20T02:46:13.578Z
 updatedAt: 2026-02-20T02:46:14.755Z
 tags: ["study","paper","arxiv","evaluation"]

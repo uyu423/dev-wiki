@@ -1,6 +1,6 @@
 ---
-title: "Wiki.js에 sitemap.xml 을 추가하는 임시단편적인 방법"
-description: ""
+title: "Wiki.js에 임시로 sitemap.xml 추가하기"
+description: "공식 sitemap 기능이 나오기 전의 임시 방법이다. sitemap-generator 스크립트를 crontab으로 돌려 assets에 파일을 만든다."
 createdAt: 2022-12-01T13:20:12.695Z
 updatedAt: 2026-02-17T10:10:12.269Z
 tags: ["wikijs","sitemap","cron"]

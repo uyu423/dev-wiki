@@ -1,6 +1,6 @@
 ---
-title: "MCP サブエージェント隔離パターン（Context7 の発想を Atlassian/GitHub に拡張）"
-description: "MCP の読み取り系ツール出力をサブエージェント隔離で最小化するパターン（33〜94% 節約）と最小サンプル"
+title: "MCP の応答をサブエージェントで隔離するパターン"
+description: "MCP ツールの応答がメインのコンテキストを埋める問題を、サブエージェント隔離と読み書きの分離で解く。33〜94% の節約と最小サンプルを示す。"
 createdAt: 2026-03-16T16:20:00.800Z
 updatedAt: 2026-03-16T16:45:21.683Z
 tags: ["subagent","context-window","context7","atlassian","progressive-disclosure","read-write-separation","github","mcp"]

@@ -1,6 +1,6 @@
 ---
-title: "MongoDB の secondaryPreferred の読み取りも、primary が止まった shard では StaleConfig で阻まれる"
-description: "シャードクラスタの secondary は、所有権リスト（ルーティングメタデータ）を自分の primary の書き込みを経由して受け取る。そのため primary が止まった shard で再起動した secondary は、StaleConfig で読み取りを拒否する。"
+title: "MongoDB 書き込み経路 6: secondary 読み取りと StaleConfig"
+description: "secondary はルーティングメタデータを自分の primary の書き込み経由で受け取る。primary が止まった shard で再起動すると、読み取りを拒否する。"
 createdAt: 2026-11-05T05:05:41.227Z
 updatedAt: 2026-11-05T05:05:42.543Z
 tags: ["orphan-document","mongodb","sharding","replica-set","read-preference","staleconfig"]

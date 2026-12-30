@@ -1,6 +1,6 @@
 ---
-title: "MongoDB secondaryPreferred 읽기도 primary가 멈춘 shard에서는 StaleConfig로 막힌다"
-description: "샤드 클러스터의 secondary는 소유권 목록(라우팅 메타데이터)을 자기 primary의 쓰기를 거쳐 받는다. 그래서 primary가 멈춘 shard에서 재시작한 secondary는 StaleConfig로 읽기를 거부한다."
+title: "MongoDB 쓰기 경로 6: secondary 읽기의 StaleConfig"
+description: "secondary는 라우팅 메타데이터를 자기 primary의 쓰기로 받는다. primary가 멈춘 shard에서 재시작한 secondary는 읽기를 거부한다."
 createdAt: 2026-11-05T04:59:26.712Z
 updatedAt: 2026-11-05T04:59:28.181Z
 tags: ["mongodb","sharding","replica-set","read-preference","staleconfig","orphan-document"]

@@ -1,6 +1,6 @@
 ---
-title: "09. 코루틴과 Continuation"
-description: ""
+title: "코틀린 코루틴 09: 코루틴과 Continuation"
+description: "코루틴이 중단과 재개를 반복하는 원리를 상태 머신과 비슷한 Continuation을 직접 코드로 만들어 가며 이해한다."
 createdAt: 2024-07-22T06:42:53.951Z
 updatedAt: 2026-02-17T10:10:46.333Z
 tags: ["study","kotlin","coroutine"]

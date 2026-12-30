@@ -1,6 +1,6 @@
 ---
-title: "Multilingual Domain-Specific RAG Implementation Methodology"
-description: "An overview document outlining the overall design, key terminology, architecture, and design principles of a domain-specific RAG pipeline targeting multilingual corpora."
+title: "Building domain-specific multilingual RAG"
+description: "An overview of terms, architecture and design principles, reverse-engineered from a local toy project on Korean four pillars astrology."
 createdAt: 2026-03-17T12:59:29.471Z
 updatedAt: 2026-03-17T13:18:48.247Z
 tags: ["hybrid-search","rag","ai-agent","embedding","multilingual","bm25","retrieval"]

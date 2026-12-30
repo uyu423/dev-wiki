@@ -1,6 +1,6 @@
 ---
-title: "Android Auto 导航提示导致音乐变小的原因是手机框架的自动闪避（Audi A5 + Naver Map + Apple Music）"
-description: "使用 Android Auto 时，每次导航提示都会把音乐音量降到 20%。原因不是车机（MMI），而是手机 Android 框架的自动闪避。附 dumpsys audio 证据与三星 Sound Assistant 解决方案。"
+title: "Android Auto 导航时音乐变小的原因"
+description: "在 Audi A5 上音乐降到 20%，原因不是车机而是手机框架的自动闪避。附 dumpsys audio 的证据和三星 Sound Assistant 的设置办法。"
 createdAt: 2026-07-14T10:41:41.362Z
 updatedAt: 2026-07-14T10:41:42.572Z
 tags: ["android-auto","car-audio","apple-music","adb","troubleshooting","good-lock","sound-assistant","one-ui","audio-ducking"]

@@ -1,6 +1,6 @@
 ---
-title: "Setting up Load Balancer http to https redirection in ElasticBeanstalk"
-description: "Surprisingly, the http(80) -> https(443) redirect cannot be set in the EB configuration...;"
+title: "Redirecting HTTP to HTTPS in Elastic Beanstalk"
+description: "The Elastic Beanstalk configuration has no redirect option, so you edit the port 80 listener of the EC2 load balancer by hand."
 createdAt: 2022-12-24T21:04:21.403Z
 updatedAt: 2026-02-17T10:12:04.271Z
 tags: ["elasticbeanstalk","aws","ec2"]

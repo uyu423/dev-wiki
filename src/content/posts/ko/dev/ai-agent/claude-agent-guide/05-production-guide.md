@@ -1,6 +1,6 @@
 ---
-title: "Part 5: 프로덕션 배포와 실전 활용"
-description: "안전장치, 에러 처리, 모니터링, 비용 최적화, 실전 활용 사례 및 Framework 선택 가이드"
+title: "Claude Agent 가이드 5: 프로덕션 배포와 활용"
+description: "무한 루프 방지와 샌드박스 같은 안전장치, 에러 처리, 모니터링, 비용 최적화, 활용 사례와 Framework 선택을 다룬다."
 createdAt: 2026-02-13T13:46:11.154Z
 updatedAt: 2026-02-17T10:14:26.354Z
 tags: ["error-handling","production","best-practices","ai-agent","real-world","cost-optimization","monitoring","safeguards"]

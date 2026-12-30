@@ -1,6 +1,6 @@
 ---
-title: "Claude Code 토큰 효율화 실전 플레이북"
-description: "Claude Code 토큰 소진 원인과 모델/컨텍스트/프롬프트 관점의 절약 전략을 정리한 실전 플레이북"
+title: "Claude Code 토큰 아끼기 실전 플레이북"
+description: "토큰이 녹는 원인은 모델 선택, 컨텍스트 누적, 모호한 요청이다. /clear와 opusplan 같은 절약 방법과 점검 목록을 담았다."
 createdAt: 2026-02-16T02:45:13.036Z
 updatedAt: 2026-02-17T10:14:38.289Z
 tags: ["workflow","ai-agent","token-optimization","claude-code","context-engineering"]

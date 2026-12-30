@@ -1,6 +1,6 @@
 ---
-title: "01. 루틴과 코루틴"
-description: ""
+title: "코틀린 코루틴 01: 루틴과 코루틴"
+description: "코루틴은 협력하는 루틴이다. 일반 함수의 협력과 무엇이 다른지 보고 runBlocking으로 코루틴 세계를 연결해 본다."
 createdAt: 2024-07-19T14:58:46.416Z
 updatedAt: 2026-02-17T10:10:30.261Z
 tags: ["kotlin","study","coroutine"]

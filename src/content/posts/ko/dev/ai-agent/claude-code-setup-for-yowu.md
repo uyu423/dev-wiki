@@ -1,6 +1,6 @@
 ---
-title: "Yowu's Claude Code 환경 셋팅법"
-description: "Claude Code CLI의 설치부터 플러그인, MCP 서버, Hooks, 커스텀 스킬까지 전체 환경 구성 가이드 (2026년 2월 기준)"
+title: "Yowu의 Claude Code 환경 설정"
+description: "설치부터 플러그인, MCP 서버, Hooks, 커스텀 스킬까지 실제로 쓰는 환경을 2026년 2월 기준으로 정리했다."
 createdAt: 2026-02-14T06:47:28.549Z
 updatedAt: 2026-02-17T10:14:32.398Z
 tags: ["setup","cli","omc","hooks","plugin","oh-my-claudecode","ai-agent","skills","claude-code","mcp"]

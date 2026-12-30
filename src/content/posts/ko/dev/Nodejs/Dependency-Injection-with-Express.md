@@ -1,6 +1,6 @@
 ---
-title: "Dependency Injection with Express.js"
-description: ""
+title: "Express.js에서 Dependency Injection 적용하기"
+description: "Controller가 Model 내부를 알아야 하는 강한 의존성에서 출발해 DI를 다시 이해하고 유연한 설계를 고민한 기록이다."
 createdAt: 2022-11-24T04:40:47.064Z
 updatedAt: 2026-02-17T10:09:04.298Z
 tags: ["expressjs","nodejs"]

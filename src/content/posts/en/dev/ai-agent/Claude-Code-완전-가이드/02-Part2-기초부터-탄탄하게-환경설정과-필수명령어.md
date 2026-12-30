@@ -1,6 +1,6 @@
 ---
-title: "Part 02: Solid Foundations - Environment Setup and Essential Commands"
-description: "English translation of Part 02: environment setup and essential commands."
+title: "Claude Code Guide 02: Setup and essential commands"
+description: "Build the basics with a custom status line showing tokens and Git state, the slash commands you need and a short, useful CLAUDE.md."
 createdAt: 2026-02-17T10:15:30.489Z
 updatedAt: 2026-02-17T10:15:31.636Z
 tags: ["claude-code"]

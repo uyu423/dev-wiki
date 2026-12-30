@@ -1,6 +1,6 @@
 ---
-title: "Superpowers vs Oh My ClaudeCode (OMC) — Claude Code Plugin Comparison Report"
-description: "Comparison report between Claude Code plugins Superpowers and Oh My ClaudeCode (OMC): philosophy, strengths/risks, and scenario-based selection."
+title: "Superpowers vs Oh My ClaudeCode plugin comparison"
+description: "Superpowers enforces a development method while OMC raises throughput through orchestration. Strengths, risks and which to pick when."
 createdAt: 2026-02-13T06:44:45.230Z
 updatedAt: 2026-02-26T13:05:30.139Z
 tags: []

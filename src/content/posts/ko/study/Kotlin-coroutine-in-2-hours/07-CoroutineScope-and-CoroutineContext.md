@@ -1,6 +1,6 @@
 ---
-title: "07. CoroutineScope와 CoroutineContext"
-description: ""
+title: "코틀린 코루틴 07: Scope와 Context"
+description: "CoroutineScope로 클래스의 코루틴을 한 번에 종료하는 법과 CoroutineContext, 주요 Dispatcher의 역할을 정리했다."
 createdAt: 2024-07-22T02:33:12.056Z
 updatedAt: 2026-02-17T10:10:42.301Z
 tags: ["study","coroutine","kotlin"]

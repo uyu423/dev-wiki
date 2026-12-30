@@ -1,6 +1,6 @@
 ---
-title: "Git Stash"
-description: ""
+title: "Git stash로 작업 중인 변경 잠시 치워두기"
+description: "커밋하기 이른 변경을 저장해 두고 급한 버그를 고치러 브랜치를 옮길 때 쓴다. 적용, 목록, 삭제 명령도 적었다."
 createdAt: 2023-02-17T17:52:34.243Z
 updatedAt: 2026-02-17T10:08:35.781Z
 tags: ["git"]

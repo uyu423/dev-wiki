@@ -1,6 +1,6 @@
 ---
-title: "El bucle de pausa del snapshot de WiredTiger en MongoDB puede causar un livelock si hay más hilos listos para ejecutarse que núcleos"
-description: "El bucle de pausa que WiredTiger usa al crear un snapshot no tiene yield ni límite de vueltas. Con más hilos listos que núcleos, puede surgir un livelock que gasta toda la CPU sin terminar nada."
+title: "Escritura en MongoDB 3: livelock en snapshots de WiredTiger"
+description: "El bucle de pausa del snapshot no hace yield ni tiene límite: con más hilos listos que núcleos puede gastar toda la CPU sin terminar nada."
 createdAt: 2026-11-05T05:01:49.853Z
 updatedAt: 2026-11-05T05:08:14.052Z
 tags: ["concurrency","troubleshooting","mongodb","wiredtiger","livelock","spinlock"]

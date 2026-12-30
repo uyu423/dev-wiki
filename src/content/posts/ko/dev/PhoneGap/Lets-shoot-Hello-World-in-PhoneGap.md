@@ -1,6 +1,6 @@
 ---
 title: "PhoneGap으로 Hello World를 내 폰에 찍어보자"
-description: ""
+description: "phonegap-cli로 프로젝트를 만들고 개발 서버를 띄운 뒤 안드로이드의 PhoneGap Developer 앱으로 연결해 확인한다."
 createdAt: 2022-11-24T04:40:57.243Z
 updatedAt: 2026-02-17T10:09:16.268Z
 tags: ["phonegap"]

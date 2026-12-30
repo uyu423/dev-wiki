@@ -1,6 +1,6 @@
 ---
-title: "올바른 SpringBoot WebClient URI 사용법"
-description: ""
+title: "Spring Boot WebClient의 올바른 URI 조립법"
+description: "완성된 URI를 넘기면 메트릭이 URI마다 쌓여 메모리를 잡아먹는다. URI template과 인자를 uri()에 직접 넘겨야 한다."
 createdAt: 2024-06-13T09:43:40.932Z
 updatedAt: 2026-02-17T10:11:32.268Z
 tags: ["webclient","kotlin","springboot","java"]

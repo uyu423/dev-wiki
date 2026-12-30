@@ -1,6 +1,6 @@
 ---
-title: "DDD : 효과적인 모델링의 요소"
-description: ""
+title: "DDD에서 효과적인 모델링의 요소"
+description: "Eric Evans의 DDD 책을 참고해 모델과 구현의 연계, 공통 언어, 지식을 담은 모델, 모델 정제를 정리했다."
 createdAt: 2022-11-24T04:40:30.286Z
 updatedAt: 2026-02-17T10:08:11.621Z
 tags: []

@@ -1,6 +1,6 @@
 ---
-title: "Kafka 컨슈머 그룹에서 \"Offset commit cannot be completed\" 에러 발생 원인과 해결 방법"
-description: ""
+title: "Kafka \"Offset commit cannot be completed\" 에러"
+description: "처리 시간이 max.poll.interval.ms를 넘기면 컨슈머가 죽은 것으로 간주된다. 예시 상황으로 원인과 해결 방안을 설명한다."
 createdAt: 2023-04-04T08:50:22.932Z
 updatedAt: 2026-02-17T10:08:44.441Z
 tags: ["kafka"]

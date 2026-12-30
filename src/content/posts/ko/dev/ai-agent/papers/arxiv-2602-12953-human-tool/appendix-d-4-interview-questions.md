@@ -1,6 +1,6 @@
 ---
-title: "부록 D.4 인터뷰 질문 — Human Tool (arXiv:2602.12953v1)"
-description: "arXiv:2602.12953v1 Appendix D.4 반구조화 인터뷰 질문 한국어 번역"
+title: "Human Tool 부록 D.4: 인터뷰 질문"
+description: "시스템 A와 B를 쓴 뒤에 각각 묻는 질문과 두 시스템을 비교하는 질문으로 짠 반구조화 인터뷰 문항이다."
 createdAt: 2026-02-20T02:44:15.767Z
 updatedAt: 2026-02-20T02:44:16.966Z
 tags: ["arxiv","interview","hci","paper"]

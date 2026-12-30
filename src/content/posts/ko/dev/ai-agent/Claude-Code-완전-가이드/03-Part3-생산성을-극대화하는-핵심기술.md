@@ -1,6 +1,6 @@
 ---
-title: "Part 03: 생산성을 극대화하는 핵심 기술"
-description: ""
+title: "Claude Code 가이드 03: 생산성을 높이는 기술"
+description: "타이핑 대신 음성으로 지시하기, 터미널 출력 빼내기, 전체 선택 붙여넣기, 마크다운과 Notion 활용법을 다룬다."
 createdAt: 2026-02-12T03:41:16.075Z
 updatedAt: 2026-02-17T10:13:34.318Z
 tags: ["claude-code"]

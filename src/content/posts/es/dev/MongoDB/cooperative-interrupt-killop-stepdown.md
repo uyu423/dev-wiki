@@ -1,6 +1,6 @@
 ---
-title: "killOp·stepDown·SIGTERM de MongoDB no pueden cortar los hilos que se ejecutan dentro del motor"
-description: "killOp·maxTimeMS·replSetStepDown·SIGTERM marcan el fin y esperan a que el hilo pare: son cooperativos y no cortan hilos del motor. Por eso se para primero a quien escribe y luego se baja el primary."
+title: "Escritura en MongoDB 4: hilos que killOp no puede cortar"
+description: "killOp, stepDown y SIGTERM solo marcan el hilo y esperan, así que no cortan uno atascado en el motor. Primero se detiene a quien escribe."
 createdAt: 2026-11-05T05:03:55.076Z
 updatedAt: 2026-11-05T05:08:14.052Z
 tags: ["mongodb","replsetstepdown","replica-set","incident-response","runbook","killop"]

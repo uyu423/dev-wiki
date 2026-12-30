@@ -1,6 +1,6 @@
 ---
-title: "Navigate web browser to another page in PHP"
-description: ""
+title: "Redirecting the browser to another page in PHP"
+description: "header() redirects through HTTP response headers and skips synchronous script such as alert(). Use window.location.href when that matters."
 createdAt: 2022-12-24T19:35:29.187Z
 updatedAt: 2026-02-17T10:12:40.288Z
 tags: ["english","php"]

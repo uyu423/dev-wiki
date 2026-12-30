@@ -1,6 +1,6 @@
 ---
-title: "[Spring Boot + Mockito] 06. Mocking의 Best Practices"
-description: ""
+title: "Spring Boot Mockito 06: Mocking 모범 사례"
+description: "지나친 mocking이 가독성과 유지보수를 해치는 이유와 피하는 법, Stubbing 재사용, Mock 객체 리셋의 주의점을 다룬다."
 createdAt: 2023-09-15T09:33:03.488Z
 updatedAt: 2026-02-17T10:11:56.288Z
 tags: []

@@ -1,6 +1,6 @@
 ---
-title: "이노스페이스원 ONYX Books Go 7인치 모델 사용설명서"
-description: ""
+title: "ONYX Books Go 7인치 사용설명서 (이노스페이스원)"
+description: "기기에 동봉된 설명서를 옮겼다. 강제 재부팅, 화면의 점, 초기 세팅, PC 인식 문제와 교환, 반품, AS 안내가 담겨 있다."
 createdAt: 2025-02-05T13:28:07.074Z
 updatedAt: 2026-02-17T10:13:14.296Z
 tags: []

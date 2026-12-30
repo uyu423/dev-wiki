@@ -1,6 +1,6 @@
 ---
-title: "Git Stash"
-description: ""
+title: "Git stash: setting unfinished work aside"
+description: "Save changes you are not ready to commit, switch branches to fix an urgent bug, then apply them again. Listing and dropping stashes too."
 createdAt: 2023-02-17T17:20:38.575Z
 updatedAt: 2026-02-17T10:12:20.260Z
 tags: ["git"]

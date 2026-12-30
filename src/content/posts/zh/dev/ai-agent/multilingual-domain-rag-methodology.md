@@ -1,6 +1,6 @@
 ---
-title: "多语言领域特定 RAG 构建方法论"
-description: "整理了针对多语言语料库的领域特定 RAG 流水线的整体设计、核心术语、架构和设计原则的概述文档。"
+title: "多语言领域特化 RAG 构建方法论"
+description: "对以四柱命理学为主题、在本地搭建的多语言玩具项目进行反向分析，整理相关术语、整体架构和设计原则。本文是四篇系列文章的总体概述。"
 createdAt: 2026-03-17T12:59:29.887Z
 updatedAt: 2026-03-17T13:48:40.873Z
 tags: ["hybrid-search","rag","ai-agent","embedding","multilingual","bm25","retrieval"]

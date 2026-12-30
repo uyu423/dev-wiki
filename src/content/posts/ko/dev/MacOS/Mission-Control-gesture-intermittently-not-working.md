@@ -1,6 +1,6 @@
 ---
-title: "Mission Control 3손가락 스와이프 제스처가 간헐적으로 안 되는 원인과 진단 순서"
-description: "Bluetooth Magic Trackpad에서 3손가락 Mission Control 제스처가 간헐적으로 먹통되는 원인 후보와 진단 순서. macOS 26.1(Tahoe) 기준."
+title: "Mission Control 3손가락 스와이프가 가끔 안 되는 원인"
+description: "Bluetooth Magic Trackpad의 3손가락 제스처가 가끔 먹통이 되는 원인 후보와 구분하는 순서다. macOS 26.1(Tahoe)에서 확인했다."
 createdAt: 2026-09-18T07:16:32.658Z
 updatedAt: 2026-09-18T07:16:33.923Z
 tags: ["trackpad","mission-control","bluetooth","troubleshooting","macos"]

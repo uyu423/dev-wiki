@@ -1,6 +1,6 @@
 ---
-title: "GitKraken에서 Group의 Private Repository Clone하기"
-description: ""
+title: "GitKraken에서 Group의 private repository clone하기"
+description: "GitKraken이 만든 SSH key로는 가져올 수 없다. ssh-keygen으로 직접 만든 key를 GitHub와 GitKraken에 등록하면 된다."
 createdAt: 2022-11-24T08:58:10.503Z
 updatedAt: 2026-02-17T10:08:23.033Z
 tags: ["gitkraken","git","ssh"]

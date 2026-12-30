@@ -1,6 +1,6 @@
 ---
-title: "为什么在车里无线充电特别慢 — 从 38°C 起手机会自己削减充电电流（Audi A5 + Galaxy S25+）"
-description: "只在车载无线充电板上充电慢时，元凶往往是发热而不是设置。实测记录：38°C 时输入电流上限从 1500 降到 1000mA，以及如何绕开三星 5MiB 日志缓冲区上限来测量行驶中的充电。"
+title: "车里无线充电慢的原因：38°C 发热限流"
+description: "Galaxy S25+ 从 38°C 起把输入电流上限从 1500 降到 1000mA。本文记录 adb 实测过程以及行车中计量充电的方法。"
 createdAt: 2026-07-29T01:39:34.670Z
 updatedAt: 2026-07-29T01:39:35.926Z
 tags: ["samsung","adb","troubleshooting","android-auto","android-16","wireless-charging","battery","thermal"]
