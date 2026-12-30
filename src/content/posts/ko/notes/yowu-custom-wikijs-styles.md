@@ -22,7 +22,7 @@ tags: ["wikijs","custom-style","theme","css","ui-ux"]
 ## Wiki.js 기본 스타일 대비 변경 사항
 
 > [!NOTE]
-> 아래 "기본" 값은 Wiki.js 소스 코드([client/themes/default/scss/app.scss](https://github.com/requarks/wiki/blob/main/client/themes/default/scss/app.scss))에서 직접 확인한 값입니다. Material Color 함수 `mc()`의 결과는 실제 hex 값으로 표기합니다.
+> 아래 "기본" 값은 Wiki.js 소스 코드([client/themes/default/scss/app.scss](https://github.com/requarks/wiki/blob/v2.5.300/client/themes/default/scss/app.scss))에서 직접 확인한 값입니다. Material Color 함수 `mc()`의 결과는 실제 hex 값으로 표기합니다.
 
 ### 폰트 및 기본 설정
 

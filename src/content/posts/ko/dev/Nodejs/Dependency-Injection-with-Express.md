@@ -19,7 +19,7 @@ tags: ["expressjs","nodejs"]
 - 지금 관련 문서를 보고 있지만 확실한 것은 Object간의 Dependency를 줄이는 것은 맞지만 그 방법이 Object Pool Container를 구성하는 것은 아니라는 것이다.
 
 ## Dependency Injection은?
-- http://greatkim91.tistory.com/41
+- [http://greatkim91.tistory.com/41](https://web.archive.org/web/20220119163046/https://greatkim91.tistory.com/41)
 - https://blog.risingstack.com/dependency-injection-in-node-js/
 
 ## Express에서 좀 더 유연한 설계는 어떻게 해야될까.

@@ -61,7 +61,7 @@ Sources:
 - README: https://github.com/Yeachan-Heo/oh-my-claudecode
 - Architecture: https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claudecode/main/docs/ARCHITECTURE.md
 - Reference: https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claudecode/main/docs/REFERENCE.md
-- Docs website: https://yeachan-heo.github.io/oh-my-claudecode-website/docs.html
+- Docs website: https://oh-my-claudecode.dev/docs/
 
 ## 4. What is enforced vs what is automated
 
@@ -106,7 +106,7 @@ Risks / trade-offs
   - https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claudecode/main/README.md
 - The recommended update flow includes re-running setup after updates; you need an operations routine to avoid unintended config overrides.
   - https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claudecode/main/README.md
-  - https://yeachan-heo.github.io/oh-my-claudecode-website/docs.html
+  - https://oh-my-claudecode.dev/docs/
 - Release velocity is high and breaking changes do occur; pinning versions / staged rollouts help.
   - https://github.com/Yeachan-Heo/oh-my-claudecode/releases/tag/v4.0.0
 - Optional multi-model integration (Codex/Gemini) is powerful, but adds cost/policy/setup considerations.
@@ -183,7 +183,7 @@ Recommended approach
 - [Superpowers issue #419 — Windows SessionStart freeze](https://github.com/obra/superpowers/issues/419): github.com
 - [Superpowers issue #150 — subagent permission prompts](https://github.com/obra/superpowers/issues/150): github.com
 - [Oh My ClaudeCode](https://github.com/Yeachan-Heo/oh-my-claudecode): github.com/Yeachan-Heo/oh-my-claudecode
-- [OMC Documentation](https://yeachan-heo.github.io/oh-my-claudecode-website/docs.html): yeachan-heo.github.io
+- [OMC Documentation](https://oh-my-claudecode.dev/docs/): oh-my-claudecode.dev
 - [OMC Architecture](https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claudecode/main/docs/ARCHITECTURE.md): raw.githubusercontent.com
 - [OMC Reference](https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claudecode/main/docs/REFERENCE.md): raw.githubusercontent.com
 - [OMC Changelog](https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claudecode/main/CHANGELOG.md): raw.githubusercontent.com

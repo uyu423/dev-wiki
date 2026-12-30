@@ -27,19 +27,19 @@ tags: []
 ```html
 <meta http-equiv="Content-Security-Policy" content="default-src * gap: ws: https://ssl.gstatic.com; style-src * 'unsafe-inline' data: blob: 'self' ;script-src * 'unsafe-inline' 'unsafe-eval' * data: blob: ;img-src https://당신이허가하려는URL data: content: * 'self';">
 ```
-  - https://ssl.gstatic.com : 외부의 gap과 ws와 관련된 리소스들을 가져올 수 있도록 Default로 포함된듯 하다.
+  - `https://ssl.gstatic.com` : 외부의 gap과 ws와 관련된 리소스들을 가져올 수 있도록 Default로 포함된듯 하다.
   - 나의 경우 현재 이미지 리소스를 가져오는 것이 문제였으므로 `img-src` 다음에 허가 해주려는 URL을 추가해주었다.
 - 이제 이미지 리소스가 잘 뜬다.\
 ![PhoneGap : Content-Security-Policy 메타 태그를 사용하여 외부 컨텐츠 허용하기: 그렇다면. 우리는. 이것을. 어떻게. 대처해야하나??](https://cloud.githubusercontent.com/assets/8033320/20536931/73723892-b12e-11e6-8834-8147148cd354.png)\
 ![PhoneGap : Content-Security-Policy 메타 태그를 사용하여 외부 컨텐츠 허용하기: 그렇다면. 우리는. 이것을. 어떻게. 대처해야하나?? (2)](https://cloud.githubusercontent.com/assets/8033320/20536936/769cda4a-b12e-11e6-95d5-f35764c1d548.png)
 
 ## 기타사항
-- `PhoneGap (Adobe)` 말고 부모 프로젝트 격인 `Cordova (Apache)`의 경우 [`cordova-plugin-whitelist`](https://github.com/apache/cordova-plugin-whitelist/tree/master/doc/ko) 라는 친구가 있다. 이 친구가 폰갭에도 적용될런지는 아직 모르지만 현재 단계에서는 필요하지 않아 사용을 하지 않았다.
+- `PhoneGap (Adobe)` 말고 부모 프로젝트 격인 `Cordova (Apache)`의 경우 [`cordova-plugin-whitelist`](https://github.com/apache/cordova-plugin-whitelist/tree/1.3.0/doc/ko) 라는 친구가 있다. 이 친구가 폰갭에도 적용될런지는 아직 모르지만 현재 단계에서는 필요하지 않아 사용을 하지 않았다.
   - 혹시나 싶어 폰갭 프로젝트 루트 디렉토리의 `config.xml`에 `<allow-navigation href="*://*.내가허가하려는URL/*" />`를 추가해봤었지만 쓸모가 없었다.
 - 안드로이드의 경우 `CSP`에 관련된 기능을 4.4 (Kitkat) 부터 지원한다고 함.
 - React App 내에서 사용한 [`node-fetch`](https://www.npmjs.com/package/node-fetch)와 같은 `XHRHttpRequest` 친구들은 `CSP` 없이도 Call이 잘 되었음...? (이젠 나도 뭐가 뭔지 모르겠다.)
 - 아직 `apk` 파일로 빌드해본 것이 아니니 방심할 수는 없다..
 - 참고 URL
-  - [content security policy(CSP) - 소개](http://gseok.tistory.com/entry/Web-TechIntroduction-Content-Security-Policy)
+  - [content security policy(CSP) - 소개](https://web.archive.org/web/20150531003002/http://gseok.tistory.com:80/entry/Web-TechIntroduction-Content-Security-Policy)
   - [(W3C) Content Security Policy Level 3](https://w3c.github.io/webappsec-csp/)
-  - [cordova-plugin-whitelist Document](https://cordova.apache.org/docs/en/latest/reference/cordova-plugin-whitelist/)
+  - [cordova-plugin-whitelist Document](https://web.archive.org/web/20201221162817/https://cordova.apache.org/docs/en/latest/reference/cordova-plugin-whitelist/)

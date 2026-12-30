@@ -20,7 +20,7 @@ sudo npm install phonegap --global
 
 ## Install PhoneGap Development App (Android)
 ![PhoneGap으로 Hello World를 내 폰에 찍어보자: Install PhoneGap Development App (Android)](https://cloud.githubusercontent.com/assets/8033320/20527118/82d35614-b10a-11e6-837d-31d3a528c490.png)
-- https://play.google.com/store/apps/details?id=com.adobe.phonegap.app
+- [https://play.google.com/store/apps/details?id=com.adobe.phonegap.app](https://web.archive.org/web/20220507231424/https://play.google.com/store/apps/details?id=com.adobe.phonegap.app)
 
 ## Make New PhoneGap App Project
 ```bash

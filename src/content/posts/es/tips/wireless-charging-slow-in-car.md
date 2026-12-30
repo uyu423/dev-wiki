@@ -251,5 +251,5 @@ El modo de protección de batería (adaptativo, tope del 80 %) actúa sobre todo
 Otro síntoma en el mismo coche y móvil. Choca con el mismo tope de 5 MiB del búfer de logcat. Pasar el AA inalámbrico a cable ataca los dos problemas a la vez.
 - [Los avisos del navegador bajan la música en Android Auto — el ducking automático del framework del móvil](/en/tips/android-auto-navigation-ducking): tips/android-auto-navigation-ducking\
 Otro caso en la misma combinación donde el coche parecía culpable pero fue el móvil.
-- [Thermal mitigation — documentación oficial de Android](https://source.android.com/docs/core/thermal): source.android.com
+- [Thermal mitigation — documentación oficial de Android](https://source.android.com/docs/core/power/thermal-mitigation): source.android.com
 - [Especificación de carga inalámbrica Qi (BPP / EPP)](https://www.wirelesspowerconsortium.com/qi/): wirelesspowerconsortium.com

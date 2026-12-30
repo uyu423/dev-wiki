@@ -26,7 +26,7 @@ sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y
 
 ### 필요 프로그램 설치
   - zsh
-    - https://github.com/uyu423/TIL/blob/master/Bash/zsh-%EC%84%A4%EC%B9%98-%ED%9B%84-%EC%9C%A0%EC%9A%A9%ED%95%9C-%ED%94%8C%EB%9F%AC%EA%B7%B8%EC%9D%B8.md
+    - https://github.com/uyu423/TIL/blob/master/Terminal/zsh-%EC%84%A4%EC%B9%98-%ED%9B%84-%EC%9C%A0%EC%9A%A9%ED%95%9C-%ED%94%8C%EB%9F%AC%EA%B7%B8%EC%9D%B8.md
   - Powerline Font
     - https://github.com/powerline/fonts/tree/master/
   - Chrome

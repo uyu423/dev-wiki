@@ -41,8 +41,8 @@ prompt/
 
 출처:
 
-- [design-pipeline.md](https://github.com/greatSumini/cc-system/blob/main/prompt/design-pipeline.md): github.com
-- [crystalize-prompt.md](https://github.com/greatSumini/cc-system/blob/main/prompt/crystalize-prompt.md): github.com
+- [design-pipeline.md](https://github.com/greatSumini/skills/blob/107c5037d8dc02dee673b475b8cf1c78a0d92d06/prompt/design-pipeline.md): github.com
+- [crystalize-prompt.md](https://github.com/greatSumini/skills/blob/107c5037d8dc02dee673b475b8cf1c78a0d92d06/prompt/crystalize-prompt.md): github.com
 
 ## 2) 아카이빙된 프롬프트를 ‘범용 프롬프트’로 승격시키는 규칙
 

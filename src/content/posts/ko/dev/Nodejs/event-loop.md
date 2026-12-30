@@ -318,4 +318,4 @@ setImmediate(function() {
 
 ## More
 
-- [The Node.js Event Loop, Timers, and process.nextTick()](https://nodejs.org/en/docs/guides/event-loop-timers-and-nexttick/): nodejs.org
+- [The Node.js Event Loop, Timers, and process.nextTick()](https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick): nodejs.org

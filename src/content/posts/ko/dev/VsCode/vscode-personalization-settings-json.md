@@ -8,7 +8,7 @@ tags: ["vscode"]
 
 ## 요우의 Visual Studio Code Setting JSON
 
-- [VsCode/초기 세팅.md](https://github.com/uyu423/TIL/blob/master/VsCode/%EC%B4%88%EA%B8%B0%20%EC%84%B8%ED%8C%85.md) 가 선행되어야하는 설정들이 포함되어 있습니다.
+- [VsCode/초기 세팅.md](https://github.com/uyu423/TIL/blob/master/VsCode/vscode%20%EC%B4%88%EA%B8%B0%20%EC%84%B8%ED%8C%85%20%EB%B0%8F%20%EC%B6%94%EC%B2%9C%20%ED%94%8C%EB%9F%AC%EA%B7%B8%EC%9D%B8.md) 가 선행되어야하는 설정들이 포함되어 있습니다.
 - ~~나는 모르겠는데 쓰다보니 자꾸 이상한 옵션이 막 생긴다~~
 
 ### settings.json (v.20200421, MacBook Pro on Workplace)

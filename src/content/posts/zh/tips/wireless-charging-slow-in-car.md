@@ -251,5 +251,5 @@ adb logcat -d -v time -s BatteryDump:E | grep new_battery_dump | tail -4
 同一辆车、同一部手机组合下的另一个症状。这里也会踩到 logcat 缓冲区 5 MiB 上限。把无线 AA 换成有线，对两个问题同时有效。
 - [Android Auto 导航播报时音乐变小，原因是手机端框架的自动闪避](/en/tips/android-auto-navigation-ducking): tips/android-auto-navigation-ducking\
 同一组合下"以为是车的问题结果是手机"的另一个例子。
-- [Thermal mitigation —— Android 官方文档](https://source.android.com/docs/core/thermal): source.android.com
+- [Thermal mitigation —— Android 官方文档](https://source.android.com/docs/core/power/thermal-mitigation): source.android.com
 - [Qi 无线充电规范 (BPP / EPP)](https://www.wirelesspowerconsortium.com/qi/): wirelesspowerconsortium.com

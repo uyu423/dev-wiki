@@ -67,7 +67,7 @@ OMC는 사용자가 자연어로 목표를 말하면, 작업을 성격에 따라
 - 레퍼런스(모드/스킬/훅/도구 목록)
   - https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claudecode/main/docs/REFERENCE.md
 - 문서 사이트(Team/Autopilot/Ralph/Ultrawork 개요)
-  - https://yeachan-heo.github.io/oh-my-claudecode-website/docs.html
+  - https://oh-my-claudecode.dev/docs/
 
 ## 4. 무엇이 "강제"되고, 무엇이 "자동"인가
 
@@ -112,7 +112,7 @@ OMC는 사용자가 자연어로 목표를 말하면, 작업을 성격에 따라
   - https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claudecode/main/README.md
 - 업데이트 후 `/omc:omc-setup` 재실행을 권장하는 구조라, 기존 설정(특히 글로벌 설정)을 어떻게 보존/분리할지 운영 루틴이 필요하다.
   - https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claudecode/main/README.md
-  - https://yeachan-heo.github.io/oh-my-claudecode-website/docs.html
+  - https://oh-my-claudecode.dev/docs/
 - 릴리스 속도가 매우 빠르고, 실제로 Breaking Changes가 등장한다(버전 고정/업데이트 절차가 중요).
   - https://github.com/Yeachan-Heo/oh-my-claudecode/releases/tag/v4.0.0
 - 선택적 멀티 모델(Codex/Gemini) 연동은 강력하지만, 조직 환경에서는 비용/정책/설치 난이도를 고려해야 한다.
@@ -189,7 +189,7 @@ OMC는 사용자가 자연어로 목표를 말하면, 작업을 성격에 따라
 - [Superpowers issue #419 — Windows SessionStart freeze](https://github.com/obra/superpowers/issues/419): github.com
 - [Superpowers issue #150 — subagent permission prompts](https://github.com/obra/superpowers/issues/150): github.com
 - [Oh My ClaudeCode](https://github.com/Yeachan-Heo/oh-my-claudecode): github.com/Yeachan-Heo/oh-my-claudecode
-- [OMC Documentation](https://yeachan-heo.github.io/oh-my-claudecode-website/docs.html): yeachan-heo.github.io
+- [OMC Documentation](https://oh-my-claudecode.dev/docs/): oh-my-claudecode.dev
 - [OMC Architecture](https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claudecode/main/docs/ARCHITECTURE.md): raw.githubusercontent.com
 - [OMC Reference](https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claudecode/main/docs/REFERENCE.md): raw.githubusercontent.com
 - [OMC Changelog](https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claudecode/main/CHANGELOG.md): raw.githubusercontent.com

@@ -151,7 +151,7 @@ brew install vim && echo alias vi="/usr/local/bin/vim" >> ~/.zshrc && source ~/.
 - `code` shell command 추가
   - `cmd` + `shift` + `p`
   - Shell Command: Install 'code' command in PATH
-- [vscode 초기설정](https://github.com/uyu423/TIL/blob/master/VsCode/%EC%B4%88%EA%B8%B0%20%EC%84%B8%ED%8C%85.md) 문서와 [vscode 환경설정 json](https://github.com/uyu423/TIL/blob/master/VsCode/json%20%EC%84%A4%EC%A0%95.md) 문서 참고
+- [vscode 초기설정](https://github.com/uyu423/TIL/blob/master/VsCode/vscode%20%EC%B4%88%EA%B8%B0%20%EC%84%B8%ED%8C%85%20%EB%B0%8F%20%EC%B6%94%EC%B2%9C%20%ED%94%8C%EB%9F%AC%EA%B7%B8%EC%9D%B8.md) 문서와 [vscode 환경설정 json](https://github.com/uyu423/TIL/blob/master/VsCode/vscode%20%EA%B0%9C%EC%9D%B8%ED%99%94%20%EC%84%A4%EC%A0%95%20json.md) 문서 참고
 - 혹은 계정 연동으로 설정 Sync 가 되어 있다면 로그인하여 연동 진행
 
 ### GitKraken

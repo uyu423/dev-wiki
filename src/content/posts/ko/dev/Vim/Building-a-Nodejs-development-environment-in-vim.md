@@ -58,7 +58,7 @@ let g:jsx_ext_required = 0
 ### `isRuslan/vim-es6`
 - Write JavaScript ES6 easily with vim. (vim에서 javascript es6를 쉽게 작성하세요.)
  - 라고 [`isRuslan/vim-es6`](https://github.com/isruslan/vim-es6) README에 적혀 있다.
-- 사용하기 위해서는 `SirVer/ultisnips` 혹은 `'garbas/vim-snipmate`플러그인이 필요하다고 한다. 플러그인 자체에 스니펫 기능이 있어서 그런 듯. 나는 설치가 덜 귀찮아 보이는 `ultisnips`를 설치했다.
+- 사용하기 위해서는 `SirVer/ultisnips` 혹은 `garbas/vim-snipmate` 플러그인이 필요하다고 한다. 플러그인 자체에 스니펫 기능이 있어서 그런 듯. 나는 설치가 덜 귀찮아 보이는 `ultisnips`를 설치했다.
 ```viml
 Plugin 'SirVer/ultisnips'
 Plugin 'isRuslan/vim-es6'

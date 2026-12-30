@@ -16,9 +16,9 @@ tags: ["macos"]
 - 맥북 재시동하고 부팅 화면에서 cmd + s 누르고 있으면 root 권한을 가진 터미널 창으로 진입함
 - 다음 커맨드로 / 마운트 해제
     ```bash
-    /sbin/mounrt -uw /
+    /sbin/mount -uw /
     ```
-- `/etc/sudoers 에 sudo 권한을 줄 사용자 추가
+- `/etc/sudoers`에 sudo 권한을 줄 사용자 추가
   ```text
   # root and users in group wheel can run anything on any machine as any user
   root		ALL = (ALL) ALL

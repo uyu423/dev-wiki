@@ -209,10 +209,10 @@ tags: ["productivity","omc","tips","mcp","claude-code","oh-my-claudecode","multi
 ## 출처 목록 (S01 ~ S28)
 
 - [S01 oh-my-claudecode GitHub README](https://github.com/Yeachan-Heo/oh-my-claudecode): github.com
-- [S02 Oh My Claudecode Documentation](https://yeachan-heo.github.io/oh-my-claudecode-website/docs.html): yeachan-heo.github.io
+- [S02 Oh My Claudecode Documentation](https://oh-my-claudecode.dev/docs/): oh-my-claudecode.dev
 - [S03 ohmyclaudecode.com 공식 소개](https://ohmyclaudecode.com/): ohmyclaudecode.com
 - [S04 REFERENCE.md (raw)](https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claudecode/main/docs/REFERENCE.md): github.com
-- [S10 Ultrapilot skill (Playbooks)](https://playbooks.com/skills/yeachan-heo/oh-my-claudecode/ultrapilot): playbooks.com
+- S10 Ultrapilot skill (Playbooks): playbooks.com
 - [S12 I Tested Oh My Claude Code](https://medium.com/@joe.njenga/i-tested-oh-my-claude-code-the-only-agents-swarm-orchestration-you-need-7338ad92c00f): medium.com
 - [S13 Oh My ClaudeCode: Legal Doping for Claude Code](https://sonim1.com/en/blog/oh-my-claudecode): sonim1.com
 - [S14 AIBit 리뷰](https://aibit.im/blog/post/oh-my-claudecode-boost-claude-code-with-multi-agent-automation): aibit.im

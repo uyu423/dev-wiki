@@ -251,5 +251,5 @@ adb logcat -d -v time -s BatteryDump:E | grep new_battery_dump | tail -4
 同じ車・スマホの組み合わせの別症状。logcat バッファ 5 MiB 上限の問題をここでも踏む。ワイヤレス AA を有線に変える選択が両方の課題に同時に効く。
 - [Android Auto のナビ音声で音楽が小さくなる原因はスマホ側フレームワークの自動ダッキング](/ja/tips/android-auto-navigation-ducking): tips/android-auto-navigation-ducking\
 同じ組み合わせで「車が犯人だと思ったらスマホだった」もう 1 つの事例。
-- [Thermal mitigation — Android 公式ドキュメント](https://source.android.com/docs/core/thermal): source.android.com
+- [Thermal mitigation — Android 公式ドキュメント](https://source.android.com/docs/core/power/thermal-mitigation): source.android.com
 - [Qi ワイヤレス充電規格 (BPP / EPP)](https://www.wirelesspowerconsortium.com/qi/): wirelesspowerconsortium.com

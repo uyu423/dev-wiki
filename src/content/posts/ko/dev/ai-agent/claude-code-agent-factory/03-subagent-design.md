@@ -38,7 +38,7 @@ System prompt...
 
 출처: 
 
-[subagent-creator/SKILL.md](https://github.com/greatSumini/cc-system/blob/main/.claude/skills/subagent-creator/SKILL.md): github.com
+[subagent-creator/SKILL.md](https://github.com/greatSumini/skills/blob/172bdd43626819d140101bf2080c8efcfd9cdb83/.claude/skills/subagent-creator/SKILL.md): github.com
 
 ## 2) `description`은 ‘설명’이 아니라 ‘라우팅 규칙’이다
 
@@ -58,7 +58,7 @@ model: haiku
 
 출처: 
 
-- [brand-logo-finder.md](https://github.com/greatSumini/cc-system/blob/main/.claude/agents/brand-logo-finder.md): github.com
+- [brand-logo-finder.md](https://github.com/greatSumini/skills/blob/172bdd43626819d140101bf2080c8efcfd9cdb83/.claude/agents/brand-logo-finder.md): github.com
 
 ## 3) 도구(tools) 제한은 “안전장치 + 컨텍스트 절약”이다
 

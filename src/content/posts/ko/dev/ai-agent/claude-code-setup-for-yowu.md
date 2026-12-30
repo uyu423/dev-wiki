@@ -113,7 +113,7 @@ Claude Code의 설정은 `~/.claude/` 디렉토리에 모여 있다.
 
 ## Hooks (이벤트 훅)
 
-Claude Code는 특정 이벤트 발생 시 커스텀 스크립트를 실행할 수 있다. 현재 [peon-ping](https://github.com/nickcdryan/peon-ping)을 사용하여 사운드 알림을 설정 중이다.
+Claude Code는 특정 이벤트 발생 시 커스텀 스크립트를 실행할 수 있다. 현재 [peon-ping](https://github.com/PeonPing/peon-ping)을 사용하여 사운드 알림을 설정 중이다.
 
 ### 등록된 훅 이벤트
 
@@ -330,7 +330,7 @@ MCP(Model Context Protocol) 서버를 등록하면 Claude Code가 외부 도구�
 
 브라우저 개발자 도구와 연동하여 웹 페이지 디버깅, 콘솔 로그 확인, 네트워크 모니터링, 스크린샷 촬영을 지원하는 MCP 서버.
 
-- https://github.com/nicobailey/chrome-devtools-mcp
+- https://github.com/ChromeDevTools/chrome-devtools-mcp
 
 #### WikiJS (requarks-wiki-mcp)
 

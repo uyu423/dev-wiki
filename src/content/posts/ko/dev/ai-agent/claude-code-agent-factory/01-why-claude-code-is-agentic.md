@@ -70,7 +70,7 @@ You are a brand logo finder specialist...
 
 출처: 
 
-- [brand-logo-finder.md](https://github.com/greatSumini/cc-system/blob/main/.claude/agents/brand-logo-finder.md): github.com
+- [brand-logo-finder.md](https://github.com/greatSumini/skills/blob/172bdd43626819d140101bf2080c8efcfd9cdb83/.claude/agents/brand-logo-finder.md): github.com
 
 ## 4) ‘파이프라인’이 있으면 LLM은 “한 번에”가 아니라 “반복 실행”으로 강해진다
 

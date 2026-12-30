@@ -46,7 +46,7 @@ series: { id: "claude-code-agent-factory", order: 4 }
 
 출처: 
 
-- [cc-system/.claude/skills](https://github.com/greatSumini/cc-system/tree/main/.claude/skills): github.com
+- [cc-system/.claude/skills](https://github.com/greatSumini/skills/tree/172bdd43626819d140101bf2080c8efcfd9cdb83/.claude/skills): github.com
 
 이 패턴의 이점:
 
@@ -71,7 +71,7 @@ series: { id: "claude-code-agent-factory", order: 4 }
 
 출처: 
 
-- [subagent-creator/SKILL.md](https://github.com/greatSumini/cc-system/blob/main/.claude/skills/subagent-creator/SKILL.md): github.com
+- [subagent-creator/SKILL.md](https://github.com/greatSumini/skills/blob/172bdd43626819d140101bf2080c8efcfd9cdb83/.claude/skills/subagent-creator/SKILL.md): github.com
 
 ## 4) “공식 문서 아카이빙”은 스킬 생태계의 연료다
 
@@ -84,7 +84,7 @@ series: { id: "claude-code-agent-factory", order: 4 }
 
 출처: 
 
-- [cc-system/docs/cc](https://github.com/greatSumini/cc-system/tree/main/docs/cc): github.com
+- [cc-system/docs/cc](https://github.com/greatSumini/skills/tree/107c5037d8dc02dee673b475b8cf1c78a0d92d06/docs/cc): github.com
 
 운영 팁:
 

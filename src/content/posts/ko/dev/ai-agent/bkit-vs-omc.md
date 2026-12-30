@@ -84,7 +84,7 @@ OMC는 사용자가 자연어로 목표를 말하면, 작업을 성격에 따라
 근거:
 - README 및 공식 문서
   - https://github.com/Yeachan-Heo/oh-my-claudecode
-  - https://yeachan-heo.github.io/oh-my-claudecode-website/docs.html
+  - https://oh-my-claudecode.dev/docs/
 - 아키텍처 문서
   - https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claudecode/main/docs/ARCHITECTURE.md
 - 레퍼런스 (모드/스킬/훅/도구)
@@ -302,7 +302,7 @@ OMC는 사용자가 자연어로 목표를 말하면, 작업을 성격에 따라
 
 ### OMC
 - **README**: https://github.com/Yeachan-Heo/oh-my-claudecode
-- **공식 문서**: https://yeachan-heo.github.io/oh-my-claudecode-website/docs.html
+- **공식 문서**: https://oh-my-claudecode.dev/docs/
 - **CHANGELOG**: https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claudecode/main/CHANGELOG.md
 - **ARCHITECTURE**: https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claudecode/main/docs/ARCHITECTURE.md
 - **REFERENCE**: https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claudecode/main/docs/REFERENCE.md
@@ -330,7 +330,7 @@ OMC는 사용자가 자연어로 목표를 말하면, 작업을 성격에 따라
 - [bkit: PDCA Workflow](https://mcpmarket.com/ko/tools/skills/bkit-core-rules-pdca-workflow): mcpmarket.com
 - [PDCA Cycle Overview](https://asq.org/quality-resources/pdca-cycle): asq.org
 - [Oh My ClaudeCode](https://github.com/Yeachan-Heo/oh-my-claudecode): github.com/Yeachan-Heo/oh-my-claudecode
-- [OMC Documentation](https://yeachan-heo.github.io/oh-my-claudecode-website/docs.html): yeachan-heo.github.io
+- [OMC Documentation](https://oh-my-claudecode.dev/docs/): oh-my-claudecode.dev
 - [OMC Official Website](https://ohmyclaudecode.com/): ohmyclaudecode.com
 - [OMC Architecture](https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claudecode/main/docs/ARCHITECTURE.md): raw.githubusercontent.com
 - [OMC Reference](https://raw.githubusercontent.com/Yeachan-Heo/oh-my-claudecode/main/docs/REFERENCE.md): raw.githubusercontent.com

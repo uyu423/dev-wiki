@@ -24,7 +24,7 @@ adb shell settings put secure show_rotation_suggestions 1
 
 ## +
 - 기본적으로 secure show_rotation_suggestions 값은 `null` 이다.
-- 기글하드웨어 포럼의 '[안드로이드 파이 화면 회전 버튼 비활성화 하기](https://gigglehd.com/gg/soft/4483266)' 는 나의 갤럭시 S8 에서 효과가 없었음.
+- 기글하드웨어 포럼의 '안드로이드 파이 화면 회전 버튼 비활성화 하기' 는 나의 갤럭시 S8 에서 효과가 없었음.
 - 참고
   - [Redit Post](https://www.reddit.com/r/GalaxyS9/comments/aotdk7/heres_how_to_disable_rotation_suggestions_on_pie/)
   - [Android Source](https://source.android.com/devices/tech/display/rotate-suggestions)

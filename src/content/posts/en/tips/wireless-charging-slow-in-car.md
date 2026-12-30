@@ -251,5 +251,5 @@ Battery protection mode (adaptive, 80% ceiling) mostly acts during sleep-chargin
 A different symptom on the same car and phone. It hits the same 5 MiB logcat buffer cap. Switching wireless AA to wired lands on both issues at once.
 - [Android Auto nav prompts duck the music — the phone's framework auto-ducking](/en/tips/android-auto-navigation-ducking): tips/android-auto-navigation-ducking\
 Another case on the same combo where the car looked guilty but the phone did it.
-- [Thermal mitigation — Android official docs](https://source.android.com/docs/core/thermal): source.android.com
+- [Thermal mitigation — Android official docs](https://source.android.com/docs/core/power/thermal-mitigation): source.android.com
 - [Qi wireless charging spec (BPP / EPP)](https://www.wirelesspowerconsortium.com/qi/): wirelesspowerconsortium.com

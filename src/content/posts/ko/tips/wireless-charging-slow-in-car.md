@@ -251,5 +251,5 @@ adb logcat -d -v time -s BatteryDump:E | grep new_battery_dump | tail -4
 같은 차량·폰 조합의 다른 증상. logcat 버퍼 5 MiB 상한 문제를 여기서도 겪는다. 무선 AA를 유선으로 바꾸는 선택이 두 이슈에 동시에 걸린다.
 - [Android Auto 네비 안내 시 음악이 작아지는 원인은 폰의 프레임워크 자동 덕킹](/ko/tips/android-auto-navigation-ducking): tips/android-auto-navigation-ducking\
 같은 조합에서 "차가 범인인 줄 알았는데 폰이었던" 또 다른 사례.
-- [Thermal mitigation — Android 공식 문서](https://source.android.com/docs/core/thermal): source.android.com
+- [Thermal mitigation — Android 공식 문서](https://source.android.com/docs/core/power/thermal-mitigation): source.android.com
 - [Qi 무선 충전 규격 (BPP / EPP)](https://www.wirelesspowerconsortium.com/qi/): wirelesspowerconsortium.com
