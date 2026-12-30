@@ -51,6 +51,27 @@
 .md .task-list-item input{appearance:none;width:1.15em;height:1.15em;margin:0 .6em 0 0;vertical-align:-.2em;border:2px solid var(--muted);border-radius:3px;background:center/80% no-repeat}
 .md .task-list-item input:checked{border-color:var(--accent);background-color:var(--accent);background-image:var(--check)}
 
+/* ---- Lists of links: the whole row leads to the page ---- */
+.md .links{padding:0;list-style:none;border:1px solid var(--line);border-radius:var(--r-block)}
+.md .links li{position:relative;margin:0;padding:11px 46px 11px 2px}
+.md .links li+li{border-top:1px solid var(--line)}
+.md .links li:hover{background:var(--tint)}
+/* The rule before a note lies outside, and is cut off, where the note moves to a line of its own */
+.md .links li>div{display:flex;flex-wrap:wrap;align-items:center;row-gap:2px;overflow:hidden}
+.md .links li>div>*{margin-left:-1px;padding-inline:14px;border-left:1px solid var(--line);min-width:0}
+.md .links a{font-size:.95em;font-weight:var(--w-strong);line-height:1.6;text-decoration:none}
+.md .links a::after{content:"";position:absolute;inset:0}
+.md .links a:hover{background:none}
+.md .links a:focus-visible{outline:none}
+.md .links a:focus-visible::after{outline:3px solid var(--focus);outline-offset:-3px}
+.md .links .note{font-size:.83em;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
+.md .links li::after{content:"";position:absolute;right:16px;top:50%;width:16px;height:16px;margin-top:-8px;background:var(--muted);-webkit-mask:var(--go) center/contain no-repeat;mask:var(--go) center/contain no-repeat}
+.md .links .out{--go:var(--go-out)}
+
+/* ---- Images for one theme ---- */
+.only-dark,[data-theme=dark] .only-light{display:none}
+[data-theme=dark] .only-dark{display:inline}
+
 /* ---- Formulas (MathML) ---- */
 .md math{font-size:1.12em}
 /* clip, not hidden or auto: those would move the baseline */

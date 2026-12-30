@@ -317,6 +317,8 @@ export async function checkPosts(repo: Repo, options: CheckOptions = {}): Promis
     md.textLines.forEach((text, i) => {
       const found = /\{\.[a-zA-Z][\w-]*(?:\s+\.[\w-]+)*\}/.exec(text) ?? /!\[[^\]]*\]\([^)]*\s=\d*x\d*\)/.exec(text);
       if (!found) return;
+      // The one mark of Wiki.js that the site knows: right below a list of links
+      if (text.trim() === '{.links-list}' && /^\s*[-*+] +\[/.test(md.textLines[i - 1] ?? '')) return;
       const how = found[0].startsWith('{.is-') ? 'a GitHub alert such as `> [!NOTE]`' : found[0].startsWith('{') ? 'a normal list or headings' : '<img> with a width';
       report(i + 1 + post.offset, 'wiki-syntax', 'style', `Wiki.js syntax is shown as text on the site. Fix: use ${how}`);
     });

@@ -9,6 +9,7 @@ import type { VFile } from 'vfile';
 import { DEFAULT_LANG, isLang, type Lang } from '../i18n/langs.ts';
 import { UI, type Ui } from '../i18n/ui.ts';
 import { withBase } from '../lib/urls.ts';
+import { linkList } from './link-list.ts';
 
 export interface WikiOptions {
   base: string;
@@ -130,6 +131,26 @@ async function completeImage(img: Element, publicDir: string, file: VFile): Prom
   img.properties.height = height;
 }
 
+const THEME_MEDIA = /^\s*\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)\s*$/;
+
+/** GitHub's `<picture>` with one image for each theme. Here the reader chooses the theme, so CSS does, not the browser. */
+function themePicture(picture: Element): Element | undefined {
+  const parts = picture.children.filter((c): c is Element => c.type === 'element');
+  const fallback = parts.find((c) => c.tagName === 'img');
+  const sources = parts.filter((c) => c.tagName === 'source');
+  if (!fallback || !sources.length) return undefined;
+  const found: { dark?: string; light?: string } = {};
+  for (const { properties } of sources) {
+    const theme = THEME_MEDIA.exec(String(properties.media ?? ''))?.[1] as 'dark' | 'light' | undefined;
+    const src = [properties.srcSet ?? []].flat().join(' ').trim().split(/[\s,]+/)[0];
+    if (!theme || !src) return undefined;
+    found[theme] ??= src;
+  }
+  const image = (theme: 'dark' | 'light') =>
+    el('img', { ...fallback.properties, src: found[theme] ?? fallback.properties.src, className: [`only-${theme}`] });
+  return el('span', {}, [image('light'), image('dark')]);
+}
+
 export function rehypeWiki({ base, postsDir, publicDir }: WikiOptions) {
   return async (tree: Root, file: VFile): Promise<void> => {
     const folder = path.relative(postsDir, String(file.path ?? '')).split(path.sep)[0] ?? '';
@@ -138,11 +159,20 @@ export function rehypeWiki({ base, postsDir, publicDir }: WikiOptions) {
     const toc: TocItem[] = [];
     let parent = '';
 
-    const visit = async (node: Element): Promise<Element> => {
+    const visit = async (node: Element, inItem = false): Promise<Element> => {
       const { properties, tagName } = node;
       const className = classes(node);
 
-      if (tagName === 'img') await completeImage(node, publicDir, file);
+      if (tagName === 'picture') {
+        const themed = themePicture(node);
+        if (themed) return visit(themed);
+      }
+      if (tagName === 'ul' && !inItem) linkList(node);
+      if (tagName === 'img') {
+        const theme = /#gh-(dark|light)-mode-only$/.exec(String(properties.src ?? ''))?.[1];
+        if (theme) properties.className = [`only-${theme}`];
+        await completeImage(node, publicDir, file);
+      }
       for (const key of ['href', 'src', 'poster'] as const) {
         const value = properties[key];
         if (typeof value === 'string') properties[key] = withBase(value, base);
@@ -178,17 +208,17 @@ export function rehypeWiki({ base, postsDir, publicDir }: WikiOptions) {
         const code = node.children.find((c): c is Element => c.type === 'element' && c.tagName === 'code');
         return code ? codeFigure(code, ui) : node;
       }
-      await visitChildren(node);
+      await visitChildren(node, inItem || tagName === 'li');
       if (tagName === 'table') {
         return el('div', { className: ['table-wrap'], tabIndex: 0, role: 'region', ariaLabel: ui.table }, [node]);
       }
       return node;
     };
 
-    const visitChildren = async (node: Root | Element): Promise<void> => {
+    const visitChildren = async (node: Root | Element, inItem = false): Promise<void> => {
       const out: RootContent[] = [];
       for (const child of node.children) {
-        if (child.type === 'element') out.push(await visit(child));
+        if (child.type === 'element') out.push(await visit(child, inItem));
         else if (child.type === 'text' && DATE.test(child.value)) {
           // A date must not break at its hyphens.
           for (const part of child.value.split(DATE)) {

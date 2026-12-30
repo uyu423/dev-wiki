@@ -99,6 +99,11 @@ describe('post:check', () => {
     assert.deepEqual(found.errors, ['h1:9', 'wiki-syntax:12', 'code-language:14', 'image-alt:18', 'code-fence:22']);
   });
 
+  it('knows {.links-list} below a list of links only', async () => {
+    assert.deepEqual((await body('- [Title*note*](https://x.dev)\n{.links-list}\n')).errors, []);
+    assert.deepEqual((await body('Text\n{.links-list}\n')).errors, ['wiki-syntax:10']);
+  });
+
   it('parses diagrams', async () => {
     const found = await body('```mermaid\nflowchart TD\n  A -->\n```\n');
     assert.deepEqual(rules(found.errors), ['mermaid']);

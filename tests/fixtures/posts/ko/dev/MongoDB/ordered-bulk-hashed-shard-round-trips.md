@@ -187,6 +187,12 @@ try {
 
 </details>
 
+## 관련 문서
+
+- [재시도](/ko/dev/MongoDB/retry-writes-and-app-retry): 드라이버와 애플리케이션의 재시도
+- [MongoDB 문서*mongodb.com*](https://www.mongodb.com/docs/)
+{.links-list}
+
 [^unverified-v44]: 4.4 이후 mongos의 묶음 규칙이 같은지는 확인하지 않았다. 근거는 4.2 소스와 4.2 문서다.
 [^bulk]: [Bulk Write Operations (v4.2)](https://github.com/mongodb/docs/blob/v4.2/source/core/bulk-write-operations.txt)의 Ordered vs Unordered Operations 절.
 [^hashed]: [Hashed Sharding (v4.2)](https://github.com/mongodb/docs/blob/v4.2/source/core/hashed-sharding.txt)

@@ -76,14 +76,23 @@ draft: true                             # 사이트에서 숨길 때만
 
 ## Markdown
 
-GitHub markdown을 쓴다. Wiki.js 문법(`{.is-info}`, `{.links-list}`, `{.tabset}`)은 동작하지 않는다.
+GitHub markdown을 쓴다. Wiki.js 문법은 링크 목록의 `{.links-list}`만 동작하고 `{.is-info}`, `{.tabset}`은 동작하지 않는다.
 
 - **제목은 `##`부터 쓴다.** 글 제목이 `h1`이다. 단계를 건너뛰지 않는다. `##`와 `###`가 목차에 나온다.
 - **코드에는 언어를 적는다.** 출력이나 일반 텍스트는 `text`다. 파일 이름은 ```` ```kotlin title="경로/파일.kt" ````처럼 쓴다. 바뀐 부분을 보일 때는 `diff`를 쓴다.
 - **알림**은 `> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`이다. 한 글에 두세 개를 넘기지 않는다.
 - **표**는 여러 항목을 같은 기준으로 비교할 때 쓴다. 셀에는 짧은 말을 넣는다.
 - **그림**은 순서, 구조, 상태를 말로 설명하기 어려울 때 `mermaid`로 그린다. 게시하기 전에 화면에서 확인한다.
-- 각주 `[^1]`, 수식 `$…$`, `<details>`도 쓸 수 있다.
+- **링크 목록**은 모든 항목이 링크인 목록이다. 자동으로 줄 전체를 누를 수 있는 모양이 된다. 링크 뒤에 `: `와 짧은 설명(160자까지)을 붙일 수 있다.
+
+  ```markdown
+  - [01. 루틴과 코루틴](/ko/study/Kotlin-coroutine-in-2-hours/01-Routines-and-Coroutines): 두 개념의 차이
+  - [Audio focus](https://developer.android.com/media/optimize/audio-focus): developer.android.com
+  ```
+
+  옛 위키의 `[제목*설명*](주소)`와 목록 바로 아래 `{.links-list}`도 같은 모양이 된다. 새 글에는 위의 형식을 쓴다. GitHub에서도 읽기 좋다.
+- 각주 `[^1]`, 수식 `$…$`와 `` $`…`$ ``, 이모지 코드 `:rocket:`, `<details>`, `<kbd>`도 쓸 수 있다.
+- GitHub 문법 중 `geojson`, `topojson`, `stl` 블록은 지도나 3D 모델이 아니라 코드로 보인다. `@이름`과 `#번호`는 링크가 되지 않는다.
 
 ### 이미지
 

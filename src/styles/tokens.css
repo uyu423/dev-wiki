@@ -16,6 +16,8 @@
   --note:oklch(.45 .08 250);--tip:oklch(.45 .08 155);--important:oklch(.45 .09 300);--warning:oklch(.47 .08 70);--caution:oklch(.48 .12 25);
   --al:.965;--ac:.014;--r:4px;--r-code:3px;--r-block:6px;
   --mono:WikiMono,D2Coding,ui-monospace,Menlo,monospace;
+  --go:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M4 12h15M13 5l7 7-7 7'/%3E%3C/svg%3E");
+  --go-out:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M7 17L18 6M9 6h9v9'/%3E%3C/svg%3E");
   --check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 5' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3C/svg%3E");
 }
 

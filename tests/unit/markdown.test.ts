@@ -59,6 +59,53 @@ describe('markdown', () => {
     assert.equal(html.match(/<math/g)?.length, 2);
     assert.doesNotMatch(html, /katex-html/);
   });
+  it('knows the rules of GitHub for dollar signs', async () => {
+    const formulas = async (markdown: string) =>
+      [...(await render(markdown)).html.matchAll(/<annotation[^>]*>([^<]*)</g)].map((m) => m[1]);
+    assert.deepEqual(await formulas('Price $5 and $10, or $5-$10.'), []);
+    assert.deepEqual(await formulas('A $x$ and $`a_b`$, $1/S$는 비율이다.'), ['x', 'a_b', '1/S']);
+    assert.match((await render('Price $5 and $10.')).html, /<p>Price \$5 and \$10\.<\/p>/);
+    assert.match((await render('a $$x^2$$ b')).html, /display="block"/);
+    assert.match((await render('```math\nx^2\n```')).html, /<math[^>]*display="block"/);
+  });
+  it('turns emoji codes into emoji, but not times, paths and code', async () => {
+    const { html } = await render(':rocket: :+1: 10:30:45 a:b:c :nosuch: `:rocket:`');
+    assert.match(html, /<p>🚀 👍 10:30:45 a:b:c :nosuch: <code>:rocket:</);
+  });
+  it('shows active HTML as text', async () => {
+    const { html } = await render('<script>alert(1)</script>\n\nx <style>p{}</style> <kbd>Ctrl</kbd>');
+    assert.doesNotMatch(html, /<(script|style)/);
+    assert.match(html, /<kbd>Ctrl<\/kbd>/);
+  });
+  it('shows one image for each theme', async () => {
+    const { html } = await render(
+      '<picture><source media="(prefers-color-scheme: dark)" srcset="/d.svg"><img alt="L" src="/logo-mark.svg"></picture>\n\n![x](/logo-mark.svg#gh-dark-mode-only)',
+    );
+    assert.doesNotMatch(html, /<picture|<source/);
+    const images = (html.match(/<img[^>]+>/g) ?? []).map((i) => [/src="([^"]+)"/.exec(i)?.[1], /only-\w+/.exec(i)?.[0]]);
+    assert.deepEqual(images, [
+      ['/dev-wiki/logo-mark.svg', 'only-light'],
+      ['/dev-wiki/d.svg', 'only-dark'],
+      ['/dev-wiki/logo-mark.svg#gh-dark-mode-only', 'only-dark'],
+    ]);
+  });
+  it('makes rows of a list of links, also in the form of Wiki.js', async () => {
+    const row = '<li><div><a href="/dev-wiki/ko/a">01. 제목</a><span class="note">01-title</span></div></li>';
+    for (const source of ['- [01. 제목](/ko/a): 01-title', '- [01. 제목*01-title*](/ko/a)\n{.links-list}', '- [01. 제목](/ko/a): 01-title\n\n- [b](/ko/b)']) {
+      const { html } = await render(source);
+      assert.ok(html.includes('<ul class="links">') && html.includes(row), html);
+      assert.doesNotMatch(html, /links-list/);
+    }
+    assert.match((await render('- [x](https://x.dev)')).html, /<li class="out">/);
+    assert.match((await render('- [x](https://x.dev/a): https://x.dev')).html, /<span class="note">https:\/\/x\.dev<\/span>/);
+    assert.match((await render('- [a](/ko/a): one\\\n  two')).html, /<span class="note">one<br>\s*two<\/span>/);
+  });
+  it('leaves other lists alone', async () => {
+    const long = 'long '.repeat(40);
+    for (const source of ['- [a](/ko/a)\n- text', '- [a](/ko/a) and more', '- [a](#a)\n- [b](#b)', '- x\n  - [a](/ko/a)', `- [a](/ko/a): ${long}`, '- [ ] [a](/ko/a)']) {
+      assert.doesNotMatch((await render(source)).html, /class="links"/, source);
+    }
+  });
   it('makes tables scrollable and keeps dates on one line', async () => {
     const { html } = await render('| a |\n|---|\n| 2023-04-30 |');
     assert.match(html, /<div class="table-wrap" tabindex="0" role="region" aria-label="표"><table>/);
