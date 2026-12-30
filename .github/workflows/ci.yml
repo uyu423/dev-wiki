@@ -17,6 +17,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          # post:check compares with the base branch
+          fetch-depth: 0
       # The same steps as in deploy.yml. The uploaded artifact is not deployed.
       - uses: withastro/action@v6
         with:
@@ -24,6 +26,10 @@ jobs:
           build-cmd: pnpm run verify
         env:
           SITE_URL: ${{ vars.SITE_URL }}
+      # The stricter rules for what the pull request changes; verify checked all posts for errors.
+      - run: pnpm post:check --base "origin/$BASE_REF"
+        env:
+          BASE_REF: ${{ github.base_ref }}
       # The build for the real domain, also while SITE_URL still points to the preview
       - run: pnpm test:production
       - run: pnpm test:ui
