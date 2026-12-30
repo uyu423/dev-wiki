@@ -1,0 +1,330 @@
+// Checks the built site in Chrome, served with the rules of GitHub Pages below /dev-wiki.
+// `CHROME_PATH` must point to Chrome. A name as argument runs only the tests that contain it.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import puppeteer, { type Browser, type Page } from 'puppeteer-core';
+import { resolveFile, serve } from '../../scripts/serve.ts';
+import { audit } from './audit.ts';
+import { build, htmlFiles, preparePosts } from './build.ts';
+
+const POST = '/ko/dev/MongoDB/ordered-bulk-hashed-shard-round-trips';
+const ODD = '/ko/dev/Java/java-1.8-람다';
+const PAGES = [
+  '/', '/en', '/ja', '/zh', '/es', '/ko/page/2',
+  '/ko/dev', '/ko/dev/Kotlin/Coroutine', '/en/dev/MongoDB', '/ko/study/kotlin-in-action', '/ko/tags/mongodb',
+  ...['ko', 'en', 'ja', 'zh', 'es'].map((l) => POST.replace('ko', l)),
+  '/ko/dev/Prometheus', '/ko/study/kotlin-in-action/chapter-1', ODD, '/ko/no/such/page',
+  '/ko/dev/github-actions', '/ko/dev/github-actions/changelog',
+];
+const WIDTHS = [360, 390, 900, 1440];
+const only = process.argv[2] ?? '';
+
+preparePosts();
+const preview = await build('preview', 'https://uyu423.github.io/dev-wiki');
+const server = await serve(preview, '/dev-wiki');
+console.log(`built in ${Math.round(performance.now())}ms`);
+
+type Open = (path: string, options?: { width?: number; theme?: string; touch?: boolean }) => Promise<Page>;
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const tests: Record<string, (open: Open) => Promise<void>> = {};
+
+for (const theme of ['light', 'dark']) {
+  for (const address of PAGES) {
+    tests[`audit ${theme} ${address}`] = async (open) => {
+      const page = await open(address, { theme });
+      if (await page.$('.mermaid-fig')) await page.waitForSelector('.mermaid-fig svg');
+      const problems: string[] = [];
+      for (const width of WIDTHS) {
+        await page.setViewport({ width, height: 900 });
+        await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+        problems.push(...(await page.evaluate(audit)).map((p) => `${width}px: ${p}`));
+      }
+      assert.deepEqual(problems, []);
+    };
+  }
+}
+
+const isDark = (page: Page) => page.evaluate(() => document.documentElement.dataset.theme);
+
+Object.assign(tests, {
+  async 'theme follows the system until the reader chooses, and is kept'(open) {
+    const page = await open('/');
+    await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }]);
+    await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
+    await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }]);
+    await page.waitForFunction(() => document.documentElement.dataset.theme === 'light');
+    await page.click('[data-theme-toggle]');
+    assert.equal(await isDark(page), 'dark');
+    await Promise.all([page.waitForNavigation(), page.click('.langs a[lang=ja]')]);
+    assert.equal(await page.evaluate(() => document.documentElement.lang), 'ja');
+    assert.equal(await isDark(page), 'dark');
+    assert.equal(await page.$eval('[data-theme-toggle]', (b) => (b as HTMLElement).innerText.trim()), 'ライト');
+  },
+  async 'lists are newest first and pages are links'(open) {
+    const page = await open('/');
+    const seen: string[] = [];
+    for (let n = 1; ; n++) {
+      const dates = await page.$$eval('.list > .row time', (t) => t.map((x) => x.dateTime));
+      seen.push(...dates);
+      const next = await page.$('.pager a[rel=next]');
+      assert.equal(await page.$eval('.pager [aria-current]', (a) => a.textContent.trim()), String(n));
+      if (!next) break;
+      assert.equal(dates.length, 30);
+      await Promise.all([page.waitForNavigation(), next.click()]);
+    }
+    const posts = htmlFiles(path.join(preview, 'ko')).filter((f) => fs.readFileSync(f, 'utf8').includes('og:type" content="article"'));
+    assert.equal(seen.length, posts.length);
+    assert.deepEqual(seen, [...seen].sort().reverse());
+  },
+  async 'other languages keep the Korean posts folded and link to Korean'(open) {
+    const page = await open('/en');
+    assert.equal(await page.$eval('.rest', (d) => (d as HTMLDetailsElement).open), false);
+    await page.click('.rest summary');
+    const links = await page.$$eval('.rest h2 a', (a) => a.map((x) => [new URL(x.href).pathname.split('/')[2], x.hreflang]));
+    assert.equal(links.length, 30);
+    assert.ok(links.every(([folder, lang]) => folder === 'ko' && lang === 'ko'));
+  },
+  async 'language choice shows only existing translations'(open) {
+    const langs = (page: Page) => page.$$eval('.langs a', (a) => a.map((x) => x.lang));
+    assert.deepEqual(await langs(await open(POST)), ['ko', 'en', 'ja', 'zh', 'es']);
+    assert.deepEqual(await langs(await open('/ko/dev/Prometheus/histogram-quantile')), ['ko', 'ja']);
+    assert.deepEqual(await langs(await open('/ko/tips/USB-specification-and-speed')), []);
+    const page = await open(POST);
+    await Promise.all([page.waitForNavigation(), page.click('.langs a[lang=es]')]);
+    assert.ok(page.url().endsWith(POST.replace('/ko/', '/es/')));
+  },
+  async 'a post that is a folder shows the posts below it'(open) {
+    const page = await open('/ko/dev/Prometheus');
+    assert.equal(await page.$eval('h1', (h) => h.textContent), 'Prometheus 정리');
+    assert.equal(await page.$$eval('.below .row', (r) => r.length), 1);
+    // created 2022-12-24T16:30Z, which is the 25th in Korea
+    assert.deepEqual(await page.$$eval('.facts time', (t) => t.map((x) => x.textContent)), ['2022년 12월 25일', '2023년 3월 2일']);
+  },
+  async 'contents follow the section being read'(open) {
+    const page = await open(POST);
+    await page.waitForSelector('.mermaid-fig svg'); // drawing it changes the height
+    await wait(150);
+    const wrong = await page.evaluate(async () => {
+      const bad: string[] = [];
+      for (const h of document.querySelectorAll('.md h2:not(.fn-title), .md h3')) {
+        h.scrollIntoView({ behavior: 'instant' });
+        await new Promise((done) => setTimeout(done, 50));
+        const link = document.querySelector<HTMLAnchorElement>('[data-toc] [aria-current]');
+        if (decodeURIComponent(link?.hash ?? '') !== `#${h.id}` || !link?.checkVisibility()) bad.push(h.id);
+      }
+      return bad;
+    });
+    assert.deepEqual(wrong, []);
+  },
+  async 'contents panel on a phone opens, closes with Escape and gives the focus back'(open) {
+    const page = await open(POST, { width: 390, touch: true });
+    await page.tap('.side-btn');
+    await wait(250);
+    assert.ok(await page.$eval('#_side a', (a) => a.checkVisibility({ visibilityProperty: true })));
+    await page.keyboard.press('Escape');
+    assert.deepEqual(
+      await page.evaluate(() => [document.querySelector('#_side')?.classList.contains('open'), document.activeElement?.matches('.side-btn')]),
+      [false, true],
+    );
+    await page.evaluate(() => scrollTo({ top: 900, behavior: 'instant' }));
+    await page.waitForSelector('.side-btn.away');
+    await page.evaluate(() => scrollTo({ top: 700, behavior: 'instant' }));
+    await page.waitForSelector('.side-btn:not(.away)');
+  },
+  async 'code, wrap and link buttons'(open) {
+    const page = await open(POST, { width: 390 });
+    await page.evaluate(() => {
+      navigator.clipboard.writeText = async (text) => void (document.body.dataset.copied = text);
+    });
+    const copied = () => page.evaluate(() => document.body.dataset.copied ?? '');
+    await page.click('.md .copy');
+    assert.equal((await copied()).split('\n').length, 4);
+    assert.match(await copied(), /^\/\/ Targeting of ordered/);
+    await page.click('[data-share=copy]');
+    assert.equal(await copied(), page.url());
+    await page.click('.wrap-btn');
+    assert.equal(await page.$eval('.md .code pre', (e) => e.scrollWidth - e.clientWidth), 0);
+  },
+  async 'only code that is too wide gets a wrap button'(open) {
+    const page = await open(POST);
+    await wait(200);
+    const wrong = await page.$$eval('.md .code', (figures) =>
+      figures.filter((f) => {
+        const pre = f.querySelector('pre');
+        const button = f.querySelector('.wrap-btn');
+        const isShown = button !== null && button.checkVisibility();
+        return !pre || pre.scrollWidth - pre.clientWidth > 1 !== isShown;
+      }).length,
+    );
+    assert.equal(wrong, 0);
+  },
+  async 'old addresses lead to the new ones'(open) {
+    const cases = [
+      [POST.replace('/ko/', '/'), POST],
+      ['/t/mongodb', '/ko/tags/mongodb'],
+      [POST.toLowerCase(), POST],
+      ['/home', '/'],
+      ['/ko', '/'],
+      ['/ko/home', '/'],
+    ];
+    for (const [from = '', to = ''] of cases) {
+      const page = await open(from);
+      for (let i = 0; i < 60 && page.url() !== server.url + to; i++) await wait(50);
+      assert.equal(page.url(), server.url + to);
+      await page.close();
+    }
+  },
+  async 'unknown addresses speak the language of the address'(open) {
+    const page = await open('/en/no/such/page');
+    await page.waitForFunction(() => document.querySelector('main p')?.textContent?.startsWith('The address changed'));
+    assert.equal(await page.$eval('main a', (a) => new URL((a as HTMLAnchorElement).href).pathname), '/dev-wiki/en');
+  },
+  async 'keyboard: skip link first, focus always visible'(open) {
+    const page = await open('/');
+    await page.keyboard.press('Tab');
+    await wait(50);
+    assert.equal(await page.evaluate(() => document.activeElement?.className), 'skip');
+    assert.ok((await page.$eval('.skip', (e) => e.getBoundingClientRect().top)) >= 0);
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Tab');
+    assert.ok(await page.evaluate(() => !!document.activeElement?.closest('.list')));
+    const bad: string[] = [];
+    await page.evaluate(() => (document.activeElement as HTMLElement).blur());
+    for (let i = 0; i < 40; i++) {
+      await page.keyboard.press('Tab');
+      const problem = await page.evaluate(() => {
+        const e = document.activeElement as HTMLElement;
+        const style = getComputedStyle(e);
+        return style.outlineStyle === 'none' || parseFloat(style.outlineWidth) < 2 ? e.outerHTML.slice(0, 80) : '';
+      });
+      if (problem) bad.push(problem);
+    }
+    assert.deepEqual(bad, []);
+  },
+  async 'large text and wide spacing do not cut anything'(open) {
+    const styles = [
+      'html{font-size:200%!important}',
+      '.md *{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}.md p{margin-bottom:2em!important}',
+    ];
+    const bad: string[] = [];
+    for (const lang of ['ko', 'ja', 'es']) {
+      const page = await open(POST.replace('ko', lang));
+      for (const content of styles) {
+        const tag = await page.addStyleTag({ content });
+        for (const width of [390, 1440]) {
+          await page.setViewport({ width, height: 800 });
+          const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+          if (over > 0) bad.push(`${lang} ${width}px +${over}: ${content.slice(0, 30)}`);
+        }
+        await tag.evaluate((e) => (e as Element).remove());
+      }
+    }
+    assert.deepEqual(bad, []);
+  },
+  async 'only a page with a diagram loads mermaid, and fonts belong to the language'(open) {
+    const requests = async (address: string) => {
+      const page = await open('/ko/no/such/page');
+      const urls: string[] = [];
+      page.on('request', (r) => urls.push(r.url()));
+      await page.goto(server.url + address, { waitUntil: 'networkidle0' });
+      return urls;
+    };
+    const plain = await requests('/ko/tips/USB-specification-and-speed');
+    assert.ok(!plain.some((u) => /mermaid/i.test(u)), 'mermaid on a plain page');
+    assert.ok(plain.some((u) => u.includes('gothic-a1')));
+    const english = await requests(POST.replace('ko', 'en'));
+    assert.ok(english.some((u) => /mermaid/i.test(u)));
+    assert.ok(!english.some((u) => /gothic-a1|noto-sans-sc|zen-kaku/.test(u)), 'fonts of another language');
+    const foreign = [...plain, ...english].filter((u) => !u.startsWith(server.url) && !u.startsWith('data:'));
+    assert.deepEqual(foreign, []);
+  },
+} satisfies typeof tests);
+
+/** Every internal link, image, script and font of a build must exist, and stay inside its base. */
+function checkFiles(dir: string, base: string, origin: string, isProduction: boolean): string[] {
+  const bad = new Set<string>();
+  for (const file of htmlFiles(dir)) {
+    const html = fs.readFileSync(file, 'utf8');
+    const name = path.relative(dir, file);
+    for (const [, raw = ''] of html.matchAll(/<(?:a|link|img|script)\b[^>]*?\s(?:href|src)="([^"]+)"/g)) {
+      const value = raw.replaceAll('&amp;', '&').replaceAll('&#38;', '&');
+      const url = new URL(value, `${origin}${base}/`);
+      if (value.startsWith('#') || url.origin !== origin) continue;
+      if (base && !url.pathname.startsWith(`${base}/`)) bad.add(`${name}: outside the base: ${value}`);
+      else if (!resolveFile(dir, url.pathname.slice(base.length))) bad.add(`${name}: missing: ${value}`);
+    }
+    if (!base && html.includes('/dev-wiki/')) bad.add(`${name}: hardcoded base`);
+    if (html.includes('content="noindex"') !== (!isProduction || name === '404.html')) bad.add(`${name}: noindex`);
+    if ((html.match(/<h1[\s>]/g)?.length ?? 0) > 1) bad.add(`${name}: several h1`);
+  }
+  return [...bad];
+}
+tests['files of the preview build'] = async () => {
+  assert.deepEqual(checkFiles(preview, '/dev-wiki', 'https://uyu423.github.io', false), []);
+  const html = fs.readFileSync(path.join(preview, `${POST}.html`), 'utf8');
+  assert.match(html, new RegExp(`<link rel="canonical" href="https://uyu423\\.github\\.io/dev-wiki${POST}"`));
+  assert.equal(html.match(/rel="alternate" hreflang=/g)?.length, 6);
+  assert.match(html, new RegExp(`hreflang="x-default" href="https://uyu423\\.github\\.io/dev-wiki${POST}"`));
+  assert.ok(!htmlFiles(preview).some((f) => f.includes('draft')));
+  const odd = fs.readFileSync(path.join(preview, `${ODD}.html`), 'utf8');
+  assert.match(odd, /<meta name="description" content="설명이 없는 글의 첫 문단이다/);
+  assert.match(odd, /<title>Java 1\.8 (&lt;|<)람다/);
+};
+tests['files of the production build'] = async () => {
+  const dir = await build('production', 'https://wiki.yowu.dev');
+  assert.deepEqual(checkFiles(dir, '', 'https://wiki.yowu.dev', true), []);
+  const css = fs.readdirSync(path.join(dir, '_astro')).filter((f) => f.endsWith('.css'));
+  for (const f of css) assert.ok(!fs.readFileSync(path.join(dir, '_astro', f), 'utf8').includes('/dev-wiki'));
+};
+
+const queue = Object.entries(tests).filter(([name]) => name.includes(only));
+const total = queue.length;
+let failed = 0;
+const worker = async (): Promise<void> => {
+  let browser: Browser | undefined;
+  for (let next = queue.shift(); next; next = queue.shift()) {
+    const [name, run] = next;
+    const executablePath = process.env.CHROME_PATH;
+    if (!executablePath) throw new Error('Set CHROME_PATH to the Chrome executable');
+    browser ??= await puppeteer.launch({ executablePath, args: ['--no-sandbox'] });
+    const context = await browser.createBrowserContext();
+    const errors: string[] = [];
+    const open: Open = async (address, { width = 1440, theme, touch = false } = {}) => {
+      const page = await context.newPage();
+      page.on('pageerror', (error) => errors.push(`script error: ${String(error)}`));
+      page.on('requestfailed', (request) => {
+        if (request.failure()?.errorText !== 'net::ERR_ABORTED') errors.push(`request failed: ${request.url()}`);
+      });
+      await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }]);
+      if (theme) await page.evaluateOnNewDocument((t) => localStorage.setItem('dev-wiki-theme', t), theme);
+      await page.setViewport({ width, height: 900, isMobile: touch, hasTouch: touch });
+      await page.goto(server.url + address, { waitUntil: 'load' });
+      // A forwarding page may already be on its way to the next address.
+      await page.evaluate(() => document.fonts.ready.then(() => true)).catch(() => false);
+      return page;
+    };
+    let timer: NodeJS.Timeout | undefined;
+    const limit = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error('took longer than 45 seconds')), 45_000);
+    });
+    const start = performance.now();
+    try {
+      await Promise.race([run(open), limit]);
+      assert.deepEqual(errors, []);
+      console.log('ok  ', name, `${Math.round(performance.now() - start)}ms`);
+    } catch (error) {
+      failed++;
+      console.log('FAIL', name, '\n', error instanceof Error ? error.message : error);
+    }
+    clearTimeout(timer);
+    await context.close();
+  }
+  await browser?.close();
+};
+const workers = Math.min(8, Math.max(2, os.availableParallelism() - 1));
+await Promise.all(Array.from({ length: workers }, worker));
+server.close();
+console.log(failed ? `${failed} of ${total} failed` : `all ${total} passed`);
+process.exit(failed ? 1 : 0);
