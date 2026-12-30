@@ -53,7 +53,7 @@
 /en/dev/ai-agent/Claude-Code-완전-가이드/12-Part12-고급-기능과-SDK
 /en/dev/ai-agent/Claude-Code-완전-가이드/13-Part13-학습-로드맵과-다음단계
 /en/dev/ai-agent/Claude-Code-완전-가이드/14-부록-빠른-참조-가이드
-?/en/dev/ai-agent/basalt-glimmer-1-5-rtx-5070-ti
+/en/dev/ai-agent/basalt-glimmer-1-5-rtx-5070-ti
 /en/dev/ai-agent/claude-code-native-team-vs-omc-team
 /en/dev/ai-agent/mcp-subagent-isolation
 /en/dev/ai-agent/multilingual-domain-rag-methodology
@@ -81,7 +81,7 @@
 /es/dev/MongoDB/retry-writes-and-app-retry
 /es/dev/MongoDB/secondary-read-staleconfig
 /es/dev/MongoDB/wiredtiger-snapshot-spin-livelock
-?/es/dev/ai-agent/basalt-glimmer-1-5-rtx-5070-ti
+/es/dev/ai-agent/basalt-glimmer-1-5-rtx-5070-ti
 /es/dev/ai-agent/mcp-subagent-isolation
 /es/dev/ai-agent/multilingual-domain-rag-methodology
 /es/dev/ai-agent/multilingual-domain-rag-methodology/01-data-collection-cleaning-chunking
@@ -104,7 +104,7 @@
 /ja/dev/Nodejs/naver-line-works-saml-sso/implementation
 /ja/dev/Nodejs/naver-line-works-saml-sso/session-security
 /ja/dev/Nodejs/naver-line-works-saml-sso/troubleshooting
-?/ja/dev/ai-agent/basalt-glimmer-1-5-rtx-5070-ti
+/ja/dev/ai-agent/basalt-glimmer-1-5-rtx-5070-ti
 /ja/dev/ai-agent/mcp-subagent-isolation
 /ja/dev/ai-agent/multilingual-domain-rag-methodology
 /ja/dev/ai-agent/multilingual-domain-rag-methodology/01-data-collection-cleaning-chunking
@@ -259,7 +259,7 @@
 /ko/dev/ai-agent/Claude-Code-완전-가이드/13-Part13-학습-로드맵과-다음단계
 /ko/dev/ai-agent/Claude-Code-완전-가이드/14-부록-빠른-참조-가이드
 /ko/dev/ai-agent/agent-team-building-guide
-?/ko/dev/ai-agent/basalt-glimmer-1-5-rtx-5070-ti
+/ko/dev/ai-agent/basalt-glimmer-1-5-rtx-5070-ti
 /ko/dev/ai-agent/bkit-vs-omc
 /ko/dev/ai-agent/claude-agent-guide
 /ko/dev/ai-agent/claude-agent-guide/01-design-philosophy
@@ -371,7 +371,7 @@
 /zh/dev/MongoDB/retry-writes-and-app-retry
 /zh/dev/MongoDB/secondary-read-staleconfig
 /zh/dev/MongoDB/wiredtiger-snapshot-spin-livelock
-?/zh/dev/ai-agent/basalt-glimmer-1-5-rtx-5070-ti
+/zh/dev/ai-agent/basalt-glimmer-1-5-rtx-5070-ti
 /zh/dev/ai-agent/mcp-subagent-isolation
 /zh/dev/ai-agent/multilingual-domain-rag-methodology
 /zh/dev/ai-agent/multilingual-domain-rag-methodology/01-data-collection-cleaning-chunking
