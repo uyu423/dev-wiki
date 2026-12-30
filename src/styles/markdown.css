@@ -6,7 +6,6 @@
   max-width:var(--block);font-size:var(--fs);line-height:var(--lh);font-weight:var(--w);letter-spacing:0;
 }
 /* Thin strokes: at 400 inline code would look darker than the text around it */
-.md:lang(ko){--w:500;--w-strong:800}
 .md:lang(ja){--w:500;--w-strong:900}
 .md:lang(en),.md:lang(es){--lh:1.65;--measure:36rem}
 .md>:is(p,ul,ol,blockquote,details,.markdown-alert,.footnotes){max-width:var(--measure)}

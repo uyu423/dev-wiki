@@ -1,4 +1,9 @@
-(C) Copyright HanYang I&C Co.,Ltd. All rights reserved.
+Copyright (c) 2010, NAVER Corporation (https://www.navercorp.com/) with Reserved Font Name Nanum, Naver Nanum, NanumGothic, Naver NanumGothic, NanumMyeongjo, Naver NanumMyeongjo, NanumBrush, Naver NanumBrush, NanumPen, Naver NanumPen, Naver NanumGothicEco, NanumGothicEco, Naver NanumMyeongjoEco, NanumMyeongjoEco, Naver NanumGothicLight, NanumGothicLight, NanumBarunGothic, Naver NanumBarunGothic, NanumSquareRound, NanumBarunPen, MaruBuri, NanumSquareNeo
+Copyright (c) 2022 NAVER Corp. All rights reserved. Font Designed by Sandoll Inc.
+
+WikiSans is a modified version of NanumSquare Neo (https://campaign.naver.com/nanumsquare_neo/). Two weights
+are taken from the variable font and cut into several files by unicode-range. The font is renamed because a
+modified version may not use the reserved font name.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

@@ -21,8 +21,8 @@ export interface Picture {
   host: string;
 }
 
-/** Raise when the drawing changes, so that cached pictures are drawn again. */
-const VERSION = 2;
+/** Raise when the drawing or a font changes, so that cached pictures are drawn again. */
+const VERSION = 4;
 const SPACE_EM = 0.27;
 const WIDTH = 1200;
 const HEIGHT = 630;
@@ -58,7 +58,7 @@ const categoryHues = () =>
       ),
   ));
 
-// ---- Fonts: the slices of the @fontsource packages, loaded when a character needs one ----
+// ---- Fonts: the same slices as on the site, loaded when a character needs one ----
 
 interface Slice {
   file: string;

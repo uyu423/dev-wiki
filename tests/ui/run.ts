@@ -368,10 +368,10 @@ Object.assign(tests, {
     };
     const plain = await requests('/ko/tips/USB-specification-and-speed');
     assert.ok(!plain.some((u) => /mermaid/i.test(u)), 'mermaid on a plain page');
-    assert.ok(plain.some((u) => u.includes('gothic-a1')));
+    assert.ok(plain.some((u) => u.includes('wiki-sans')));
     const english = await requests(POST.replace('ko', 'en'));
     assert.ok(english.some((u) => /mermaid/i.test(u)));
-    assert.ok(!english.some((u) => /gothic-a1|noto-sans-sc|zen-kaku/.test(u)), 'fonts of another language');
+    assert.ok(!english.some((u) => /wiki-sans|noto-sans-sc|zen-kaku/.test(u)), 'fonts of another language');
     const foreign = [...plain, ...english].filter((u) => !u.startsWith(server.url) && !u.startsWith('data:'));
     assert.deepEqual(foreign, []);
   },

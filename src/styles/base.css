@@ -1,6 +1,6 @@
 /* ---- Fonts belong to the page: only the ones of its language are loaded, and a word in another
    language uses them too as far as they have the glyphs ---- */
-html:lang(ko){--font:"Gothic A1",system-ui,sans-serif}
+html:lang(ko){--font:WikiSans,system-ui,sans-serif}
 html:lang(ja){--font:"Zen Kaku Gothic New",system-ui,sans-serif}
 html:lang(zh){--font:Archivo,"Noto Sans SC",system-ui,sans-serif}
 html:is(:lang(en),:lang(es)){--font:Archivo,system-ui,sans-serif}

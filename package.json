@@ -24,7 +24,8 @@
     "verify": "pnpm check && pnpm test && pnpm post:check --all --errors-only && pnpm build && pnpm check:dist",
     "shots": "node scripts/shots.ts",
     "search:report": "node scripts/search-report.ts",
-    "fonts:code": "node scripts/slice-code-font.mjs"
+    "fonts:code": "node scripts/slice-code-font.mjs",
+    "fonts:text": "node scripts/slice-text-font.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

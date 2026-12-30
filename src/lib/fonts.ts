@@ -1,4 +1,5 @@
-// Text fonts come from the @fontsource packages, already sliced by unicode-range.
+// Text fonts, sliced by unicode-range: the Korean one from this repository (scripts/slice-text-font.mjs),
+// the others from the @fontsource packages. The site serves all files itself.
 // Each language gets its own stylesheet, so a page never learns about the fonts of another one.
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -10,16 +11,17 @@ interface Family {
 }
 
 const ARCHIVO: Family = { name: 'archivo', weights: [400, 500, 700] };
-// The same weights as in the design: 500 for text and 800/900 for emphasis where strokes are thin.
+// The weights of the design. Zen Kaku Gothic New has thin strokes: 500 for text and 900 for emphasis.
 export const FONTS: Record<Lang, Family[]> = {
-  ko: [{ name: 'gothic-a1', weights: [400, 500, 700, 800] }],
+  ko: [{ name: 'wiki-sans', weights: [400, 700] }],
   en: [ARCHIVO],
   es: [ARCHIVO],
   ja: [{ name: 'zen-kaku-gothic-new', weights: [400, 500, 700, 900] }],
   zh: [ARCHIVO, { name: 'noto-sans-sc', weights: [400, 500, 700] }],
 };
 
-const folder = (name: string): string => path.resolve('node_modules/@fontsource', name);
+const folder = (name: string): string =>
+  name === 'wiki-sans' ? path.resolve('src/assets/fonts', name) : path.resolve('node_modules/@fontsource', name);
 
 /** The @font-face rules of one weight, with the folder of their files. Used for the share pictures. */
 export async function fontFaces(name: string, weight: number): Promise<{ css: string; folder: string }[]> {

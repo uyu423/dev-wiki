@@ -62,4 +62,7 @@
 @media (max-width:379px){
   .brand img{display:none}
   .top{gap:0}
+  .brand .name{font-size:14px}
+  .brand .bar+span{font-size:11.5px;letter-spacing:0}
+  .langs summary{padding-inline:6px}
 }
