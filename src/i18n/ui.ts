@@ -1,0 +1,353 @@
+// Every UI text in every language. `$` is replaced by a value with `fill()`.
+import type { Lang } from './langs.ts';
+
+export interface Ui {
+  siteName: string;
+  author: string;
+  // navigation
+  skip: string;
+  language: string;
+  categories: string;
+  subcategories: string;
+  path: string;
+  all: string;
+  tags: string;
+  pages: string;
+  previous: string;
+  next: string;
+  // lists
+  allPosts: string;
+  count: string;
+  newestFirst: string;
+  languages: string;
+  koreanOnly: string;
+  koreanAll: string;
+  empty: string;
+  page: string;
+  below: string;
+  // post
+  published: string;
+  updated: string;
+  readingTime: string;
+  minutes: string;
+  series: string;
+  seriesPart: string;
+  toc: string;
+  close: string;
+  // markdown
+  copy: string;
+  copyOk: string;
+  copyFailed: string;
+  wrap: string;
+  table: string;
+  figure: string;
+  code: string;
+  footnotes: string;
+  footnoteBack: string;
+  alerts: { note: string; tip: string; important: string; warning: string; caution: string };
+  // share
+  share: string;
+  copyLink: string;
+  shareX: string;
+  shareLinkedIn: string;
+  linkCopied: string;
+  linkFailed: string;
+  // theme
+  dark: string;
+  light: string;
+  // profile
+  resume: string;
+  mail: string;
+  // 404
+  notFound: string;
+  notFoundText: string;
+  notFoundSearching: string;
+  home: string;
+}
+
+export const SITE_TITLE = '요우데브위키 | YOWU DEV WIKI';
+
+export const UI: Record<Lang, Ui> = {
+  ko: {
+    siteName: '요우데브위키',
+    author: '유용우',
+    skip: '본문으로 건너뛰기',
+    language: '언어',
+    categories: '분류',
+    subcategories: '하위 분류',
+    path: '분류 경로',
+    all: '전체',
+    tags: '태그',
+    pages: '페이지',
+    previous: '이전',
+    next: '다음',
+    allPosts: '모든 글',
+    count: '$편',
+    newestFirst: '최신순',
+    languages: '$개 언어',
+    koreanOnly: '한국어로만 읽을 수 있는 글 $편',
+    koreanAll: '한국어 목록 전체 보기',
+    empty: '이 분류에는 글이 없습니다.',
+    page: '$쪽',
+    below: '이 분류의 글',
+    published: '발행',
+    updated: '수정',
+    readingTime: '읽는 시간',
+    minutes: '$분',
+    series: '시리즈',
+    seriesPart: '$2편 중 $1편',
+    toc: '목차',
+    close: '닫기',
+    copy: '복사',
+    copyOk: '복사됨',
+    copyFailed: '복사 실패',
+    wrap: '줄바꿈',
+    table: '표',
+    figure: '도표',
+    code: '코드',
+    footnotes: '각주',
+    footnoteBack: '본문으로 돌아가기',
+    alerts: { note: '참고', tip: '팁', important: '중요', warning: '주의', caution: '경고' },
+    share: '공유',
+    copyLink: '링크 복사',
+    shareX: 'X에 공유',
+    shareLinkedIn: 'LinkedIn에 공유',
+    linkCopied: '링크를 복사했습니다',
+    linkFailed: '복사하지 못했습니다. 주소창의 링크를 복사하세요',
+    dark: '어둡게',
+    light: '밝게',
+    resume: '이력서',
+    mail: '이메일',
+    notFound: '페이지를 찾을 수 없습니다',
+    notFoundText: '주소가 바뀌었거나 삭제된 글입니다. 주소를 확인하거나 첫 페이지에서 찾아보세요.',
+    notFoundSearching: '옮겨진 주소를 찾고 있습니다.',
+    home: '첫 페이지로',
+  },
+  en: {
+    siteName: 'YOWU DEV WIKI',
+    author: 'Yowu Yu',
+    skip: 'Skip to content',
+    language: 'Language',
+    categories: 'Topics',
+    subcategories: 'Subtopics',
+    path: 'Topic path',
+    all: 'All',
+    tags: 'Tags',
+    pages: 'Pages',
+    previous: 'Previous',
+    next: 'Next',
+    allPosts: 'All posts',
+    count: '$ {post|posts}',
+    newestFirst: 'newest first',
+    languages: '$ languages',
+    koreanOnly: '$ {post|posts} available only in Korean',
+    koreanAll: 'See the full list in Korean',
+    empty: 'There are no posts in this topic.',
+    page: 'page $',
+    below: 'Posts in this topic',
+    published: 'Published',
+    updated: 'Updated',
+    readingTime: 'Reading time',
+    minutes: '$ min',
+    series: 'Series',
+    seriesPart: 'Part $1 of $2',
+    toc: 'Contents',
+    close: 'Close',
+    copy: 'Copy',
+    copyOk: 'Copied',
+    copyFailed: 'Failed',
+    wrap: 'Wrap',
+    table: 'Table',
+    figure: 'Diagram',
+    code: 'Code',
+    footnotes: 'Footnotes',
+    footnoteBack: 'Back to text',
+    alerts: { note: 'Note', tip: 'Tip', important: 'Important', warning: 'Warning', caution: 'Caution' },
+    share: 'Share',
+    copyLink: 'Copy link',
+    shareX: 'Share on X',
+    shareLinkedIn: 'Share on LinkedIn',
+    linkCopied: 'Link copied',
+    linkFailed: 'Could not copy. Copy the link from the address bar',
+    dark: 'Dark',
+    light: 'Light',
+    resume: 'Résumé',
+    mail: 'Email',
+    notFound: 'Page not found',
+    notFoundText: 'The address changed or the post was removed. Check the address, or look for the post on the home page.',
+    notFoundSearching: 'Looking for the new address.',
+    home: 'Go to the home page',
+  },
+  ja: {
+    siteName: 'YOWU DEV WIKI',
+    author: 'Yowu Yu',
+    skip: '本文へ移動',
+    language: '言語',
+    categories: '分類',
+    subcategories: '下位の分類',
+    path: '分類の階層',
+    all: 'すべて',
+    tags: 'タグ',
+    pages: 'ページ',
+    previous: '前へ',
+    next: '次へ',
+    allPosts: 'すべての記事',
+    count: '$件',
+    newestFirst: '新しい順',
+    languages: '$言語',
+    koreanOnly: '韓国語のみの記事 $件',
+    koreanAll: '韓国語の一覧をすべて見る',
+    empty: 'この分類には記事がありません。',
+    page: '$ページ',
+    below: 'この分類の記事',
+    published: '公開日',
+    updated: '更新日',
+    readingTime: '読了時間',
+    minutes: '$分',
+    series: 'シリーズ',
+    seriesPart: '全$2回の第$1回',
+    toc: '目次',
+    close: '閉じる',
+    copy: 'コピー',
+    copyOk: 'コピー済み',
+    copyFailed: '失敗',
+    wrap: '折り返し',
+    table: '表',
+    figure: '図',
+    code: 'コード',
+    footnotes: '脚注',
+    footnoteBack: '本文に戻る',
+    alerts: { note: '参考', tip: 'ヒント', important: '重要', warning: '注意', caution: '警告' },
+    share: '共有',
+    copyLink: 'リンクをコピー',
+    shareX: 'X で共有',
+    shareLinkedIn: 'LinkedIn で共有',
+    linkCopied: 'リンクをコピーしました',
+    linkFailed: 'コピーできませんでした。アドレスバーからコピーしてください',
+    dark: 'ダーク',
+    light: 'ライト',
+    resume: '履歴書',
+    mail: 'メール',
+    notFound: 'ページが見つかりません',
+    notFoundText: 'アドレスが変わったか、記事が削除されました。アドレスを確認するか、トップページから探してください。',
+    notFoundSearching: '新しいアドレスを探しています。',
+    home: 'トップページへ',
+  },
+  zh: {
+    siteName: 'YOWU DEV WIKI',
+    author: 'Yowu Yu',
+    skip: '跳到正文',
+    language: '语言',
+    categories: '分类',
+    subcategories: '子分类',
+    path: '分类路径',
+    all: '全部',
+    tags: '标签',
+    pages: '页码',
+    previous: '上一页',
+    next: '下一页',
+    allPosts: '所有文章',
+    count: '$篇',
+    newestFirst: '最新优先',
+    languages: '$种语言',
+    koreanOnly: '仅有韩语版的文章 $篇',
+    koreanAll: '查看完整的韩语列表',
+    empty: '该分类下没有文章。',
+    page: '第$页',
+    below: '该分类的文章',
+    published: '发布',
+    updated: '更新',
+    readingTime: '阅读时间',
+    minutes: '$分钟',
+    series: '系列',
+    seriesPart: '共$2篇，第$1篇',
+    toc: '目录',
+    close: '关闭',
+    copy: '复制',
+    copyOk: '已复制',
+    copyFailed: '复制失败',
+    wrap: '换行',
+    table: '表格',
+    figure: '图表',
+    code: '代码',
+    footnotes: '脚注',
+    footnoteBack: '返回正文',
+    alerts: { note: '说明', tip: '提示', important: '重要', warning: '注意', caution: '警告' },
+    share: '分享',
+    copyLink: '复制链接',
+    shareX: '分享到 X',
+    shareLinkedIn: '分享到 LinkedIn',
+    linkCopied: '链接已复制',
+    linkFailed: '复制失败，请从地址栏复制链接',
+    dark: '深色',
+    light: '浅色',
+    resume: '简历',
+    mail: '邮箱',
+    notFound: '找不到页面',
+    notFoundText: '地址已更改，或文章已删除。请检查地址，或从首页查找。',
+    notFoundSearching: '正在查找新地址。',
+    home: '返回首页',
+  },
+  es: {
+    siteName: 'YOWU DEV WIKI',
+    author: 'Yowu Yu',
+    skip: 'Ir al contenido',
+    language: 'Idioma',
+    categories: 'Temas',
+    subcategories: 'Subtemas',
+    path: 'Ruta de temas',
+    all: 'Todo',
+    tags: 'Etiquetas',
+    pages: 'Páginas',
+    previous: 'Anterior',
+    next: 'Siguiente',
+    allPosts: 'Todos los artículos',
+    count: '$ {artículo|artículos}',
+    newestFirst: 'más recientes primero',
+    languages: '$ idiomas',
+    koreanOnly: '$ {artículo|artículos} solo en coreano',
+    koreanAll: 'Ver la lista completa en coreano',
+    empty: 'No hay artículos en este tema.',
+    page: 'página $',
+    below: 'Artículos de este tema',
+    published: 'Publicado',
+    updated: 'Actualizado',
+    readingTime: 'Lectura',
+    minutes: '$ min',
+    series: 'Serie',
+    seriesPart: 'Parte $1 de $2',
+    toc: 'Contenido',
+    close: 'Cerrar',
+    copy: 'Copiar',
+    copyOk: 'Copiado',
+    copyFailed: 'Error',
+    wrap: 'Ajustar',
+    table: 'Tabla',
+    figure: 'Diagrama',
+    code: 'Código',
+    footnotes: 'Notas',
+    footnoteBack: 'Volver al texto',
+    alerts: { note: 'Nota', tip: 'Consejo', important: 'Importante', warning: 'Advertencia', caution: 'Precaución' },
+    share: 'Compartir',
+    copyLink: 'Copiar enlace',
+    shareX: 'Compartir en X',
+    shareLinkedIn: 'Compartir en LinkedIn',
+    linkCopied: 'Enlace copiado',
+    linkFailed: 'No se pudo copiar. Copia el enlace de la barra de direcciones',
+    dark: 'Oscuro',
+    light: 'Claro',
+    resume: 'Currículum',
+    mail: 'Correo',
+    notFound: 'Página no encontrada',
+    notFoundText: 'La dirección cambió o el artículo se eliminó. Revisa la dirección o búscalo en la página de inicio.',
+    notFoundSearching: 'Buscando la nueva dirección.',
+    home: 'Ir a la página de inicio',
+  },
+};
+
+/** `fill('$ {post|posts}', 3)` or `fill('Part $1 of $2', 1, 6)` */
+export function fill(template: string, ...values: (string | number)[]): string {
+  const text = template.replace(/\{([^|}]*)\|([^}]*)\}/g, (_, one: string, many: string) => (values[0] === 1 ? one : many));
+  if (/\$\d/.test(text)) return text.replace(/\$(\d)/g, (_, n: string) => String(values[Number(n) - 1] ?? ''));
+  return text.replace('$', () => String(values[0] ?? ''));
+}
