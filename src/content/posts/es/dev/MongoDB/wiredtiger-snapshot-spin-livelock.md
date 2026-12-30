@@ -4,6 +4,7 @@ description: "El bucle de pausa del snapshot no hace yield ni tiene límite: con
 createdAt: 2026-11-05T05:01:49.853Z
 updatedAt: 2026-11-05T05:08:14.052Z
 tags: ["concurrency","troubleshooting","mongodb","wiredtiger","livelock","spinlock"]
+series: { id: mongodb-ops, order: 3 }
 ---
 
 Este es el artículo 3/6 de la serie sobre la ruta de escritura en clústeres fragmentados de MongoDB.

@@ -4,6 +4,7 @@ description: "heartbeat は正常なのに書き込みが止まると、自動 f
 createdAt: 2026-11-05T05:03:50.919Z
 updatedAt: 2026-11-05T05:05:43.321Z
 tags: ["wiredtiger","monitoring","mongodb","replica-set","failover","flow-control"]
+series: { id: mongodb-ops, order: 5 }
 ---
 
 MongoDB シャードクラスタの書き込み経路シリーズの第5/6回である。

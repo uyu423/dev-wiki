@@ -4,6 +4,7 @@ description: "killOp, stepDown and SIGTERM only mark a thread and wait, so none 
 createdAt: 2026-11-05T05:00:35.896Z
 updatedAt: 2026-11-05T05:04:04.425Z
 tags: ["killop","runbook","incident-response","replica-set","replsetstepdown","mongodb"]
+series: { id: mongodb-ops, order: 4 }
 ---
 
 This is part 4/6 of the MongoDB sharded cluster write path series.

@@ -4,6 +4,7 @@ description: "secondary 要经由自己 primary 的写入获取路由元数据�
 createdAt: 2026-11-05T05:04:51.050Z
 updatedAt: 2026-11-05T05:04:52.945Z
 tags: ["replica-set","mongodb","orphan-document","staleconfig","read-preference","sharding"]
+series: { id: mongodb-ops, order: 6 }
 ---
 
 这是 MongoDB 分片集群写入路径系列的第 6 篇（最后一篇）。

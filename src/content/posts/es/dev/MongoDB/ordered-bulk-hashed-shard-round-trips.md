@@ -4,6 +4,7 @@ description: "Con shard key hashed, mongos corta el bulk en cada cambio de shard
 createdAt: 2026-11-05T04:56:33.976Z
 updatedAt: 2026-11-05T05:08:14.052Z
 tags: ["mongodb","spring-data-mongodb","sharding","bulk-write","hashed-shard-key","mongos"]
+series: { id: mongodb-ops, order: 1 }
 ---
 
 Este es el artículo 1/6 de la serie sobre la ruta de escritura en clústeres fragmentados de MongoDB.

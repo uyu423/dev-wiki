@@ -4,6 +4,7 @@ description: "heartbeat는 정상인데 쓰기가 멈추면 failover, Flow Contr
 createdAt: 2026-11-05T04:58:27.377Z
 updatedAt: 2026-11-05T04:59:29.059Z
 tags: ["monitoring","mongodb","wiredtiger","replica-set","failover","flow-control"]
+series: { id: mongodb-ops, order: 5 }
 ---
 
 MongoDB 샤드 클러스터 쓰기 경로 시리즈의 5/6편이다.

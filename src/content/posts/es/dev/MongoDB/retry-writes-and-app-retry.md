@@ -4,6 +4,7 @@ description: "El reintento de la aplicación se multiplica con retryWrites y soc
 createdAt: 2026-11-05T04:59:36.701Z
 updatedAt: 2026-11-05T05:08:14.052Z
 tags: ["mongodb","java-driver","spring-kafka","maxtimems","socket-timeout","retryable-writes"]
+series: { id: mongodb-ops, order: 2 }
 ---
 
 Este es el artículo 2/6 de la serie sobre la ruta de escritura en clústeres fragmentados de MongoDB.

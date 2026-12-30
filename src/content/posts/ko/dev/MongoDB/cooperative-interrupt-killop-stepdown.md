@@ -4,6 +4,7 @@ description: "killOp, stepDown, SIGTERM은 표시를 남기고 기다리는 협�
 createdAt: 2026-11-05T04:57:19.759Z
 updatedAt: 2026-11-05T04:59:29.059Z
 tags: ["runbook","mongodb","killop","replsetstepdown","replica-set","incident-response"]
+series: { id: mongodb-ops, order: 4 }
 ---
 
 MongoDB 샤드 클러스터 쓰기 경로 시리즈의 4/6편이다.

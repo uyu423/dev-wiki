@@ -4,6 +4,7 @@ description: "hashed 샤드키 컬렉션에 ORDERED bulk 1,000건을 보내면 s
 createdAt: 2026-11-05T04:53:39.102Z
 updatedAt: 2026-11-05T04:59:29.059Z
 tags: ["mongodb","sharding","bulk-write","hashed-shard-key","mongos","spring-data-mongodb"]
+series: { id: mongodb-ops, order: 1 }
 ---
 
 MongoDB 샤드 클러스터 쓰기 경로 시리즈 1/6편이다.

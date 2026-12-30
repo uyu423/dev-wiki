@@ -4,6 +4,7 @@ description: "Failover, Flow Control and Storage Node Watchdog all miss a primar
 createdAt: 2026-11-05T05:02:29.288Z
 updatedAt: 2026-11-05T05:04:04.425Z
 tags: ["mongodb","flow-control","failover","replica-set","wiredtiger","monitoring"]
+series: { id: mongodb-ops, order: 5 }
 ---
 
 This is part 5/6 of the MongoDB sharded cluster write path series.

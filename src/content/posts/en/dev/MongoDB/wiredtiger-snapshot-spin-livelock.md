@@ -4,6 +4,7 @@ description: "The pause loop WiredTiger uses to build snapshots never yields, so
 createdAt: 2026-11-05T04:58:53.594Z
 updatedAt: 2026-11-05T05:04:04.425Z
 tags: ["troubleshooting","mongodb","wiredtiger","livelock","spinlock","concurrency"]
+series: { id: mongodb-ops, order: 3 }
 ---
 
 This is part 3/6 of the MongoDB sharded cluster write path series.

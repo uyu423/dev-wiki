@@ -4,6 +4,7 @@ description: "在 hashed 分片键的集合上，目标 shard 每变一次 mongo
 createdAt: 2026-11-05T04:54:48.618Z
 updatedAt: 2026-11-05T05:04:54.037Z
 tags: ["sharding","bulk-write","hashed-shard-key","mongodb","mongos","spring-data-mongodb"]
+series: { id: mongodb-ops, order: 1 }
 ---
 
 这是 MongoDB 分片集群写入路径系列的第 1/6 篇。

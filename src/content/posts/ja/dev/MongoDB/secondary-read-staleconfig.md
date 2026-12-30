@@ -4,6 +4,7 @@ description: "secondary はルーティングメタデータを自分の primary
 createdAt: 2026-11-05T05:05:41.227Z
 updatedAt: 2026-11-05T05:05:42.543Z
 tags: ["orphan-document","mongodb","sharding","replica-set","read-preference","staleconfig"]
+series: { id: mongodb-ops, order: 6 }
 ---
 
 MongoDB シャードクラスタの書き込み経路シリーズの第6回（最終回）である。

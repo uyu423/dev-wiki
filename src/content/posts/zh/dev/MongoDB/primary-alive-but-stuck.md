@@ -4,6 +4,7 @@ description: "heartbeat 正常而写入停住时，自动 failover、Flow Contro
 createdAt: 2026-11-05T05:03:07.909Z
 updatedAt: 2026-11-05T05:04:54.037Z
 tags: ["flow-control","mongodb","wiredtiger","replica-set","failover","monitoring"]
+series: { id: mongodb-ops, order: 5 }
 ---
 
 这是 MongoDB 分片集群写入路径系列的第 5/6 篇。

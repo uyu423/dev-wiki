@@ -4,6 +4,7 @@ description: "killOp, stepDown y SIGTERM solo marcan el hilo y esperan, así que
 createdAt: 2026-11-05T05:03:55.076Z
 updatedAt: 2026-11-05T05:08:14.052Z
 tags: ["mongodb","replsetstepdown","replica-set","incident-response","runbook","killop"]
+series: { id: mongodb-ops, order: 4 }
 ---
 
 Este es el artículo 4/6 de la serie sobre la ruta de escritura en clústeres fragmentados de MongoDB.

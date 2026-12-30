@@ -4,6 +4,7 @@ description: "secondary는 라우팅 메타데이터를 자기 primary의 쓰기
 createdAt: 2026-11-05T04:59:26.712Z
 updatedAt: 2026-11-05T04:59:28.181Z
 tags: ["mongodb","sharding","replica-set","read-preference","staleconfig","orphan-document"]
+series: { id: mongodb-ops, order: 6 }
 ---
 
 MongoDB 샤드 클러스터 쓰기 경로 시리즈의 6편(마지막 편)이다.

@@ -4,6 +4,7 @@ description: "WiredTiger 创建快照的 pause 循环既不 yield 也没有次�
 createdAt: 2026-11-05T04:59:11.769Z
 updatedAt: 2026-11-05T05:04:54.037Z
 tags: ["troubleshooting","mongodb","wiredtiger","livelock","spinlock","concurrency"]
+series: { id: mongodb-ops, order: 3 }
 ---
 
 这是 MongoDB 分片集群写入路径系列的第 3/6 篇。

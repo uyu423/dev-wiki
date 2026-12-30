@@ -4,6 +4,7 @@ description: "hashed シャードキーでは mongos が shard の切り替わ�
 createdAt: 2026-11-05T04:55:00.989Z
 updatedAt: 2026-11-05T05:05:43.321Z
 tags: ["mongodb","sharding","bulk-write","hashed-shard-key","mongos","spring-data-mongodb"]
+series: { id: mongodb-ops, order: 1 }
 ---
 
 MongoDB シャードクラスタの書き込み経路シリーズの第1/6回である。

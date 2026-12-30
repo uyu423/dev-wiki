@@ -3,7 +3,7 @@ title: "Reintentos acotados con retryWhen de Kotlin Flow"
 description: "Envuelve una llamada suspend con flow, retryWhen, single y Result.fold para garantizar el número de intentos, con diagramas y una prueba."
 createdAt: 2026-09-29T13:59:42.068Z
 updatedAt: 2026-09-29T13:59:43.307Z
-tags: ["flow","kotlin","coroutines","retrywhen","retry","cold-flow"]
+tags: ["flow","kotlin","coroutine","retrywhen","retry","cold-flow"]
 ---
 
 > [!NOTE]

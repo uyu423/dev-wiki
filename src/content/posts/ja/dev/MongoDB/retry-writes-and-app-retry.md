@@ -4,6 +4,7 @@ description: "アプリケーションの再試行と retryWrites は掛け算�
 createdAt: 2026-11-05T04:57:52.433Z
 updatedAt: 2026-11-05T05:05:43.321Z
 tags: ["mongodb","java-driver","spring-kafka","maxtimems","socket-timeout","retryable-writes"]
+series: { id: mongodb-ops, order: 2 }
 ---
 
 MongoDB シャードクラスタの書き込み経路シリーズの第2/6回である。

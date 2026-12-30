@@ -4,6 +4,7 @@ description: "CPU는 100%인데 쓰기가 끝나지 않는 상황이다. yield �
 createdAt: 2026-11-05T04:56:18.693Z
 updatedAt: 2026-11-05T04:59:29.059Z
 tags: ["concurrency","troubleshooting","mongodb","wiredtiger","livelock","spinlock"]
+series: { id: mongodb-ops, order: 3 }
 ---
 
 MongoDB 샤드 클러스터 쓰기 경로 시리즈 3/6편이다.

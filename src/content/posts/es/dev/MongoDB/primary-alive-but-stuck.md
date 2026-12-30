@@ -4,6 +4,7 @@ description: "Failover, Flow Control y Watchdog no detectan un primary con heart
 createdAt: 2026-11-05T05:06:07.895Z
 updatedAt: 2026-11-05T05:08:14.052Z
 tags: ["flow-control","monitoring","mongodb","wiredtiger","replica-set","failover"]
+series: { id: mongodb-ops, order: 5 }
 ---
 
 Este es el artículo 5/6 de la serie sobre la ruta de escritura en clústeres fragmentados de MongoDB.

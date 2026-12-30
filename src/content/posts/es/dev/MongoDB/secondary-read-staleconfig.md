@@ -4,6 +4,7 @@ description: "El secondary recibe los metadatos de enrutamiento vía su primary:
 createdAt: 2026-11-05T05:08:10.612Z
 updatedAt: 2026-11-05T05:08:12.780Z
 tags: ["replica-set","sharding","mongodb","orphan-document","staleconfig","read-preference"]
+series: { id: mongodb-ops, order: 6 }
 ---
 
 Este es el artículo 6 (el último) de la serie sobre la ruta de escritura en clústeres fragmentados de MongoDB.

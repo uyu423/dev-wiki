@@ -4,6 +4,7 @@ description: "应用程序重试与驱动的 retryWrites 相互叠乘，而 sock
 createdAt: 2026-11-05T04:57:23.889Z
 updatedAt: 2026-11-05T05:04:54.037Z
 tags: ["java-driver","retryable-writes","socket-timeout","maxtimems","spring-kafka","mongodb"]
+series: { id: mongodb-ops, order: 2 }
 ---
 
 这是 MongoDB 分片集群写入路径系列的第 2/6 篇。

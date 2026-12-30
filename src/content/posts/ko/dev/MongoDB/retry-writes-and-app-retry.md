@@ -4,6 +4,7 @@ description: "애플리케이션 재시도와 retryWrites는 곱해진다. socke
 createdAt: 2026-11-05T04:55:11.354Z
 updatedAt: 2026-11-05T04:59:29.059Z
 tags: ["spring-kafka","mongodb","retryable-writes","socket-timeout","maxtimems","java-driver"]
+series: { id: mongodb-ops, order: 2 }
 ---
 
 MongoDB 샤드 클러스터 쓰기 경로 시리즈 2/6편이다.

@@ -4,6 +4,7 @@ description: "With a hashed shard key, mongos cuts an ORDERED bulk at every shar
 createdAt: 2026-11-05T04:54:36.116Z
 updatedAt: 2026-11-05T05:04:04.425Z
 tags: ["hashed-shard-key","spring-data-mongodb","mongos","bulk-write","sharding","mongodb"]
+series: { id: mongodb-ops, order: 1 }
 ---
 
 This is part 1/6 of the MongoDB sharded cluster write path series.

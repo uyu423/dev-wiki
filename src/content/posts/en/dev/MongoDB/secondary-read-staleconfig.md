@@ -4,6 +4,7 @@ description: "A secondary gets routing metadata through writes on its own primar
 createdAt: 2026-11-05T05:04:01.737Z
 updatedAt: 2026-11-05T05:04:03.551Z
 tags: ["mongodb","replica-set","read-preference","staleconfig","sharding","orphan-document"]
+series: { id: mongodb-ops, order: 6 }
 ---
 
 This is part 6 (the last part) of the MongoDB sharded cluster write path series.

@@ -4,6 +4,7 @@ description: "killOp、stepDown 和 SIGTERM 都是留下终止标记后等待的
 createdAt: 2026-11-05T05:01:01.833Z
 updatedAt: 2026-11-05T05:04:54.037Z
 tags: ["runbook","mongodb","killop","replsetstepdown","replica-set","incident-response"]
+series: { id: mongodb-ops, order: 4 }
 ---
 
 这是 MongoDB 分片集群写入路径系列的第 4/6 篇。

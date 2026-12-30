@@ -4,6 +4,7 @@ description: "killOp・stepDown・SIGTERM は終了の印を残して待つ協�
 createdAt: 2026-11-05T05:01:45.780Z
 updatedAt: 2026-11-05T05:05:43.321Z
 tags: ["killop","mongodb","runbook","incident-response","replica-set","replsetstepdown"]
+series: { id: mongodb-ops, order: 4 }
 ---
 
 MongoDB シャードクラスタの書き込み経路シリーズの第4/6回である。

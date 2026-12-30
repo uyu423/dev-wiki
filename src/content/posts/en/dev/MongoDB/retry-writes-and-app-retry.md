@@ -4,6 +4,7 @@ description: "Application retries multiply with retryWrites, and socketTimeoutMS
 createdAt: 2026-11-05T04:57:08.982Z
 updatedAt: 2026-11-05T05:04:04.425Z
 tags: ["socket-timeout","mongodb","java-driver","spring-kafka","maxtimems","retryable-writes"]
+series: { id: mongodb-ops, order: 2 }
 ---
 
 This is part 2/6 of the MongoDB sharded cluster write path series.

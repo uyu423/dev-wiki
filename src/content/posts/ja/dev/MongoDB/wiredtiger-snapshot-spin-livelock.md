@@ -4,6 +4,7 @@ description: "WiredTiger のスナップショット作成の pause ループに
 createdAt: 2026-11-05T04:59:46.864Z
 updatedAt: 2026-11-05T05:05:43.321Z
 tags: ["troubleshooting","concurrency","spinlock","livelock","wiredtiger","mongodb"]
+series: { id: mongodb-ops, order: 3 }
 ---
 
 MongoDB シャードクラスタの書き込み経路シリーズの第3/6回である。
