@@ -2,7 +2,7 @@
 title: "Java와 비교한 Kotlin의 특징"
 description: "간결한 구문, null safety, 데이터 클래스, 확장 함수, 타입 추론, 코루틴, Java 상호 운용성을 Java와 비교해 정리했다."
 createdAt: 2022-12-23T04:35:18.925Z
-updatedAt: 2022-12-24T19:22:00.239Z
+updatedAt: 2022-12-27T02:50:58.512Z
 tags: ["kotlin"]
 ---
 
@@ -109,7 +109,7 @@ fun processData(data: List<Int>, processor: (Int) -> Int): List<Int> {
 - Kotlin은 `kotlinx.coroutines` 라이브러리를 통해 동시성을 기본적으로 지원합니다. 코루틴을 사용하면 비동기식 비차단 코드(synchronous, non-blocking code)를 절차지향 스타일로 작성할 수 있으므로 기본 스레드를 차단하지 않고 백그라운드에서 작업을 수행하는 코드를 더 쉽게 작성할 수 있습니다. 다음은 Kotlin에서 코루틴을 사용하는 방법의 예입니다.
 
 ```kt
-suspend fun loadData(): 데이터 {
+suspend fun loadData(): Data {
      // 비동기로 수행할 로직
 }
 ```
