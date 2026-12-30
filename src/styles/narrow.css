@@ -26,7 +26,7 @@
   .post .band{padding-top:4px}
   .post .top{min-height:64px}
   .post .board{display:block}
-  .post .board :is(.c1,.c2){display:none}
+  .post .here{display:none}
   .path{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:18px}
   .path a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:var(--plate);color:var(--on-plate);border-radius:var(--r);font-weight:700;font-size:15px;text-decoration:none}
   .path .icon{width:16px;height:16px}

@@ -16,8 +16,7 @@ import Header from './Header.astro';
 import Icon from './Icon.astro';
 import Pager from './Pager.astro';
 import PostRow from './PostRow.astro';
-import SubCategories from './SubCategories.astro';
-import TopCategories from './TopCategories.astro';
+import Whereabouts from './Whereabouts.astro';
 
 export interface Props {
   lang: Lang;
@@ -43,7 +42,6 @@ const series = post.series ? index.series(lang, post.series.id) : [];
 const part = series.indexOf(post) + 1;
 const description = post.description || cutText(firstText, 155, lang) || post.title;
 const category = place.split('/')[0] || undefined;
-const hasSubs = category !== undefined && index.subfolders(lang, category).length > 0;
 const strings = {
   copy: ui.copy,
   copyOk: ui.copyOk,
@@ -81,16 +79,7 @@ export type PostStrings = typeof strings;
     </Header>
     <div class="wrap">
       <div class="grid board">
-        <nav class="c1 no-print" aria-label={ui.categories}><TopCategories lang={lang} folder={place} /></nav>
-        {
-          hasSubs ? (
-            <nav class="c2 no-print" aria-label={ui.subcategories}>
-              <SubCategories lang={lang} folder={place} />
-            </nav>
-          ) : (
-            <div />
-          )
-        }
+        <Whereabouts lang={lang} folder={place} />
         <header class="c3">
           {
             folder && (

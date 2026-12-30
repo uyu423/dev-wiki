@@ -1,0 +1,53 @@
+---
+import { categoryName } from '../data/categories.ts';
+import type { Lang } from '../i18n/langs.ts';
+import { UI } from '../i18n/ui.ts';
+import { getIndex, href } from '../lib/content.ts';
+import { ancestry } from '../lib/site-index.ts';
+import { categoryPath } from '../lib/urls.ts';
+import Icon from './Icon.astro';
+import SubCategories from './SubCategories.astro';
+import TopCategories from './TopCategories.astro';
+
+export interface Props {
+  lang: Lang;
+  /** Folder of the post, `''` for none */
+  folder: string;
+}
+
+const { lang, folder } = Astro.props;
+const ui = UI[lang];
+const index = await getIndex();
+const steps = folder ? ancestry(folder) : [];
+const hasSubs = steps[0] !== undefined && index.subfolders(lang, steps[0]).length > 0;
+---
+
+{/* Beside the title only the way to this post. All categories are one click away in a
+    panel above the page, so their number never decides where the text begins. */}
+<div class="here no-print">
+  {
+    steps.length > 0 && (
+      <nav class:list={['steps', { single: steps.length === 1 }]} aria-label={ui.path}>
+        {steps.map((f) => (
+          <a href={href(categoryPath(lang, f))}>
+            <span>{categoryName(f)}</span>
+            <Icon name="arrow" />
+          </a>
+        ))}
+      </nav>
+    )
+  }
+  <details class="browse" data-menu>
+    <summary class="tool">{ui.browse}<Icon name="chevron" /></summary>
+    <div class:list={['panel', { solo: !hasSubs }]}>
+      <nav class="c1" aria-label={ui.categories}><TopCategories lang={lang} folder={folder} /></nav>
+      {
+        hasSubs && (
+          <nav class="c2" aria-label={ui.subcategories}>
+            <SubCategories lang={lang} folder={folder} />
+          </nav>
+        )
+      }
+    </div>
+  </details>
+</div>

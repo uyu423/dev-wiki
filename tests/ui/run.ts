@@ -121,6 +121,28 @@ Object.assign(tests, {
       assert.equal(await isOpen(), false);
     }
   },
+  async 'number of categories does not push the text of a post down'(open) {
+    const page = await open(POST);
+    await page.setViewport({ width: 1440, height: 900 });
+    const bottom = () => page.$eval('.band', (b) => b.getBoundingClientRect().bottom);
+    const before = await bottom();
+    // Forty more categories
+    await page.$eval('.panel .c2 ul', (ul) => {
+      for (let i = 0; i < 40; i++) ul.append(ul.firstElementChild!.cloneNode(true));
+    });
+    assert.equal(await bottom(), before);
+    assert.deepEqual(await page.$$eval('.steps a', (a) => a.map((x) => x.textContent.trim())), ['Dev', 'MongoDB']);
+    await page.click('.browse summary');
+    assert.equal(await bottom(), before);
+    const panel = await page.$eval('.panel', (p) => p.getBoundingClientRect().toJSON());
+    assert.ok(panel.left >= 0 && panel.height <= 560, `panel ${JSON.stringify(panel)}`);
+    assert.equal(await page.$eval('.panel .c2 [aria-current=page]', (a) => a.textContent.trim()), 'MongoDB');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.$eval('.browse', (d) => (d as HTMLDetailsElement).open), false);
+    await page.click('.browse summary');
+    await Promise.all([page.waitForNavigation(), page.click('.panel .c1 a[data-cat=tips]')]);
+    assert.ok(page.url().endsWith('/ko/tips'));
+  },
   async 'a post that is a folder shows the posts below it'(open) {
     const page = await open('/ko/dev/Prometheus');
     assert.equal(await page.$eval('h1', (h) => h.textContent), 'Prometheus 정리');
