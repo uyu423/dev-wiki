@@ -2,7 +2,7 @@
 title: "코틀린 코루틴 Deep Dive 11장: 스코프 함수"
 description: "코루틴 빌더와 스코프 함수의 차이를 짚고 coroutineScope, withContext, supervisorScope, withTimeout을 정리했다."
 createdAt: 2024-08-26T11:27:13.623Z
-updatedAt: 2026-02-17T10:13:04.343Z
+updatedAt: 2024-08-26T13:11:17.518Z
 tags: ["study"]
 ---
 

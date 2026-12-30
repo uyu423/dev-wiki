@@ -2,7 +2,7 @@
 title: "JVM 밑바닥까지 02: 메모리 영역과 오버플로"
 description: "PC, 스택, 힙, 메서드 영역 같은 런타임 데이터 영역과 핫스팟에서 객체가 만들어지는 과정을 p.58~92에서 정리했다."
 createdAt: 2025-04-19T16:23:52.959Z
-updatedAt: 2026-02-17T10:13:18.329Z
+updatedAt: 2025-04-26T10:10:42.558Z
 tags: ["study","jvm"]
 series: { id: "digging-deep-into-jvm", order: 2 }
 ---

@@ -2,7 +2,7 @@
 title: "Git rebase로 브랜치의 base 옮기기"
 description: "Main에 쌓인 변경을 feature 브랜치로 가져오는 예제다. 기록이 다시 쓰여 충돌과 추적이 어려워질 수 있어 신중해야 한다."
 createdAt: 2023-02-17T17:43:15.405Z
-updatedAt: 2026-02-17T10:08:32.945Z
+updatedAt: 2023-03-17T06:47:24.564Z
 tags: ["git"]
 ---
 

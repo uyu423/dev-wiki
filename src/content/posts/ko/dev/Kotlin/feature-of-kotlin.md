@@ -2,7 +2,7 @@
 title: "Java와 비교한 Kotlin의 특징"
 description: "간결한 구문, null safety, 데이터 클래스, 확장 함수, 타입 추론, 코루틴, Java 상호 운용성을 Java와 비교해 정리했다."
 createdAt: 2022-12-23T04:35:18.925Z
-updatedAt: 2026-02-17T10:08:50.171Z
+updatedAt: 2022-12-24T19:22:00.239Z
 tags: ["kotlin"]
 ---
 

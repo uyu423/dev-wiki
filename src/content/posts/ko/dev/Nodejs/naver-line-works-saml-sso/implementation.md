@@ -2,7 +2,7 @@
 title: "NAVER WORKS SAML SSO 구현 가이드"
 description: "Developer Console 등록부터 설정 모듈, AuthnRequest 생성, SAML Response 검증, ACS 엔드포인트까지 단계별로 구현한다."
 createdAt: 2026-02-16T13:13:20.516Z
-updatedAt: 2026-02-17T10:14:42.321Z
+updatedAt: 2026-02-16T14:25:24.401Z
 tags: []
 ---
 

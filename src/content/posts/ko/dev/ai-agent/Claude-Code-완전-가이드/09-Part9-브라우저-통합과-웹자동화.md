@@ -2,7 +2,7 @@
 title: "Claude Code 가이드 09: 브라우저 통합과 웹 자동화"
 description: "Chrome 확장과 Playwright MCP로 브라우저를 제어해 버그를 재현하고 E2E 테스트를 돌린다. Gemini CLI를 대안으로 쓰기도 한다."
 createdAt: 2026-02-12T03:44:38.616Z
-updatedAt: 2026-02-17T10:13:46.295Z
+updatedAt: 2026-02-12T03:44:38.616Z
 tags: ["claude-code"]
 series: { id: "claude-code-guide", order: 9 }
 ---

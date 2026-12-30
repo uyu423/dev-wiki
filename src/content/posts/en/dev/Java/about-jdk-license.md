@@ -2,7 +2,7 @@
 title: "Oracle JDK licensing and open source alternatives"
 description: "What the Oracle JDK license restricts in commercial products, and alternatives such as OpenJDK, AdoptOpenJDK, Corretto, GraalVM and Zulu."
 createdAt: 2022-12-27T09:22:16.128Z
-updatedAt: 2026-02-17T10:12:22.314Z
+updatedAt: 2022-12-27T17:42:34.014Z
 tags: ["jdk","java","lisence","english"]
 ---
 

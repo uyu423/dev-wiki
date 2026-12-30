@@ -2,7 +2,7 @@
 title: "tmux 완전 기초: 설치와 화면 분할"
 description: "당장 필요한 기능만 모았다. 화면 분할과 이동, 크기 조절 단축키와 Vim color scheme이 깨질 때의 설정을 담았다."
 createdAt: 2022-11-24T04:41:11.799Z
-updatedAt: 2026-02-17T10:09:38.261Z
+updatedAt: 2022-11-24T08:43:45.011Z
 tags: ["terminal","tmux"]
 ---
 

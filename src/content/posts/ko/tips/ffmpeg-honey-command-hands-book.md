@@ -2,7 +2,7 @@
 title: "자주 쓰는 ffmpeg 명령어 모음"
 description: "4K 업스케일링, mp3 추출, 정지 이미지 영상, NVIDIA 가속, 반복, 자르기, 회전 등 내가 자주 쓰는 명령어와 옵션 설명이다."
 createdAt: 2023-07-07T08:37:55.719Z
-updatedAt: 2026-02-17T10:11:28.324Z
+updatedAt: 2024-08-25T11:43:34.005Z
 tags: ["ffmpeg","tips"]
 ---
 

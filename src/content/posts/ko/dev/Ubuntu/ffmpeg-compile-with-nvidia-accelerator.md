@@ -2,7 +2,7 @@
 title: "WSL2 Ubuntu에서 Nvidia 가속 ffmpeg 컴파일하기"
 description: "apt의 ffmpeg는 CPU를 쓴다. 드라이버와 cuda, nv-codec-headers를 설치하고 버전을 맞춰 GPU 가속으로 빌드한 과정이다."
 createdAt: 2023-02-19T11:04:04.971Z
-updatedAt: 2026-02-17T10:09:52.277Z
+updatedAt: 2023-12-10T20:58:05.588Z
 tags: ["nvidia","cuda","ffmpeg"]
 ---
 

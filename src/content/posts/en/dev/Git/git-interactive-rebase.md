@@ -2,7 +2,7 @@
 title: "Git interactive rebase: cleaning up commits"
 description: "Use pick, edit, squash and fixup to edit, drop, combine or reorder commits and keep the history of a feature branch clean."
 createdAt: 2023-02-17T17:19:33.517Z
-updatedAt: 2026-02-17T10:12:14.265Z
+updatedAt: 2023-02-17T17:47:20.564Z
 tags: ["git"]
 ---
 

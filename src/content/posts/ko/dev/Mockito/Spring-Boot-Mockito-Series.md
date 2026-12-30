@@ -2,7 +2,7 @@
 title: "Spring Boot + Mockito 핸드북"
 description: "소개와 기본 개념, 환경 설정부터 Argument Matchers, 외부 서비스 mocking, BDD 스타일, 자주 만나는 문제까지 11편의 목차다."
 createdAt: 2023-09-15T10:15:21.438Z
-updatedAt: 2026-02-17T10:09:00.060Z
+updatedAt: 2023-10-06T07:18:39.116Z
 tags: ["java","springboot","mockito","test"]
 ---
 

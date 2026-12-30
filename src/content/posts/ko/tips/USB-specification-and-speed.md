@@ -2,7 +2,7 @@
 title: "USB 1.0부터 USB4까지 규격과 전송 속도"
 description: "헷갈리는 USB 버전 이름마다 최대 전송 속도를 40Gbps의 USB4부터 거꾸로 요약하고 각 규격의 특징을 적었다."
 createdAt: 2023-01-27T09:33:34.503Z
-updatedAt: 2026-02-17T10:11:26.288Z
+updatedAt: 2023-01-31T07:28:39.327Z
 tags: ["usb","tips"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Claude Code Guide 05: Git and GitHub workflows"
 description: "Automating commit messages and draft PRs, working in parallel with git worktree, reviewing PRs in conversation and auditing approved commands."
 createdAt: 2026-02-17T10:17:41.107Z
-updatedAt: 2026-02-17T10:17:42.229Z
+updatedAt: 2026-02-17T10:17:41.107Z
 tags: ["git","claude-code","github"]
 series: { id: "claude-code-guide", order: 5 }
 ---

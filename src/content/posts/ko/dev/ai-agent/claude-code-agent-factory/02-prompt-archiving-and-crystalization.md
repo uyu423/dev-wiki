@@ -2,7 +2,7 @@
 title: "에이전트 공장 02: 프롬프트 아카이빙과 압축"
 description: "프롬프트를 대화가 아닌 파일로 쌓고 범용화하고 압축해서 서브 에이전트나 스킬로 승격시키는 루틴을 정리했다."
 createdAt: 2026-02-16T21:02:26.925Z
-updatedAt: 2026-02-17T10:15:14.292Z
+updatedAt: 2026-02-17T10:01:01.962Z
 tags: []
 series: { id: "claude-code-agent-factory", order: 2 }
 ---

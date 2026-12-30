@@ -2,7 +2,7 @@
 title: "Atom 에디터에 쓸 만한 테마"
 description: "파일 타입 아이콘과 Nord, Material, Dracula 계열의 UI/Syntax 테마를 짧은 인상과 함께 정리했다."
 createdAt: 2022-11-24T04:40:24.359Z
-updatedAt: 2026-02-17T10:08:07.411Z
+updatedAt: 2022-11-24T08:07:09.367Z
 tags: ["atom"]
 ---
 

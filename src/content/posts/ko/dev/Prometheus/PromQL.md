@@ -2,7 +2,7 @@
 title: "PromQL 기본 문법"
 description: "메트릭 이름, 레이블, 함수, 범위 선택으로 Prometheus 데이터를 골라 집계하는 방법을 샘플과 복잡한 예제로 설명한다."
 createdAt: 2022-12-26T11:04:42.161Z
-updatedAt: 2026-02-17T10:09:18.267Z
+updatedAt: 2022-12-26T11:07:07.839Z
 tags: ["prometheus","promql"]
 ---
 

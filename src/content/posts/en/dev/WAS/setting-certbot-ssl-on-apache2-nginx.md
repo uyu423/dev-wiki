@@ -2,7 +2,7 @@
 title: "Setting up SSL with certbot on Apache2 and nginx"
 description: "Install certbot on Ubuntu, prepare the virtual host configuration, turn on HTTPS and test automatic certificate renewal."
 createdAt: 2022-12-24T19:52:40.683Z
-updatedAt: 2026-02-17T10:12:46.301Z
+updatedAt: 2022-12-24T19:59:00.000Z
 tags: ["ssl","english","certbot","nginx","apache"]
 ---
 

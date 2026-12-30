@@ -2,7 +2,7 @@
 title: "Git 저장소 여러 개를 하나로 합치기"
 description: "일일 커밋을 해보려고 흩어진 저장소 4개를 커밋 로그를 최대한 살리며 fetch와 cherry-pick으로 합친 과정이다."
 createdAt: 2022-11-24T08:58:12.567Z
-updatedAt: 2026-02-17T10:08:24.455Z
+updatedAt: 2022-11-24T09:00:18.978Z
 tags: ["git"]
 ---
 

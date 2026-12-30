@@ -2,7 +2,7 @@
 title: "Shotcut audio filter settings for a live rock show"
 description: "Personal values for a rock gig recorded with a single microphone: noise gate, pass filters, 15-band EQ, normalize, compressor and limiter."
 createdAt: 2024-07-23T20:57:49.506Z
-updatedAt: 2026-02-17T10:08:00.301Z
+updatedAt: 2024-07-23T20:57:49.506Z
 tags: ["shotcut"]
 ---
 

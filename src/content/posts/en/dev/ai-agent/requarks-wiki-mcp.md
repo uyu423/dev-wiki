@@ -2,7 +2,7 @@
 title: "requarks-wiki-mcp — Wiki.js MCP Server"
 description: "An MCP server that lets AI agents use a Wiki.js instance as a knowledge base, with 19 read tools, 10 write tools and layered write safety."
 createdAt: 2026-02-16T13:42:18.794Z
-updatedAt: 2026-02-17T10:14:50.322Z
+updatedAt: 2026-02-16T14:07:48.087Z
 tags: ["wikijs","ai-agent","mcp","knowledge-base","graphql","typescript","claude-code"]
 ---
 

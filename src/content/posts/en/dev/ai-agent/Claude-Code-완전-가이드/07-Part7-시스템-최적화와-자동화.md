@@ -2,7 +2,7 @@
 title: "Claude Code Guide 07: Optimization and automation"
 description: "Slimming the system prompt, backing off during long jobs, running commands and agents in the background and using headless mode in CI/CD."
 createdAt: 2026-02-17T10:18:43.351Z
-updatedAt: 2026-02-17T10:18:44.494Z
+updatedAt: 2026-02-17T10:18:43.351Z
 tags: ["claude-code","automation"]
 series: { id: "claude-code-guide", order: 7 }
 ---

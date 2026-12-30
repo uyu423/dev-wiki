@@ -2,7 +2,7 @@
 title: "Claude Agent 가이드 1: 설계 철학과 아키텍처"
 description: "단순성, 투명성, 문서화라는 Anthropic의 원칙과 Agent와 Workflow의 차이, 기본 루프와 Augmented LLM 패턴을 설명한다."
 createdAt: 2026-02-13T13:30:39.634Z
-updatedAt: 2026-02-17T10:14:18.344Z
+updatedAt: 2026-02-13T13:30:39.634Z
 tags: ["transparency","simplicity","design-philosophy","anthropic","workflow","ai-agent","architecture"]
 series: { id: "claude-agent-guide", order: 1 }
 ---

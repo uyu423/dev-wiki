@@ -2,7 +2,7 @@
 title: "Oh My ClaudeCode 온라인 활용 팁 모음"
 description: "공식 문서, GitHub, 블로그, 커뮤니티에 공개된 OMC 활용 사례를 어떤 방식을 썼고 무슨 효과를 말하는지와 출처 중심으로 모았다."
 createdAt: 2026-02-17T18:58:47.260Z
-updatedAt: 2026-02-17T19:02:15.993Z
+updatedAt: 2026-02-17T19:02:14.787Z
 tags: ["productivity","omc","tips","mcp","claude-code","oh-my-claudecode","multi-agent","workflow","agent-teams","case-study"]
 ---
 

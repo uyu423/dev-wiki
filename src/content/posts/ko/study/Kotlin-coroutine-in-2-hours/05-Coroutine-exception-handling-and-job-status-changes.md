@@ -2,7 +2,7 @@
 title: "코틀린 코루틴 05: 예외 처리와 Job 상태 변화"
 description: "루트 코루틴에서 launch와 async의 예외가 어떻게 다르게 터지는지, 부모에게 전파하지 않는 방법과 처리 방법을 다룬다."
 createdAt: 2024-07-21T17:13:28.902Z
-updatedAt: 2026-02-17T10:10:38.307Z
+updatedAt: 2024-07-30T09:44:41.773Z
 tags: ["study","kotlin","coroutine"]
 series: { id: "kotlin-coroutine-in-2-hours", order: 5 }
 ---

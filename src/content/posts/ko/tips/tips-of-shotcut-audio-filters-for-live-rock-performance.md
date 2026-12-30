@@ -2,7 +2,7 @@
 title: "Shotcut 라이브 록 공연 오디오 필터 설정값"
 description: "마이크 하나로 녹음한 록 공연에 Noise Gate, EQ, Normalize, Compressor, Limiter를 어떤 값으로 거는지 적은 개인 설정이다."
 createdAt: 2024-03-24T13:45:15.839Z
-updatedAt: 2026-02-17T10:11:30.298Z
+updatedAt: 2024-03-24T16:53:05.740Z
 tags: ["shotcut"]
 ---
 

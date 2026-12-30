@@ -2,7 +2,7 @@
 title: "코루틴 취소 예외와 RestControllerAdvice"
 description: "에러 로그 하나에서 시작해 runCatching이 취소 예외를 삼키는 문제와 RestControllerAdvice가 동작하지 않는 경우를 확인한 기록이다."
 createdAt: 2025-07-15T17:31:26.890Z
-updatedAt: 2026-02-17T10:13:22.313Z
+updatedAt: 2025-07-15T18:38:55.995Z
 tags: ["coroutine","kotlin"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Spring Boot Mockito 03: 환경 설정"
 description: "Maven과 Gradle에 의존성을 추가하고, Spring Boot 테스트 환경과 테스트 슬라이스, MockitoSettings를 설정하는 방법이다."
 createdAt: 2023-09-15T09:04:12.357Z
-updatedAt: 2026-02-17T10:11:50.296Z
+updatedAt: 2023-09-22T05:47:34.619Z
 tags: []
 series: { id: "spring-boot-mockito-series", order: 3 }
 ---

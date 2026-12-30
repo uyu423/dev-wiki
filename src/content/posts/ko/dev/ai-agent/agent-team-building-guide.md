@@ -2,7 +2,7 @@
 title: "Claude Agent Team 설계와 운영 가이드"
 description: "팀 크기 결정, 역할 정의와 분배, 실전 시나리오, Coordination과 병목 해결까지 여러 Agent를 팀으로 묶는 방법을 다룬다."
 createdAt: 2026-02-13T14:15:02.675Z
-updatedAt: 2026-02-17T10:14:28.445Z
+updatedAt: 2026-02-13T14:15:02.675Z
 tags: ["agent-team","system-prompt","best-practices","multi-agent","ai-agent","role-definition","coordination","team-building"]
 ---
 

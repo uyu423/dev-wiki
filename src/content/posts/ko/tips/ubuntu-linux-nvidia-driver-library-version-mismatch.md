@@ -2,7 +2,7 @@
 title: "Ubuntu의 NVIDIA driver/library mismatch 해결"
 description: "드라이버 자동 업데이트 뒤 로드된 버전과 설치된 버전이 어긋나면 생긴다. 대부분 커널 모듈을 다시 올리면 해결된다."
 createdAt: 2026-01-27T08:07:48.474Z
-updatedAt: 2026-02-17T10:13:24.244Z
+updatedAt: 2026-01-27T08:07:48.474Z
 tags: []
 ---
 

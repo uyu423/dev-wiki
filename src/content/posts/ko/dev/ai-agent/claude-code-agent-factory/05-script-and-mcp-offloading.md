@@ -2,7 +2,7 @@
 title: "에이전트 공장 05: 스크립트와 MCP 오프로딩"
 description: "스크린샷과 큰 JSON을 대화에 쌓지 않고 스크립트와 MCP 결과물로 남겨 컨텍스트를 아끼는 방법을 Monet 파이프라인으로 해부한다."
 createdAt: 2026-02-16T21:04:05.862Z
-updatedAt: 2026-02-17T10:15:18.280Z
+updatedAt: 2026-02-16T21:40:16.946Z
 tags: ["claude-code","context-engineering","workflow","automation","mcp"]
 series: { id: "claude-code-agent-factory", order: 5 }
 ---

@@ -2,7 +2,7 @@
 title: "Spring Boot Mockito 05: @MockBean과 계층별 테스트"
 description: "@MockBean으로 Spring 컨텍스트의 빈을 Mock으로 바꾸고 JUnit과 결합해 Service, Repository 계층을 테스트하는 방법이다."
 createdAt: 2023-09-15T09:24:48.136Z
-updatedAt: 2026-02-17T10:11:54.314Z
+updatedAt: 2023-09-15T09:37:15.611Z
 tags: []
 series: { id: "spring-boot-mockito-series", order: 5 }
 ---

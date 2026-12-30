@@ -2,7 +2,7 @@
 title: "Git rebase: moving a branch onto a new base"
 description: "How to bring changes from main into a feature branch by rewriting its history, and why conflicts and harder debugging call for care."
 createdAt: 2023-02-17T17:17:02.867Z
-updatedAt: 2026-02-17T10:12:16.271Z
+updatedAt: 2023-02-17T17:28:07.562Z
 tags: ["git"]
 ---
 

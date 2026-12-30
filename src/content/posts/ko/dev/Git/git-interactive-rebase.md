@@ -2,7 +2,7 @@
 title: "Git interactive rebase로 커밋 정리하기"
 description: "pick, edit, squash, fixup으로 커밋을 고르고 지우고 합치고 순서를 바꿔 브랜치 기록을 정돈하는 방법이다."
 createdAt: 2023-02-17T17:46:58.716Z
-updatedAt: 2026-02-17T10:08:31.518Z
+updatedAt: 2023-02-17T17:46:58.716Z
 tags: ["git"]
 ---
 

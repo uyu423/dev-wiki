@@ -2,7 +2,7 @@
 title: "Claude Code Guide 06: MCP, hooks and agents"
 description: "Connecting outside services through MCP, enforcing rules with hooks, and using skills, subagents and plugins to extend Claude Code."
 createdAt: 2026-02-17T10:17:41.427Z
-updatedAt: 2026-02-17T10:17:42.607Z
+updatedAt: 2026-02-17T10:17:41.427Z
 tags: ["hooks","claude-code","skills","mcp","agents"]
 series: { id: "claude-code-guide", order: 6 }
 ---

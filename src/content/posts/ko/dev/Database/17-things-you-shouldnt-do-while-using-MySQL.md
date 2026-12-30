@@ -2,7 +2,7 @@
 title: "MySQL 쓸 때 하지 말아야 할 것 17가지"
 description: "EXPLAIN 안 써보기, 잘못된 데이터 타입, 인덱스 컬럼에 함수 쓰기처럼 성능을 깎는 습관을 모았다."
 createdAt: 2022-11-24T04:40:40.743Z
-updatedAt: 2026-02-17T10:08:13.101Z
+updatedAt: 2022-11-24T08:15:08.475Z
 tags: ["mysql","mariadb","database"]
 ---
 

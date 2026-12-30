@@ -2,7 +2,7 @@
 title: "개인 홈 서버의 내부 서비스 구성 방안"
 description: "10년 쓴 홈 서버를 놓아주고 새 서버를 맞추며 Cloudflare DNS, 호스트, Docker 컨테이너를 어떻게 구성할지 고민한 노트다."
 createdAt: 2024-07-19T16:57:45.261Z
-updatedAt: 2026-02-17T10:11:20.319Z
+updatedAt: 2024-07-19T18:40:51.873Z
 tags: ["notes"]
 ---
 

@@ -2,7 +2,7 @@
 title: "안정적인 AWS Serverless 서비스하기 (세미나 요약)"
 description: "경주 지진 때의 사이트 다운 사례부터 FaaS와 Lambda의 위험, 클라우드 3사의 SLA 수준까지 세미나 내용을 옮겨 적었다."
 createdAt: 2022-11-24T04:40:14.227Z
-updatedAt: 2026-02-17T10:09:26.289Z
+updatedAt: 2022-11-24T08:11:30.843Z
 tags: ["aws","serverless","seminar"]
 ---
 

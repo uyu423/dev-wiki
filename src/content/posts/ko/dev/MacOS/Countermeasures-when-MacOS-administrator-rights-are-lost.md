@@ -2,7 +2,7 @@
 title: "macOS 관리자 권한을 잃었을 때 복구하기"
 description: "맥북 사용자 이름을 바꾸다 관리자 권한이 날아갔다. root 비밀번호도 없어서 부팅 때 cmd + s로 들어가 권한을 되찾았다."
 createdAt: 2022-11-24T04:40:32.309Z
-updatedAt: 2026-02-17T10:08:51.568Z
+updatedAt: 2022-11-24T08:12:36.396Z
 tags: ["macos"]
 ---
 

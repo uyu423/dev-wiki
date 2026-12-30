@@ -2,7 +2,7 @@
 title: "Switching the Realtek RTL8125 driver to r8125 on Ubuntu"
 description: "Replace the default r8169 driver on Ubuntu 24.04 with the r8125 one that matches the 2.5GbE controller, using apt or a manual build."
 createdAt: 2024-07-26T09:51:18.063Z
-updatedAt: 2026-02-17T10:12:52.306Z
+updatedAt: 2024-07-26T09:51:18.063Z
 tags: ["ubuntu"]
 ---
 

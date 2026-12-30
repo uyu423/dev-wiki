@@ -2,7 +2,7 @@
 title: "Adding a temporary sitemap.xml to Wiki.js 2.x"
 description: "A stopgap until Wiki.js supports sitemaps: a sitemap-generator script, run by crontab, writes the file into the assets directory."
 createdAt: 2022-12-24T21:09:21.809Z
-updatedAt: 2026-02-17T10:12:48.276Z
+updatedAt: 2022-12-24T21:18:10.476Z
 tags: ["sitemap","english","wikijs","cron"]
 ---
 

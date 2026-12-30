@@ -2,7 +2,7 @@
 title: "Prometheus의 특징과 메트릭 수집"
 description: "pull 모델로 exporter의 메트릭을 긁어 시계열 DB에 저장하는 방식과 확장성, 유연성, 통합 같은 장점을 정리했다."
 createdAt: 2022-12-26T07:30:09.774Z
-updatedAt: 2026-02-17T10:11:18.307Z
+updatedAt: 2023-01-12T06:02:23.887Z
 tags: ["prometheus"]
 ---
 

@@ -2,7 +2,7 @@
 title: "NGINX Rate Limiting (번역)"
 description: "limit_req의 key, zone, rate부터 burst, nodelay, 2단계 rate limiting, 로깅까지 NGINX 원문을 번역하고 주석을 달았다."
 createdAt: 2023-10-17T08:56:03.676Z
-updatedAt: 2026-02-17T10:10:08.323Z
+updatedAt: 2024-07-22T01:14:24.046Z
 tags: ["nginx"]
 ---
 

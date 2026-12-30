@@ -2,7 +2,7 @@
 title: "VS Code 초기 설정과 추천 확장"
 description: "Atom에서 갈아타며 설치한 확장이다. 행마다 blame을 보여 주는 GitLens와 Markdown 미리보기, 테마 등을 적었다."
 createdAt: 2022-11-24T04:41:28.192Z
-updatedAt: 2026-02-17T10:09:58.303Z
+updatedAt: 2022-11-24T04:41:28.192Z
 tags: ["vscode"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Vim에 Node.js 개발 환경 구축하기"
 description: "template literal 하이라이팅이 깨져서 Vundle로 vim-javascript, vim-jsx, vim-es6 플러그인을 설치하고 설정했다."
 createdAt: 2022-11-24T04:41:24.063Z
-updatedAt: 2026-02-17T10:09:54.288Z
+updatedAt: 2022-11-24T08:50:52.677Z
 tags: ["nodejs","vim"]
 ---
 

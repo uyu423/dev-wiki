@@ -2,7 +2,7 @@
 title: "Dell 노트북 Ubuntu에 Dell apt 저장소 추가하기"
 description: "XPS 13 9350에 Ubuntu 18.04를 쓰다가 찾은 Dell Archive 저장소를 등록하고, NO_PUBKEY 에러를 gpg 키로 해결한다."
 createdAt: 2022-11-24T04:41:15.794Z
-updatedAt: 2026-02-17T10:09:44.280Z
+updatedAt: 2022-11-24T08:44:56.432Z
 tags: ["ubuntu","dell"]
 ---
 

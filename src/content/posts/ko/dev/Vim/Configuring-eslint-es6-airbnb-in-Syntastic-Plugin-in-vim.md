@@ -2,7 +2,7 @@
 title: "Vim Syntastic에 eslint Airbnb 설정하기"
 description: "npm 패키지를 설치하고 .eslintrc를 전역이나 프로젝트에 두고 .vimrc에 연결한다. 안 되면 :SyntasticInfo로 확인한다."
 createdAt: 2022-11-24T04:41:26.177Z
-updatedAt: 2026-02-17T10:09:56.505Z
+updatedAt: 2022-11-24T08:51:17.316Z
 tags: ["eslint","nodejs","vim"]
 ---
 

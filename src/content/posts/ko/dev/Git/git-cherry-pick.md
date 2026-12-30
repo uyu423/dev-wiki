@@ -2,7 +2,7 @@
 title: "Git cherry-pick으로 특정 커밋만 가져오기"
 description: "브랜치 전체를 병합하지 않고 필요한 커밋만 적용하는 방법이다. 핫픽스 예시와 커밋 간 의존성 주의점을 담았다."
 createdAt: 2023-02-17T17:49:59.326Z
-updatedAt: 2026-02-17T10:08:30.113Z
+updatedAt: 2023-02-17T17:49:59.326Z
 tags: ["git"]
 ---
 

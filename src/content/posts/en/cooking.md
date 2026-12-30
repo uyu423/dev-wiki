@@ -2,7 +2,7 @@
 title: "Home cooking recipes"
 description: "Yowu's secret recipes after more than ten years of living alone, gathered in one list: noodles, steak notes and whatever else gets cooked at home."
 createdAt: 2024-07-23T20:57:13.056Z
-updatedAt: 2026-02-17T10:07:58.858Z
+updatedAt: 2024-07-23T20:57:13.056Z
 tags: []
 ---
 

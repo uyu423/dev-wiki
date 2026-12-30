@@ -2,7 +2,7 @@
 title: "에이전트 공장 08: 비용과 품질 가드레일"
 description: "대규모 에이전트 운영은 가드레일 싸움이다. 모델 선택, 컨텍스트 정리, 최소 권한, Hook, 검증 커맨드로 시스템을 안정화한다."
 createdAt: 2026-02-16T21:05:54.947Z
-updatedAt: 2026-02-17T10:15:26.289Z
+updatedAt: 2026-02-17T10:01:02.447Z
 tags: []
 series: { id: "claude-code-agent-factory", order: 8 }
 ---

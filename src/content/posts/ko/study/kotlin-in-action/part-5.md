@@ -2,7 +2,7 @@
 title: "코틀린 인 액션 5장: 람다로 프로그래밍"
 description: "람다 식과 멤버 참조, 컬렉션 함수형 API, 시퀀스의 지연 연산, 수신 객체 지정 람다까지 책 5장을 요약한 개인 노트다."
 createdAt: 2022-11-23T23:27:11.789Z
-updatedAt: 2026-02-17T10:10:54.377Z
+updatedAt: 2022-12-23T05:45:39.661Z
 tags: []
 series: { id: "kotlin-in-action", order: 5 }
 ---

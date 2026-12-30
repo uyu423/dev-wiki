@@ -2,7 +2,7 @@
 title: "Kotlin runBlocking과 coroutineScope의 차이"
 description: "runBlocking은 호출한 스레드를 멈춰 세우고 coroutineScope는 suspend할 뿐이다. 예제로 각각의 쓰임새를 비교한다."
 createdAt: 2024-07-19T09:20:04.459Z
-updatedAt: 2026-02-17T10:11:38.293Z
+updatedAt: 2024-07-19T09:20:33.981Z
 tags: ["kotlin","coroutine"]
 ---
 

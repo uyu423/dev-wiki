@@ -2,7 +2,7 @@
 title: "@RequestParam으로 LocalDateTime 받기"
 description: "Query string은 String이라 그냥 받으면 ConversionFailedException이 난다. API와 Caller의 DateTimeFormat을 맞춰 해결한다."
 createdAt: 2022-12-13T15:42:42.513Z
-updatedAt: 2026-02-17T10:11:36.260Z
+updatedAt: 2022-12-24T19:40:51.122Z
 tags: []
 ---
 

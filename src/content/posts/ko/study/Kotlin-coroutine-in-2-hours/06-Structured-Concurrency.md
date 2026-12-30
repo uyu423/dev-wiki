@@ -2,7 +2,7 @@
 title: "코틀린 코루틴 06: Structured Concurrency"
 description: "자식 코루틴에서 예외가 나면 부모로 전파되고 다른 자식도 취소된다. COMPLETING과 COMPLETED가 나뉜 이유도 설명한다."
 createdAt: 2024-07-22T02:27:37.227Z
-updatedAt: 2026-02-17T10:10:40.290Z
+updatedAt: 2024-07-30T09:45:24.928Z
 tags: ["study","coroutine","kotlin"]
 series: { id: "kotlin-coroutine-in-2-hours", order: 6 }
 ---

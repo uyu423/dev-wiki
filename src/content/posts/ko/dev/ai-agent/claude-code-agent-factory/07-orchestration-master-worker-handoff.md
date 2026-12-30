@@ -2,7 +2,7 @@
 title: "에이전트 공장 07: 마스터-워커 오케스트레이션"
 description: "100개 에이전트는 호출이 아니라 조율의 문제다. 마스터-워커 구조, 단계형 DAG, HANDOFF 문서로 컨텍스트를 넘기는 법을 다룬다."
 createdAt: 2026-02-16T21:05:23.335Z
-updatedAt: 2026-02-17T10:15:24.300Z
+updatedAt: 2026-02-16T21:41:44.024Z
 tags: []
 series: { id: "claude-code-agent-factory", order: 7 }
 ---

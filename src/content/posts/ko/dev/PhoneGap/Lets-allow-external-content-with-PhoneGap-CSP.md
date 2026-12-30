@@ -2,7 +2,7 @@
 title: "PhoneGap CSP 메타 태그로 외부 리소스 허용하기"
 description: "React 앱을 PhoneGap으로 옮기니 CDN 이미지가 하나도 안 떴다. Content-Security-Policy 메타 태그에서 URL을 허용해 해결한다."
 createdAt: 2022-11-24T04:40:55.137Z
-updatedAt: 2026-02-17T10:09:14.293Z
+updatedAt: 2022-11-24T08:30:21.749Z
 tags: []
 ---
 
