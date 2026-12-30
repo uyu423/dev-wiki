@@ -2,7 +2,7 @@
 title: "Git rebase: moving a branch onto a new base"
 description: "How to bring changes from main into a feature branch by rewriting its history, and why conflicts and harder debugging call for care."
 createdAt: 2023-02-17T17:17:02.867Z
-updatedAt: 2023-02-17T17:28:07.562Z
+updatedAt: 2026-12-30T18:29:43.416Z
 tags: ["git"]
 ---
 
@@ -35,6 +35,29 @@ git rebase main
 ```
 
 This will move the feature branch to the head of the main branch and re-write the branch history. Any changes you made on the feature branch will be applied on top of the changes in the main branch.
+
+```mermaid
+graph BT
+
+M1[Main: A - B]
+F1[Feature: C - D]
+M2[Master: A - B - E]
+F2[Main: A - B - E - C' - D']
+
+Rebase["Run rebase"]
+
+M1-->|git checkout feature|F1
+F1-->|git rebase master|Rebase
+Rebase-->F2
+M1-->|Add new commit E| M2
+M2-->|git checkout feature|F2
+
+style M1 fill:#f9d0c4
+style F1 fill:#f9d0c4
+style M2 fill:#f9d0c4
+style F2 fill:#f9d0c4
+style Rebase fill:#82c91e
+```
 
 If the rebase is successful, you can merge the feature branch back into the main branch. However, if there are conflicts during the rebase, you will need to resolve them before merging.
 
