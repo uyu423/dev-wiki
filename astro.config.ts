@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { defineConfig } from 'astro/config';
+import { devHomeAddress } from './scripts/dev-home.ts';
 import { siteConfig } from './site.config.ts';
 import { wikiMarkdown } from './src/markdown/processor.ts';
 
@@ -24,6 +25,7 @@ export default defineConfig({
     }),
   },
   vite: {
+    plugins: [devHomeAddress(siteConfig.base)],
     build: {
       // Keep the CSS as written: prefixes such as -webkit-mask and -webkit-box are still needed.
       cssTarget: 'esnext',
