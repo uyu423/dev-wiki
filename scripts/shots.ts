@@ -9,6 +9,8 @@ import { serve } from './serve.ts';
 const args = process.argv.slice(2);
 const option = (name: string) => args.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
 const out = option('to') ?? 'tmp/shots';
+/** `--search=<query>` shows the search dialog with this query, `--search=` the empty dialog. */
+const query = option('search');
 const chosen = args.filter((arg) => !arg.startsWith('--'));
 const pages = chosen.length
   ? chosen.map((arg) => arg.split('=') as [string, string])
@@ -36,6 +38,14 @@ await Promise.all(
         await page.goto(server.url + address, { waitUntil: 'networkidle0' });
         if (await page.$('.mermaid-fig')) await page.waitForSelector('.mermaid-fig svg', { timeout: 10_000 });
         const file = path.join(out, `${name}-${width}-${theme}`);
+        if (query !== undefined) {
+          await page.keyboard.press('/');
+          await page.type('#_search input', query);
+          await page.waitForNetworkIdle();
+          if (query) await page.waitForSelector('#_search .s-status:not(:empty)');
+          await page.screenshot({ path: `${file}.png` as `${string}.png` });
+          continue;
+        }
         await page.screenshot({ path: `${file}.png` as `${string}.png` });
         await page.screenshot({ path: `${file}-full.png` as `${string}.png`, fullPage: true });
       }
@@ -45,4 +55,4 @@ await Promise.all(
 );
 await browser.close();
 server.close();
-console.log(`${pages.length * 8} screenshots in ${out}`);
+console.log(`${pages.length * (query === undefined ? 8 : 4)} screenshots in ${out}`);
