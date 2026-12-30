@@ -24,6 +24,8 @@ jobs:
           build-cmd: pnpm run verify
         env:
           SITE_URL: ${{ vars.SITE_URL }}
+      # The build for the real domain, also while SITE_URL still points to the preview
+      - run: pnpm test:production
       - run: pnpm test:ui
         env:
           # Part of the runner image
