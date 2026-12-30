@@ -114,7 +114,7 @@ Object.assign(tests, {
       assert.equal(await isOpen(), false);
       assert.equal(await page.evaluate(() => document.activeElement?.tagName), 'SUMMARY');
       await page.click('.langs summary');
-      await page.click('h1');
+      await page.mouse.click(4, 600); // the menu may cover the title on a phone
       assert.equal(await isOpen(), false);
       await page.click('.langs summary');
       await page.focus('[data-theme-toggle]');
