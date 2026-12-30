@@ -15,20 +15,27 @@ export function preparePosts(): void {
     const text = `---\ntitle: "채움 글 ${i}"\ndescription: ""\ncreatedAt: ${date}\nupdatedAt: ${date}\ntags: []\n---\n\n본문 ${i}\n`;
     fs.writeFileSync(path.join(POSTS, `ko/notes/filler-${i}.md`), text);
   }
+  const link = '---\ntitle: "링크하는 글"\ndescription: ""\ncreatedAt: 2017-01-01T00:00:00.000Z\nupdatedAt: 2017-01-01T00:00:00.000Z\ntags: []\n---\n\n[USB](/ko/tips/USB-specification-and-speed)\n';
+  fs.writeFileSync(path.join(POSTS, 'ko/notes/linking.md'), link);
 }
 
-export function build(name: string, siteUrl: string): Promise<string> {
-  const outDir = path.join(TMP, name);
-  const child = spawn('node_modules/.bin/astro', ['build', '--force'], {
-    env: { ...process.env, SITE_URL: siteUrl, POSTS_DIR: POSTS, OUT_DIR: outDir, CACHE_DIR: path.join(TMP, `${name}-cache`) },
-    stdio: ['ignore', 'pipe', 'pipe'],
-  });
+function run(command: string, args: string[], env: NodeJS.ProcessEnv): Promise<void> {
+  const child = spawn(command, args, { env: { ...process.env, ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = '';
   child.stdout.on('data', (data) => (log += data));
   child.stderr.on('data', (data) => (log += data));
   return new Promise((resolve, reject) => {
-    child.on('close', (code) => (code === 0 ? resolve(outDir) : reject(new Error(`build ${name} failed\n${log.slice(-3000)}`))));
+    child.on('close', (code) => (code === 0 ? resolve() : reject(new Error(`${args.join(' ')} failed\n${log.slice(-3000)}`))));
   });
+}
+
+/** The same steps as `pnpm build` */
+export async function build(name: string, siteUrl: string): Promise<string> {
+  const outDir = path.join(TMP, name);
+  const env = { SITE_URL: siteUrl, POSTS_DIR: POSTS, OUT_DIR: outDir, CACHE_DIR: path.join(TMP, `${name}-cache`) };
+  await run('node_modules/.bin/astro', ['build', '--force'], env);
+  await run('node', ['scripts/search-index.ts'], env);
+  return outDir;
 }
 
 export const htmlFiles = (dir: string): string[] =>

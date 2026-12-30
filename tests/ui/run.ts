@@ -8,6 +8,7 @@ import puppeteer, { type Browser, type Page } from 'puppeteer-core';
 import { resolveFile, serve } from '../../scripts/serve.ts';
 import { audit } from './audit.ts';
 import { build, htmlFiles, preparePosts } from './build.ts';
+import { searchTests } from './search.ts';
 
 const POST = '/ko/dev/MongoDB/ordered-bulk-hashed-shard-round-trips';
 const ODD = '/ko/dev/Java/java-1.8-람다';
@@ -240,7 +241,7 @@ Object.assign(tests, {
     const foreign = [...plain, ...english].filter((u) => !u.startsWith(server.url) && !u.startsWith('data:'));
     assert.deepEqual(foreign, []);
   },
-} satisfies typeof tests);
+} satisfies typeof tests, searchTests);
 
 /** Every internal link, image, script and font of a build must exist, and stay inside its base. */
 function checkFiles(dir: string, base: string, origin: string, isProduction: boolean): string[] {
