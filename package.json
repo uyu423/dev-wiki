@@ -20,6 +20,7 @@
     "post:touch": "node scripts/post-touch.ts",
     "post:check": "node scripts/post-check.ts",
     "post:translations": "node scripts/post-translations.ts",
+    "links:check": "node scripts/links-check.ts",
     "verify": "pnpm check && pnpm test && pnpm post:check --all --errors-only && pnpm build && pnpm check:dist",
     "shots": "node scripts/shots.ts",
     "search:report": "node scripts/search-report.ts",
