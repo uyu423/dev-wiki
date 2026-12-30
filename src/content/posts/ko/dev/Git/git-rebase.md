@@ -2,17 +2,17 @@
 title: "Git rebase로 브랜치의 base 옮기기"
 description: "Main에 쌓인 변경을 feature 브랜치로 가져오는 예제다. 기록이 다시 쓰여 충돌과 추적이 어려워질 수 있어 신중해야 한다."
 createdAt: 2023-02-17T17:43:15.405Z
-updatedAt: 2023-03-17T06:47:24.564Z
+updatedAt: 2026-12-30T18:52:29.687Z
 tags: ["git"]
 ---
 
-Git Rebase는 개발자가 브랜치를 새 기본 커밋으로 이동하여 브랜치 기록을 효과적으로 다시 작성할 수 있는 강력한 도구입니다. 이는 지저분한 기록을 정리하거나 여러 분기의 변경 사항을 통합하는 데 유용할 수 있습니다. 그러나 Rebase는 충돌을 일으키고 버그를 추적하기 어렵게 만들 수도 있습니다. Rebase를 신중하고 신중하게 사용하는 것이 중요합니다.
+Git Rebase는 개발자가 브랜치를 새 기본 커밋으로 이동하여 브랜치 기록을 효과적으로 다시 작성할 수 있는 강력한 도구입니다. 이는 지저분한 기록을 정리하거나 여러 분기의 변경 사항을 통합하는 데 유용할 수 있습니다. 그러나 Rebase는 충돌을 일으키고 버그를 추적하기 어렵게 만들 수도 있습니다. Rebase를 신중하게 사용하는 것이 중요합니다.
 
-## Git Rebase를 사용 방법
+## Git Rebase 사용 방법
 
-Rebase를 수행하려면 먼저 현재 HEAD가 Rebase하려는 브랜치를 체크 아웃 했는지 확인해야합니다. 그런 다음 다음 명령을 사용합니다.
+Rebase를 수행하려면 먼저 현재 HEAD가 Rebase하려는 브랜치를 체크아웃했는지 확인해야 합니다. 그런 다음 다음 명령을 사용합니다.
 
-```
+```sh
 git rebase <new-base>
 ```
 
@@ -20,17 +20,17 @@ git rebase <new-base>
 
 ## Rebase 예제
 
-Main 브랜치에서 분기된 Feature 브랜치에서 작업 중이라고 가정해 보겠습니다. 이 기능에 대해 작업하는 동안 Main 브랜치에 몇 가지 변경 사항이 적용되었습니다. 이제 이러한 변경 사항을 Feature 브랜에 통합하려고 합니다.
+Main 브랜치에서 분기된 Feature 브랜치에서 작업 중이라고 가정해 보겠습니다. 이 기능에 대해 작업하는 동안 Main 브랜치에 몇 가지 변경 사항이 적용되었습니다. 이제 이러한 변경 사항을 Feature 브랜치에 통합하려고 합니다.
 
 이를 위해 Git rebase를 사용할 수 있습니다. 먼저 Feature 브랜치로 전환합니다.
 
-```
+```sh
 git checkout feature-branch
 ```
 
 그런 다음 Rebase를 수행합니다.
 
-```
+```sh
 git rebase main
 ```
 
@@ -41,16 +41,16 @@ graph BT
 
 M1[Main: A - B]
 F1[Feature: C - D]
-M2[Master: A - B - E]
-F2[Main: A - B - E - C' - D']
+M2[Main: A - B - E]
+F2[Feature: A - B - E - C' - D']
 
 Rebase["Rebase 실행"]
 
-M1-->|git checkout feature|F1
-F1-->|git rebase master|Rebase
+M1-->|git checkout feature-branch|F1
+F1-->|git rebase main|Rebase
 Rebase-->F2
 M1-->|새로운 커밋 E 추가| M2
-M2-->|git checkout feature|F2
+M2-->|git checkout feature-branch|F2
 
 style M1 fill:#f9d0c4
 style F1 fill:#f9d0c4

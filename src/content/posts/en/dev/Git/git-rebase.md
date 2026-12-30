@@ -2,7 +2,7 @@
 title: "Git rebase: moving a branch onto a new base"
 description: "How to bring changes from main into a feature branch by rewriting its history, and why conflicts and harder debugging call for care."
 createdAt: 2023-02-17T17:17:02.867Z
-updatedAt: 2026-12-30T18:29:43.416Z
+updatedAt: 2026-12-30T18:52:29.687Z
 tags: ["git"]
 ---
 
@@ -12,7 +12,7 @@ Git rebase is a powerful tool that allows developers to move a branch to a new b
 
 To perform a rebase, you must first ensure that you are on the branch that you want to rebase. Then, use the following command:
 
-```
+```sh
 git rebase <new-base>
 ```
 
@@ -24,13 +24,13 @@ Let's say that you are working on a feature branch that was branched off from th
 
 To do this, you can use Git rebase. First, switch to the feature branch:
 
-```
+```sh
 git checkout feature-branch
 ```
 
 Then, perform the rebase:
 
-```
+```sh
 git rebase main
 ```
 
@@ -41,16 +41,16 @@ graph BT
 
 M1[Main: A - B]
 F1[Feature: C - D]
-M2[Master: A - B - E]
-F2[Main: A - B - E - C' - D']
+M2[Main: A - B - E]
+F2[Feature: A - B - E - C' - D']
 
 Rebase["Run rebase"]
 
-M1-->|git checkout feature|F1
-F1-->|git rebase master|Rebase
+M1-->|git checkout feature-branch|F1
+F1-->|git rebase main|Rebase
 Rebase-->F2
 M1-->|Add new commit E| M2
-M2-->|git checkout feature|F2
+M2-->|git checkout feature-branch|F2
 
 style M1 fill:#f9d0c4
 style F1 fill:#f9d0c4
