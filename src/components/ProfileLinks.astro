@@ -1,4 +1,5 @@
 ---
+import { PROFILE_URLS } from '../data/profile.ts';
 import type { Lang } from '../i18n/langs.ts';
 import { UI } from '../i18n/ui.ts';
 import Icon from './Icon.astro';
@@ -12,11 +13,11 @@ export interface Props {
 const { lang, compact = false } = Astro.props;
 const ui = UI[lang];
 const links = [
-  { url: 'https://github.com/uyu423', name: 'GitHub', icon: 'github' },
-  { url: 'https://resume.yowu.dev', name: ui.resume, icon: 'resume' },
-  { url: 'https://brunch.co.kr/@yowu', name: 'brunch', icon: 'brunch' },
-  { url: 'https://facebook.com/luckyyowu', name: 'Facebook', icon: 'facebook' },
-  { url: 'mailto:me@yowu.dev', name: ui.mail, icon: 'mail' },
+  { url: PROFILE_URLS.github, name: 'GitHub', icon: 'github' },
+  { url: PROFILE_URLS.resume, name: ui.resume, icon: 'resume' },
+  { url: PROFILE_URLS.brunch, name: 'brunch', icon: 'brunch' },
+  { url: PROFILE_URLS.facebook, name: 'Facebook', icon: 'facebook' },
+  { url: PROFILE_URLS.mail, name: ui.mail, icon: 'mail' },
 ] as const;
 ---
 
