@@ -39,6 +39,8 @@ export interface CheckOptions {
   all?: boolean | undefined;
   /** What the changes are measured against */
   base?: string | undefined;
+  /** Repairs that are no news for a reader: typing errors, dead links. The old updatedAt may stay. */
+  minor?: boolean | undefined;
   now?: Date | undefined;
 }
 
@@ -301,7 +303,7 @@ export async function checkPosts(repo: Repo, options: CheckOptions = {}): Promis
           if (!before.post.draft && before.post.createdAt.getTime() !== post.post.createdAt.getTime()) {
             report(lineOf('createdAt'), 'created-changed', 'error', `createdAt of a published post has changed. Fix: put back createdAt: ${before.post.createdAt.toISOString()}`);
           }
-          if (essence(before.body) !== essence(splitFrontmatter(post.source).body) && before.post.updatedAt.getTime() === post.post.updatedAt.getTime()) {
+          if (!options.minor && essence(before.body) !== essence(splitFrontmatter(post.source).body) && before.post.updatedAt.getTime() === post.post.updatedAt.getTime()) {
             report(lineOf('updatedAt'), 'updated-missing', 'error', `the body has changed but updatedAt has not. Fix: pnpm post:touch ${post.file}`);
           }
         }

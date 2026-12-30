@@ -33,7 +33,7 @@ draft: true                             # 사이트에서 숨길 때만
 ---
 ```
 
-- 날짜는 손으로 쓰지 않는다. `pnpm post:new`와 `pnpm post:touch`가 넣는다. `createdAt`은 바꾸지 않는다.
+- 날짜는 손으로 쓰지 않는다. `pnpm post:new`와 `pnpm post:touch`가 넣는다. `createdAt`은 바꾸지 않는다. 오타나 끊어진 링크만 고쳤으면 `updatedAt`을 그대로 두고 `pnpm post:check --minor`로 검사한다. 전체 검사는 `POST_CHECK_MINOR=1 pnpm verify`다.
 - 태그는 소문자와 `-`로 쓰고 3~6개를 붙인다. 기술 이름과 개념을 쓰고, 이미 있는 태그를 먼저 쓴다.
 - 시리즈 제목은 `src/data/series.ts`에 언어별로 적는다.
 

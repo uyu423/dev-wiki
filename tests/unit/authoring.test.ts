@@ -156,6 +156,13 @@ describe('post:check', () => {
     assert.ok(found.findings.find((x) => x.rule === 'updated-missing')?.file.endsWith('ko/b.md'));
   });
 
+  it('lets updatedAt stay for a minor repair, but never a changed createdAt', async () => {
+    const repo = setup({ [post('ko/a')]: source('Txet.\n'), [post('ko/b')]: source() });
+    write(repo, post('ko/a'), source('Text.\n'));
+    write(repo, post('ko/b'), source('Text.\n', { createdAt: new Date('2024-02-01T00:00:00Z') }));
+    assert.deepEqual((await check(repo, { minor: true })).errors, ['created-changed:4']);
+  });
+
   it('keeps createdAt and wants a new updatedAt for a changed body', async () => {
     const repo = setup({ [post('ko/a')]: source(), [post('ko/b')]: source(), [post('ko/c')]: source('[x](/ko/a)\n') });
     write(repo, post('ko/a'), source('Other text.\n'));
