@@ -29,7 +29,7 @@ const ui = UI[lang];
   {
     versions.length > 1 && (
       // Links in a <details>: works without script, and search engines can follow them
-      <details class="langs" data-langs>
+      <details class="langs" data-menu>
         <summary class="tool">
           <Icon name="globe" />
           <span class="sr">{ui.language}: </span>
@@ -56,5 +56,5 @@ const ui = UI[lang];
 </header>
 
 <script>
-  import '../scripts/langs.ts';
+  import '../scripts/menus.ts';
 </script>
