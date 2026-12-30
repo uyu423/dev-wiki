@@ -44,6 +44,9 @@ importers:
       fontverter:
         specifier: 2.1.0
         version: 2.1.0
+      github-slugger:
+        specifier: ^2.0.0
+        version: 2.0.0
       harfbuzzjs:
         specifier: 1.6.4
         version: 1.6.4
@@ -65,12 +68,18 @@ importers:
       rehype-raw:
         specifier: ^7.0.0
         version: 7.0.0
+      remark-gfm:
+        specifier: ^4.0.1
+        version: 4.0.1
       remark-github-blockquote-alert:
         specifier: ^2.1.1
         version: 2.1.1
       remark-math:
         specifier: ^6.0.0
         version: 6.0.0
+      remark-parse:
+        specifier: ^11.0.0
+        version: 11.0.0
       sharp:
         specifier: 0.35.6
         version: 0.35.6(@types/node@24.19.5)
@@ -83,6 +92,9 @@ importers:
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
+      unified:
+        specifier: ^11.0.6
+        version: 11.0.6
       vfile:
         specifier: ^6.0.4
         version: 6.0.4
