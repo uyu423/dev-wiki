@@ -1,0 +1,217 @@
+---
+import { getEntry, render } from 'astro:content';
+import { categoryName } from '../data/categories.ts';
+import { seriesTitle } from '../data/series.ts';
+import type { Lang } from '../i18n/langs.ts';
+import { fill, UI } from '../i18n/ui.ts';
+import Base from '../layouts/Base.astro';
+import { getIndex, href } from '../lib/content.ts';
+import { formatDate, isLaterDay } from '../lib/dates.ts';
+import { ancestry, folderOf, inFolder, paginate } from '../lib/site-index.ts';
+import { cutText, readingMinutes } from '../lib/text.ts';
+import { categoryPath, postPath, tagPath } from '../lib/urls.ts';
+import type { RenderInfo } from '../markdown/rehype-wiki.ts';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+import Icon from './Icon.astro';
+import Pager from './Pager.astro';
+import PostRow from './PostRow.astro';
+import SubCategories from './SubCategories.astro';
+import TopCategories from './TopCategories.astro';
+
+export interface Props {
+  lang: Lang;
+  path: string;
+}
+
+const { lang, path } = Astro.props;
+const index = await getIndex();
+const ui = UI[lang];
+const post = index.post(lang, path);
+const entry = await getEntry('posts', `${lang}/${path}`);
+if (!post || !entry) throw new Error(`Post not found: ${lang}/${path}`);
+
+const { Content, remarkPluginFrontmatter } = await render(entry);
+const { toc, firstText } = remarkPluginFrontmatter.render as RenderInfo;
+
+const folder = folderOf(path);
+// A post that is also a folder is the page of that category.
+const place = index.hasFolder(lang, path) ? path : folder;
+const below = paginate(inFolder(index.posts(lang), path), 1);
+const versions = index.translations(path).map((l) => ({ lang: l, path: postPath(l, path) }));
+const series = post.series ? index.series(lang, post.series.id) : [];
+const part = series.indexOf(post) + 1;
+const description = post.description || cutText(firstText, 155, lang) || post.title;
+const category = place.split('/')[0] || undefined;
+const hasSubs = category !== undefined && index.subfolders(lang, category).length > 0;
+const strings = {
+  copy: ui.copy,
+  copyOk: ui.copyOk,
+  copyFailed: ui.copyFailed,
+  wrap: ui.wrap,
+  toc: ui.toc,
+  close: ui.close,
+  linkCopied: ui.linkCopied,
+  linkFailed: ui.linkFailed,
+};
+export type PostStrings = typeof strings;
+---
+
+<Base
+  lang={lang}
+  kind="post"
+  title={`${post.title} | ${ui.siteName}`}
+  description={description}
+  path={postPath(lang, path)}
+  versions={versions}
+  category={category}
+  published={post}
+>
+  <a class="skip" href="#_content">{ui.skip}</a>
+  <div class="band">
+    <Header lang={lang} versions={versions}>
+      {
+        toc.length > 0 && (
+          <button type="button" class="tool side-btn" data-side-toggle aria-expanded="false" aria-controls="_side">
+            <Icon name="list" />
+            <span>{ui.toc}</span>
+          </button>
+        )
+      }
+    </Header>
+    <div class="wrap">
+      <div class="grid board">
+        <nav class="c1 no-print" aria-label={ui.categories}><TopCategories lang={lang} folder={place} /></nav>
+        {
+          hasSubs ? (
+            <nav class="c2 no-print" aria-label={ui.subcategories}>
+              <SubCategories lang={lang} folder={place} />
+            </nav>
+          ) : (
+            <div />
+          )
+        }
+        <header class="c3">
+          {
+            folder && (
+              <nav class="path" aria-label={ui.path}>
+                {ancestry(folder).map((f, i) => (
+                  <Fragment>
+                    {i > 0 && <Icon name="arrow" />}
+                    <a href={href(categoryPath(lang, f))}>{categoryName(f)}</a>
+                  </Fragment>
+                ))}
+              </nav>
+            )
+          }
+          <h1>{post.title}</h1>
+          {post.description && <p class="sub">{post.description}</p>}
+          <dl class="facts">
+            <div>
+              <dt>{ui.published}</dt>
+              <dd><time datetime={post.createdAt.toISOString()}>{formatDate(post.createdAt, lang)}</time></dd>
+            </div>
+            {
+              isLaterDay(post.updatedAt, post.createdAt) && (
+                <div>
+                  <dt>{ui.updated}</dt>
+                  <dd>
+                    <time datetime={post.updatedAt.toISOString()}>{formatDate(post.updatedAt, lang)}</time>
+                  </dd>
+                </div>
+              )
+            }
+            <div>
+              <dt>{ui.readingTime}</dt>
+              <dd>{fill(ui.minutes, readingMinutes(entry.body ?? ''))}</dd>
+            </div>
+            {
+              series.length > 1 && (
+                <div>
+                  <dt>{ui.series}</dt>
+                  <dd>{fill(ui.seriesPart, part, series.length)}</dd>
+                </div>
+              )
+            }
+          </dl>
+          {
+            post.tags.length > 0 && (
+              <ul class="plain tags" aria-label={ui.tags}>
+                {post.tags.map((tag) => (
+                  <li>
+                    <a href={href(tagPath(lang, tag))}>#{tag}</a>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </header>
+      </div>
+    </div>
+  </div>
+  <main class="wrap">
+    <div class="grid read">
+      <aside class="side no-print" id="_side">
+        {
+          toc.length > 0 && (
+            <nav class="toc" aria-label={ui.toc}>
+              <ol class="plain" data-toc>
+                {toc.map((item) => (
+                  <li class={item.depth === 3 && item.parent ? 'd3' : 'd2'} data-parent={item.parent || item.id}>
+                    <a href={`#${item.id}`}>{item.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )
+        }
+      </aside>
+      <div class="col">
+        <article class="md" id="_content" tabindex="-1"><Content /></article>
+        {
+          below.total > 0 && (
+            <section class="below">
+              <h2>
+                {ui.below} <span>{fill(ui.count, below.total)}</span>
+              </h2>
+              {below.items.map((p) => (
+                <PostRow post={p} lang={lang} />
+              ))}
+              <Pager lang={lang} page={1} pages={below.pages} path={(n) => categoryPath(lang, path, n)} />
+            </section>
+          )
+        }
+        <footer class="end no-print">
+          <div class="share" role="group" aria-label={ui.share}>
+            <button type="button" data-share="copy"><Icon name="link" /><span>{ui.copyLink}</span></button>
+            <button type="button" data-share="x"><Icon name="x" /><span>{ui.shareX}</span></button>
+            <button type="button" data-share="linkedin"><Icon name="linkedin" /><span>{ui.shareLinkedIn}</span></button>
+            <span class="toast" role="status"></span>
+          </div>
+          {
+            post.series && series.length > 1 && (
+              <Fragment>
+                <h2>{seriesTitle(post.series.id, lang) ?? ui.series}</h2>
+                <ol class="plain series">
+                  {series.map((p, i) => (
+                    <li>
+                      <a href={href(postPath(lang, p.path))} aria-current={p === post ? 'page' : undefined}>
+                        <b>{i + 1}</b>
+                        <span>{p.title}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </Fragment>
+            )
+          }
+        </footer>
+      </div>
+    </div>
+  </main>
+  <Footer lang={lang} />
+  <script type="application/json" id="_strings" set:html={JSON.stringify(strings)} />
+  <script>
+    import '../scripts/post.ts';
+  </script>
+</Base>

@@ -1,0 +1,50 @@
+---
+import type { Lang } from '../i18n/langs.ts';
+import { fill, UI } from '../i18n/ui.ts';
+import { href } from '../lib/content.ts';
+import { pageNumbers } from '../lib/site-index.ts';
+import Icon from './Icon.astro';
+
+export interface Props {
+  lang: Lang;
+  page: number;
+  pages: number;
+  /** Site path of a page of this list */
+  path: (page: number) => string;
+}
+
+const { lang, page, pages, path } = Astro.props;
+const ui = UI[lang];
+---
+
+{
+  pages > 1 && (
+    <nav class="pager" aria-label={ui.pages}>
+      {page > 1 && (
+        <a class="step back" href={href(path(page - 1))} rel="prev">
+          <Icon name="arrow" />
+          <span>{ui.previous}</span>
+        </a>
+      )}
+      <ol class="plain">
+        {pageNumbers(page, pages).map((n) => (
+          <li>
+            {n ? (
+              <a href={href(path(n))} aria-label={fill(ui.page, n)} aria-current={n === page ? 'page' : undefined}>
+                {n}
+              </a>
+            ) : (
+              <span aria-hidden="true">…</span>
+            )}
+          </li>
+        ))}
+      </ol>
+      {page < pages && (
+        <a class="step" href={href(path(page + 1))} rel="next">
+          <span>{ui.next}</span>
+          <Icon name="arrow" />
+        </a>
+      )}
+    </nav>
+  )
+}

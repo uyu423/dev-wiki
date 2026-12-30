@@ -1,0 +1,139 @@
+/* ---- Body text ----
+   Measured values, see the design. 38 CJK characters or about 68 Latin ones in a line.
+   Widths are rem: in em, the smaller text of an alert would make its box narrower than the text. */
+.md{
+  --fs:1.125rem;--lh:1.75;--measure:42.75rem;--block:42.75rem;--w:400;--w-strong:700;
+  max-width:var(--block);font-size:var(--fs);line-height:var(--lh);font-weight:var(--w);letter-spacing:0;
+}
+/* Thin strokes: at 400 inline code would look darker than the text around it */
+.md:lang(ko){--w:500;--w-strong:800}
+.md:lang(ja){--w:500;--w-strong:900}
+.md:lang(en),.md:lang(es){--lh:1.65;--measure:36rem}
+.md>:is(p,ul,ol,blockquote,details,.markdown-alert,.footnotes){max-width:var(--measure)}
+.md :is(p,li){text-wrap:pretty}
+.md strong{font-weight:var(--w-strong)}
+
+/* ---- Space: paragraph < block < h3 < h2. A heading stays closer to what follows ---- */
+.md>*+*{margin-top:1.15em}
+.md>:is(.code,.table-wrap,.mermaid-fig,.markdown-alert,blockquote,details),
+.md>:is(.code,.table-wrap,.mermaid-fig,.markdown-alert,blockquote,details)+:not(h2,h3){margin-top:1.7em}
+.md>.markdown-alert+.markdown-alert{margin-top:.9em}
+.md>h2{margin-top:2.6em;font-size:28px;line-height:1.38;font-weight:700;letter-spacing:-.028em}
+.md>h3{margin-top:2.2em;font-size:21px;line-height:1.45;font-weight:700;letter-spacing:-.02em}
+.md>:is(h4,h5,h6){margin-bottom:0;margin-top:1.8em;font-size:18px;line-height:1.5;font-weight:700}
+.md>h2+*{margin-top:.75em}
+.md>:is(h3,h4,h5,h6)+*{margin-top:.55em}
+.md>h2+h3{margin-top:1.05em}
+.md>:is(h2,h3)+:is(.code,.table-wrap,.mermaid-fig,.markdown-alert){margin-top:1em}
+.md>:first-child{margin-top:0}
+
+/* ---- Headings and links ---- */
+.md .anchor{margin-left:.35em;text-decoration:none;color:var(--muted);opacity:0;font-weight:400}
+.md :is(h2,h3):hover .anchor,.md .anchor:focus-visible{opacity:1}
+@media (hover:none){.md .anchor{display:none}}
+.md a:not(.anchor){text-decoration:underline;text-decoration-color:var(--link-line);text-decoration-thickness:1.5px;text-underline-offset:.24em}
+.md a:not(.anchor):hover{background:var(--tint)}
+.md del{color:var(--muted)}
+.md img{max-width:100%;height:auto}
+.md hr{border:0;border-top:1px solid var(--line);margin-block:2.6em}
+.md blockquote{margin-inline:0;margin-bottom:0;padding-left:1.1em;border-left:3px solid var(--mark);color:var(--ink)}
+.md blockquote>*+*{margin-top:.7em}
+.nb{white-space:nowrap}
+
+/* ---- Lists ---- */
+.md ul,.md ol{padding-left:1.35em}
+.md li+li,.md li>:is(ul,ol){margin-top:.4em}
+.md li>p+*,.md li>*+p{margin-top:.7em}
+.md li>.code{margin-top:.7em}
+.md li::marker{color:var(--muted)}
+.md .contains-task-list{list-style:none;padding-left:0}
+.md .contains-task-list ul{padding-left:3.3em;list-style:disc}
+.md .task-list-item input{appearance:none;width:1.15em;height:1.15em;margin:0 .6em 0 0;vertical-align:-.2em;border:2px solid var(--muted);border-radius:3px;background:center/80% no-repeat}
+.md .task-list-item input:checked{border-color:var(--accent);background-color:var(--accent);background-image:var(--check)}
+
+/* ---- Formulas (MathML) ---- */
+.md math{font-size:1.12em}
+/* clip, not hidden or auto: those would move the baseline */
+.md .katex{display:inline-block;max-width:100%;overflow-x:clip}
+.md .katex:has([display=block]){display:block}
+.md math[display=block]{padding:.35em 0;font-size:1.35em;overflow-x:auto}
+.md>.katex math[display=block]{padding:0}
+
+/* ---- Tables: as wide as the content, first column flush with the text ---- */
+.md .table-wrap{overflow-x:auto}
+.md table{border-collapse:collapse;width:auto;min-width:min(100%,30em);font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums}
+.md th,.md td{padding:.55em 0 .55em 1.6em;text-align:left;vertical-align:top}
+.md th:first-child,.md td:first-child{padding-left:0}
+.md th{font-weight:700;vertical-align:bottom;border-bottom:1.5px solid var(--muted)}
+.md td{border-bottom:1px solid var(--line)}
+.md [align=right]{text-align:right}
+.md [align=center]{text-align:center}
+
+/* ---- Code ---- */
+.md code,.md pre,.md .code .fname{font-family:var(--mono)}
+/* Tight padding: particles are attached to the code word */
+.md :not(pre)>code{padding:.1em .22em;font-size:.89em;font-weight:400;letter-spacing:0;overflow-wrap:anywhere;border-radius:var(--r-code);background:color-mix(in oklch,var(--ink) 6.5%,transparent);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.md .code{overflow:hidden;background:var(--code-bg);border-radius:var(--r-block)}
+.md .code figcaption{display:flex;align-items:center;gap:2px;min-height:44px;padding:0 6px 0 18px;font-size:13px;line-height:1.5;letter-spacing:0;color:var(--muted);border-bottom:1px solid var(--line)}
+.md .code .fname{margin-left:-2px;margin-right:auto;padding-right:12px}
+.md .code figcaption button{flex:none;min-width:56px;min-height:36px;padding:0 10px;font-size:14px;color:var(--muted);border-radius:var(--r)}
+.md .code figcaption button:hover,.md .code figcaption [aria-pressed=true]{color:var(--ink);background:var(--code-inline)}
+.md .code pre{margin:0;padding:14px 0 18px;overflow-x:auto;font-size:14px;line-height:1.65;font-weight:400;letter-spacing:0;word-break:normal;overflow-wrap:normal;tab-size:4}
+.md .code pre:focus-visible{outline-offset:-3px}
+.md .code code{display:block;width:max-content;min-width:100%}
+.md .code .line{display:inline-block;width:100%;padding-inline:16px}
+.md .code .line,.md .code .line span{color:var(--shiki-light)}
+[data-theme=dark] .md .code .line,[data-theme=dark] .md .code .line span{color:var(--shiki-dark)}
+.md .code .add{background:var(--diff-add)}
+.md .code .del{background:var(--diff-del)}
+.md .code.folded code{width:auto}
+.md .code.folded .line{white-space:pre-wrap;overflow-wrap:anywhere;padding-left:calc(18px + 2ch);text-indent:-2ch}
+
+/* There is more to the right */
+.md .more{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent)}
+
+/* ---- Alerts ---- */
+.md .markdown-alert{padding:.95em 1.1em 1em;font-size:17px;line-height:1.7;background:oklch(from var(--c) var(--al) var(--ac) h);border-radius:var(--r-block)}
+.md .markdown-alert-title{display:flex;align-items:center;gap:8px;font-size:16px;line-height:1.5;font-weight:700;color:var(--c)}
+.md .markdown-alert-title svg{fill:currentColor;flex:none}
+.md .markdown-alert>*+*{margin-top:.3em}
+.markdown-alert-note{--c:var(--note)}
+.markdown-alert-tip{--c:var(--tip)}
+.markdown-alert-important{--c:var(--important)}
+.markdown-alert-warning{--c:var(--warning)}
+.markdown-alert-caution{--c:var(--caution)}
+
+/* ---- Diagrams: never shrunk to the screen, the labels would be unreadable. They scroll ---- */
+.md .mermaid-fig{overflow-x:auto}
+.md .mermaid-fig svg{display:block;margin:0 auto;min-width:600px;max-width:100%;height:auto}
+.md .mermaid-src{margin:0;font-size:13px;white-space:pre-wrap}
+/* Hide the lines that run through a label */
+.md .mermaid-fig :is(.messageText,.loopText){paint-order:stroke;stroke:var(--bg)!important;stroke-width:7px!important;stroke-linejoin:round}
+.md .mermaid-fig .messageText{transform:translateY(-3px)}
+
+/* ---- Details ---- */
+.md details{padding:0 1.1em;border:1px solid var(--line);border-radius:var(--r-block)}
+.md details[open]{padding-bottom:1.1em}
+.md summary{display:list-item;min-height:44px;padding:.6em 0;font-size:17px;font-weight:700;cursor:pointer}
+.md details>*+*{margin-top:.6em}
+
+/* ---- Footnotes ---- */
+.md sup{line-height:0;font-size:.7em;font-weight:500}
+.md sup a:not(.anchor){position:relative;padding:0 .1em 0 .15em;font-weight:700;text-decoration:none;color:var(--muted)}
+.md sup a::after{content:"";position:absolute;inset:-9px -7px}
+.md .data-footnote-backref{padding:0 .4em;text-decoration:none!important;color:var(--muted)}
+.md .footnotes{margin-top:4em;padding-top:1.4em;border-top:1px solid var(--line);font-size:16px;line-height:1.65}
+.md .footnotes h2{font-size:18px;font-weight:700}
+.md .footnotes li+li{margin-top:.5em}
+.md .footnotes li:target{background:var(--code-inline)}
+
+@media (max-width:560px){
+  .md{--fs:1.0625rem}
+  .md>h2{font-size:24px;margin-top:2.4em}
+  .md>h3{font-size:20px}
+  .md .markdown-alert{font-size:16px}
+  .md .code{margin-inline:-8px}
+  .md .code pre{font-size:13.5px}
+  .md table{font-size:15.5px;min-width:100%}
+  .md th,.md td{padding-left:1.1em;min-width:3.6em}
+}

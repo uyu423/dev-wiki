@@ -1,0 +1,21 @@
+---
+// GitHub Pages cannot redirect, so /ko and /ko/home are small pages that lead to /.
+import { siteConfig } from '../../site.config.ts';
+import { UI } from '../i18n/ui.ts';
+import { absolute, href } from '../lib/content.ts';
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{UI.ko.siteName}</title>
+    {!siteConfig.isProduction && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={absolute('/')} />
+    <meta http-equiv="refresh" content={`0;url=${href('/')}`} />
+  </head>
+  <body>
+    <a href={href('/')}>{UI.ko.home}</a>
+  </body>
+</html>

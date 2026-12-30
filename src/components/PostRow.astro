@@ -1,0 +1,43 @@
+---
+import { categoryName } from '../data/categories.ts';
+import { LANG_NAMES, type Lang } from '../i18n/langs.ts';
+import { fill, UI } from '../i18n/ui.ts';
+import { getIndex, href } from '../lib/content.ts';
+import { formatDate } from '../lib/dates.ts';
+import { ancestry, folderOf, type Post } from '../lib/site-index.ts';
+import { postPath } from '../lib/urls.ts';
+
+export interface Props {
+  post: Post;
+  /** Language of the page, which differs from the post in the "only in Korean" list */
+  lang: Lang;
+}
+
+const { post, lang } = Astro.props;
+const index = await getIndex();
+const ui = UI[lang];
+const folder = folderOf(post.path);
+const languages = index.translations(post.path);
+---
+
+<article class="row" data-cat={folder.split('/')[0] || undefined}>
+  <div class="meta">
+    {
+      folder && (
+        <a class="cat" href={href(index.categoryHref(lang, folder))}>
+          {ancestry(folder).map(categoryName).join(' / ')}
+        </a>
+      )
+    }
+    <time datetime={post.createdAt.toISOString()}>{formatDate(post.createdAt, lang)}</time>
+    {
+      languages.length > 1 && (
+        <span title={languages.map((l) => LANG_NAMES[l]).join(', ')}>{fill(ui.languages, languages.length)}</span>
+      )
+    }
+  </div>
+  <h2 lang={post.lang}>
+    <a href={href(postPath(post.lang, post.path))} hreflang={post.lang === lang ? undefined : post.lang}>{post.title}</a>
+  </h2>
+  {post.description && <p lang={post.lang}>{post.description}</p>}
+</article>

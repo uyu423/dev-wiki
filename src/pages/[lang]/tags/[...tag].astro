@@ -1,0 +1,23 @@
+---
+import ListPage from '../../../components/ListPage.astro';
+import { LANGS, type Lang } from '../../../i18n/langs.ts';
+import { getIndex } from '../../../lib/content.ts';
+import { paginate, withTag } from '../../../lib/site-index.ts';
+import { tagSlug } from '../../../lib/urls.ts';
+
+export async function getStaticPaths() {
+  const index = await getIndex();
+  return LANGS.flatMap((lang) =>
+    index.tags(lang).flatMap((tag) =>
+      Array.from({ length: paginate(withTag(index.posts(lang), tag), 1).pages }, (_, i) => ({
+        params: { lang, tag: i ? `${tagSlug(tag)}/page/${i + 1}` : tagSlug(tag) },
+        props: { lang, tag, page: i + 1 },
+      })),
+    ),
+  );
+}
+
+const { lang, tag, page } = Astro.props as { lang: Lang; tag: string; page: number };
+---
+
+<ListPage lang={lang} tag={tag} page={page} />

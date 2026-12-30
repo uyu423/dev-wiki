@@ -1,0 +1,18 @@
+/* ---- Category columns: .c1 top level, .c2 below it. Used on lists and on posts ---- */
+.c1 a,.c2 a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;text-decoration:none;border-radius:var(--r)}
+.c1 a{min-height:42px;font-weight:700;font-size:17px;letter-spacing:-.02em}
+.c1 .icon,.c2 .icon{width:16px;height:16px;display:none}
+.c2{padding-left:6px}
+.c2 ul{columns:2;column-gap:4px}
+.c2 ul.wide{columns:1}
+.c2 li{break-inside:avoid}
+.c2 li:has(+li>.third){break-after:avoid}
+/* The arrow of the current entry wraps out of sight where the name needs the whole width */
+.c2 a{flex-wrap:wrap;height:26px;overflow:hidden;font-size:14.5px;line-height:26px;font-weight:500;letter-spacing:-.02em;white-space:nowrap}
+/* Third level and below. Long names take both columns */
+.c2 .long{column-span:all}
+.c2 .third{flex-wrap:nowrap;gap:4px;height:auto;min-height:26px;padding-block:3px;padding-right:6px;padding-left:calc(12px + 10px*var(--depth,1));line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+.c1 a:hover,.c2 a:hover{background:color-mix(in oklch,var(--ink) 7%,transparent)}
+.c1 [aria-current],.c2 [aria-current]{background:var(--plate);color:var(--on-plate);font-weight:700}
+.c1 [aria-current]:hover,.c2 [aria-current]:hover{background:var(--plate)}
+.c1 [aria-current] .icon,.c2 [aria-current=page] .icon{display:block}

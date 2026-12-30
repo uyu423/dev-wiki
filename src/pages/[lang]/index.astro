@@ -1,0 +1,11 @@
+---
+import ListPage from '../../components/ListPage.astro';
+import { DEFAULT_LANG, LANGS, type Lang } from '../../i18n/langs.ts';
+
+export const getStaticPaths = () =>
+  LANGS.filter((lang) => lang !== DEFAULT_LANG).map((lang) => ({ params: { lang }, props: { lang } }));
+
+const { lang } = Astro.props as { lang: Lang };
+---
+
+<ListPage lang={lang} page={1} />

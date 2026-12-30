@@ -1,0 +1,47 @@
+---
+import { categoryName } from '../data/categories.ts';
+import type { Lang } from '../i18n/langs.ts';
+import { UI } from '../i18n/ui.ts';
+import { getIndex, href } from '../lib/content.ts';
+import { categoryPath, homePath } from '../lib/urls.ts';
+import Icon from './Icon.astro';
+
+export interface Props {
+  lang: Lang;
+  /** Folder of the page, `''` for none */
+  folder: string;
+  /** Adds the "All" entry: this page, a further page of the same list, or just a link. */
+  all?: 'page' | 'section' | 'link' | undefined;
+}
+
+const { lang, folder, all } = Astro.props;
+const index = await getIndex();
+const top = folder.split('/')[0];
+---
+
+<ul class="plain">
+  {
+    all && (
+      <li>
+        <a href={href(homePath(lang))} aria-current={all === 'page' ? 'page' : all === 'section' ? 'true' : undefined}>
+          {UI[lang].all}
+          <Icon name="arrow" />
+        </a>
+      </li>
+    )
+  }
+  {
+    index.subfolders(lang, '').map((category) => (
+      <li>
+        <a
+          href={href(categoryPath(lang, category))}
+          data-cat={category}
+          aria-current={category === folder ? 'page' : category === top ? 'true' : undefined}
+        >
+          {categoryName(category)}
+          <Icon name="arrow" />
+        </a>
+      </li>
+    ))
+  }
+</ul>

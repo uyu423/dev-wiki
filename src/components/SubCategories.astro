@@ -1,0 +1,45 @@
+---
+import { categoryName } from '../data/categories.ts';
+import type { Lang } from '../i18n/langs.ts';
+import { getIndex, href } from '../lib/content.ts';
+import { categoryPath } from '../lib/urls.ts';
+import Icon from './Icon.astro';
+
+export interface Props {
+  lang: Lang;
+  folder: string;
+}
+
+const { lang, folder } = Astro.props;
+const index = await getIndex();
+
+// Second level in full, deeper levels only along the way to the current folder.
+const open = (parent: string, depth: number): { folder: string; depth: number }[] =>
+  index.subfolders(lang, parent).flatMap((f) => [
+    { folder: f, depth },
+    ...(f === folder || folder.startsWith(`${f}/`) ? open(f, depth + 1) : []),
+  ]);
+const items = open(folder.split('/')[0] ?? '', 0);
+// Two columns are 120px wide each. Folders with long names need the full width;
+// deeper levels are indented and have room for less.
+const wide = items.some((i) => i.depth === 0 && categoryName(i.folder).length > 15);
+const long = items.some((i) => i.depth > 0 && categoryName(i.folder).length > 9);
+---
+
+<ul class:list={['plain', { wide }]}>
+  {
+    items.map(({ folder: f, depth }) => (
+      <li class:list={{ long: long && depth > 0 }}>
+        <a
+          class:list={{ third: depth > 0 }}
+          style={depth > 1 ? `--depth:${depth}` : undefined}
+          href={href(categoryPath(lang, f))}
+          aria-current={f === folder ? 'page' : folder.startsWith(`${f}/`) ? 'true' : undefined}
+        >
+          {categoryName(f)}
+          <Icon name="arrow" />
+        </a>
+      </li>
+    ))
+  }
+</ul>

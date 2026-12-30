@@ -1,0 +1,37 @@
+---
+// Served by GitHub Pages for every unknown address, at any depth.
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { siteConfig } from '../../site.config.ts';
+import { DEFAULT_LANG, LANGS } from '../i18n/langs.ts';
+import { UI } from '../i18n/ui.ts';
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/content.ts';
+import { homePath } from '../lib/urls.ts';
+
+const ui = UI[DEFAULT_LANG];
+const data = {
+  base: siteConfig.base,
+  addresses: href('/addresses.json'),
+  texts: Object.fromEntries(
+    LANGS.map((lang) => {
+      const { notFound, notFoundText, notFoundSearching, home } = UI[lang];
+      return [lang, { title: notFound, text: notFoundText, searching: notFoundSearching, home, homeHref: href(homePath(lang)) }];
+    }),
+  ),
+};
+---
+
+<Base lang={DEFAULT_LANG} kind="home" title={`${ui.notFound} | ${ui.siteName}`} description={ui.notFoundText}>
+  <div class="band"><Header lang={DEFAULT_LANG} versions={[]} /></div>
+  <main class="wrap missing">
+    <h1>{ui.notFound}</h1>
+    <p role="status">{ui.notFoundText}</p>
+    <a class="more-link" href={href('/')}><span>{ui.home}</span></a>
+  </main>
+  <Footer lang={DEFAULT_LANG} />
+  <script type="application/json" id="_missing" set:html={JSON.stringify(data)} />
+  <script>
+    import '../scripts/not-found.ts';
+  </script>
+</Base>

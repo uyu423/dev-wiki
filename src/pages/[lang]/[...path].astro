@@ -1,0 +1,34 @@
+---
+// Posts and categories share one address space: a category is a folder of posts, and a post may
+// have the same address as a folder. Then the post is shown, with the list of the posts below it.
+import ListPage from '../../components/ListPage.astro';
+import PostPage from '../../components/PostPage.astro';
+import { LANGS, type Lang } from '../../i18n/langs.ts';
+import { getIndex } from '../../lib/content.ts';
+import { inFolder, paginate } from '../../lib/site-index.ts';
+
+type Props = { lang: Lang; path: string; page: number };
+
+export async function getStaticPaths() {
+  const index = await getIndex();
+  return LANGS.flatMap((lang) => {
+    const route = (path: string, page: number) => ({
+      params: { lang, path: page > 1 ? `${path}/page/${page}` : path },
+      props: { lang, path, page },
+    });
+    return [
+      ...index.posts(lang).map((post) => route(post.path, 1)),
+      ...index.folders(lang).flatMap((folder) => {
+        const { pages } = paginate(inFolder(index.posts(lang), folder), 1);
+        const numbers = Array.from({ length: pages }, (_, i) => i + 1);
+        return numbers.filter((n) => n > 1 || !index.post(lang, folder)).map((n) => route(folder, n));
+      }),
+    ];
+  });
+}
+
+const { lang, path, page } = Astro.props as Props;
+const isPost = page === 1 && (await getIndex()).post(lang, path) !== undefined;
+---
+
+{isPost ? <PostPage lang={lang} path={path} /> : <ListPage lang={lang} folder={path} page={page} />}

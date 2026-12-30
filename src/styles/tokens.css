@@ -1,0 +1,48 @@
+/* Colour means category. A category sets only its hue (--h) and a chroma factor (--k); lightness is
+   shared, so contrast is the same everywhere. The tokens are computed again on [data-cat]:
+   defined on :root alone they would not follow a different --h. */
+:root,[data-cat]{
+  --tint:oklch(.938 calc(.04*var(--k)) var(--h));     /* wide surfaces */
+  --mark:oklch(.89 calc(.066*var(--k)) var(--h));     /* small marks, current position */
+  --plate:oklch(.36 calc(.045*var(--k)) var(--h));    /* selected category */
+  --on-plate:oklch(.985 calc(.01*var(--k)) var(--h));
+}
+:root{
+  --h:95;--k:0;--sticky:28px;
+  --bg:oklch(.992 .001 95);--ink:oklch(.27 .008 95);--muted:oklch(.48 .01 95);--line:oklch(.89 .005 95);
+  --accent:oklch(.36 .03 95);--focus:oklch(.5 .13 255);--link-line:oklch(.62 .1 90);
+  --code-bg:oklch(.965 .003 95);--code-inline:oklch(.945 .005 95);--diff-add:oklch(.93 .05 150);--diff-del:oklch(.93 .04 25);
+  --fig-box:oklch(.965 .003 95);--fig-line:oklch(.68 .01 95);--fig-note:oklch(.93 .052 95);--fig-note-ink:oklch(.27 .008 95);
+  --note:oklch(.45 .08 250);--tip:oklch(.45 .08 155);--important:oklch(.45 .09 300);--warning:oklch(.47 .08 70);--caution:oklch(.48 .12 25);
+  --al:.965;--ac:.014;--r:4px;--r-code:3px;--r-block:6px;
+  --mono:WikiMono,D2Coding,ui-monospace,Menlo,monospace;
+  --check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 5' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3C/svg%3E");
+}
+
+/* One line per category. A category without a line is grey. */
+[data-cat]{--h:95;--k:0}
+[data-cat=dev]{--h:95;--k:1}
+[data-cat=tips]{--h:55;--k:.6}
+[data-cat=book]{--h:250;--k:.7}
+[data-cat=cooking]{--h:15;--k:.7}
+[data-cat=notes]{--h:95;--k:.25}
+[data-cat=reading]{--h:165;--k:.75}
+[data-cat=research]{--h:300;--k:.7}
+[data-cat=study]{--h:130;--k:.9}
+
+[data-theme=dark],[data-theme=dark] [data-cat]{
+  --tint:oklch(.30 calc(.028*var(--k)) var(--h));
+  --mark:oklch(.40 calc(.05*var(--k)) var(--h));
+  --plate:oklch(.86 calc(.06*var(--k)) var(--h));
+  --on-plate:oklch(.24 calc(.02*var(--k)) var(--h));
+}
+[data-theme=dark]{
+  color-scheme:dark;
+  --bg:oklch(.235 .006 95);--ink:oklch(.885 .006 95);--muted:oklch(.73 .01 95);--line:oklch(.36 .008 95);
+  --accent:oklch(.86 .06 95);--focus:oklch(.78 .1 250);--link-line:oklch(.68 .08 95);
+  --code-bg:oklch(.195 .006 95);--code-inline:oklch(.32 .008 95);--diff-add:oklch(.32 .05 150);--diff-del:oklch(.33 .06 25);
+  --fig-box:oklch(.30 .008 95);--fig-line:oklch(.6 .01 95);--fig-note:oklch(.40 .05 95);--fig-note-ink:oklch(.95 .006 95);
+  --note:oklch(.8 .08 250);--tip:oklch(.8 .08 155);--important:oklch(.8 .08 300);--warning:oklch(.82 .08 75);--caution:oklch(.78 .1 25);
+  --al:.29;--ac:.02;
+  --check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 5' fill='none' stroke='%23222' stroke-width='2.2'/%3E%3C/svg%3E");
+}

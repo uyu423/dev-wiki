@@ -1,0 +1,40 @@
+/* ---- Head of a post: the path runs from the categories into the title ---- */
+.path{display:none}
+.post .board{padding-block:6px 32px}
+.post .c3{padding-left:var(--gap);min-width:0}
+.sub{margin-top:18px;max-width:40em;font-size:17.5px;line-height:1.7}
+.facts{display:flex;flex-wrap:wrap;gap:2px 24px;margin:20px 0 10px;font-size:14.5px}
+.facts div{display:flex;gap:7px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-weight:500}
+
+/* ---- Table of contents ---- */
+.read{grid-template-columns:calc(var(--c1) + var(--c2)) minmax(0,1fr);padding-block:48px 24px}
+.side{position:sticky;top:28px;max-height:calc(100vh - 56px);overflow-y:auto;padding-right:20px;scrollbar-width:thin}
+.toc a{display:block;padding:7px 10px;font-size:15.5px;line-height:1.5;text-decoration:none;color:var(--muted);border-radius:var(--r)}
+.toc a:hover{color:var(--ink)}
+/* Only the h3 of the section being read are open */
+.toc .d3{display:none}
+.toc .d3.open{display:block}
+.toc .d3 a{padding:5px 10px 5px 24px;font-size:14.5px}
+.toc .d2.in a{background:var(--mark);color:var(--ink);font-weight:700}
+.toc .d3 a[aria-current]{color:var(--ink);font-weight:700}
+.col{min-width:0;padding-left:var(--gap)}
+
+/* ---- End of a post ---- */
+.share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:52px}
+.share button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-size:15px;border:1px solid var(--line);border-radius:var(--r)}
+.share button:hover{background:var(--code-bg);border-color:var(--muted)}
+.share .icon{width:17px;height:17px}
+.share .toast{min-height:1.5em;padding-left:6px;font-size:14px;color:var(--muted)}
+.end h2{margin:44px 0 8px;font-size:18px;font-weight:700;letter-spacing:-.022em}
+.series a{display:flex;gap:14px;padding:9px 10px;margin-inline:-10px;font-size:16px;line-height:1.55;text-decoration:none;border-radius:var(--r)}
+.series b{font-weight:400;color:var(--muted);min-width:1ch}
+.series a:hover{background:var(--code-bg)}
+.series [aria-current]{background:var(--tint);font-weight:700}
+
+/* ---- A post that is also a folder: the posts below it ---- */
+.below{max-width:42.75rem;margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
+.below>h2{font-size:21px;font-weight:700;letter-spacing:-.02em}
+.below>h2 span{margin-left:6px;font-size:15px;font-weight:400;letter-spacing:0;color:var(--muted)}
+.below>h2+.row{padding-top:18px}

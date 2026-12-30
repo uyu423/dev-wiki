@@ -1,0 +1,114 @@
+---
+// Home, category and tag lists. They look the same and differ in their set of posts.
+import { categoryName } from '../data/categories.ts';
+import { DEFAULT_LANG, LANGS, type Lang } from '../i18n/langs.ts';
+import { fill, SITE_TITLE, UI } from '../i18n/ui.ts';
+import Base from '../layouts/Base.astro';
+import { getIndex, href } from '../lib/content.ts';
+import { ancestry, inFolder, PAGE_SIZE, paginate, withTag, type Post } from '../lib/site-index.ts';
+import { categoryPath, homePath, tagPath } from '../lib/urls.ts';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+import Icon from './Icon.astro';
+import Pager from './Pager.astro';
+import PostRow from './PostRow.astro';
+import ProfileLinks from './ProfileLinks.astro';
+import SubCategories from './SubCategories.astro';
+import TopCategories from './TopCategories.astro';
+
+export interface Props {
+  lang: Lang;
+  page: number;
+  folder?: string;
+  tag?: string;
+}
+
+const { lang, page, folder = '', tag } = Astro.props;
+const index = await getIndex();
+const ui = UI[lang];
+
+const select = (posts: Post[]) => (tag ? withTag(posts, tag) : inFolder(posts, folder));
+const path = (l: Lang, n = 1) => (tag ? tagPath(l, tag, n) : folder ? categoryPath(l, folder, n) : homePath(l, n));
+// A folder that is also a post is a post page in that language, not a version of this list.
+const exists = (l: Lang) =>
+  tag ? index.tags(l).includes(tag) : !folder || (index.hasFolder(l, folder) && (l === lang || !index.post(l, folder)));
+
+const list = paginate(select(index.posts(lang)), page);
+const koreanOnly = page === 1 ? select(index.koreanOnly(lang)) : [];
+const versions = LANGS.filter(exists).map((l) => ({ lang: l, path: path(l) }));
+
+const heading = tag ? `#${tag}` : folder ? ancestry(folder).map(categoryName).join(' / ') : ui.allPosts;
+const count = fill(ui.count, list.total);
+const place = page > 1 ? `, ${fill(ui.page, page)}` : '';
+const isHome = !tag && !folder;
+const title = isHome && page === 1 ? SITE_TITLE : `${heading}${place} | ${ui.siteName}`;
+const category = folder.split('/')[0] || undefined;
+const hasSubs = folder !== '' && index.subfolders(lang, category ?? '').length > 0;
+---
+
+<Base
+  lang={lang}
+  kind="home"
+  title={title}
+  description={`${isHome ? SITE_TITLE : ui.siteName}: ${heading}, ${count}${place}`}
+  path={path(lang, page)}
+  versions={page === 1 ? versions : []}
+  category={category}
+>
+  <a class="skip" href="#_list">{ui.skip}</a>
+  <div class="band">
+    <Header lang={lang} versions={versions} />
+    <div class="wrap">
+      <div class="grid">
+        {/* The search field (issue #3) belongs here, in columns 1 and 2: <div class="find">. */}
+        <div class="head">
+          <h1>{heading}</h1>
+          <span class="count">{count}, {ui.newestFirst}{place}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <main class="wrap grid">
+    <nav class="nav" aria-label={ui.categories}>
+      <div class:list={['c1', { solo: !hasSubs }]}>
+        <TopCategories lang={lang} folder={folder} all={!isHome ? 'link' : page === 1 ? 'page' : 'section'} />
+      </div>
+      {
+        hasSubs && (
+          <div class="c2">
+            <SubCategories lang={lang} folder={folder} />
+          </div>
+        )
+      }
+      <ProfileLinks lang={lang} compact />
+    </nav>
+    <div class="list" id="_list" tabindex="-1">
+      {list.items.map((post) => <PostRow post={post} lang={lang} />)}
+      {list.total === 0 && koreanOnly.length === 0 && <p class="empty">{ui.empty}</p>}
+      <Pager lang={lang} page={page} pages={list.pages} path={(n) => path(lang, n)} />
+      {
+        koreanOnly.length > 0 && (
+          <details class="rest" open={list.total === 0}>
+            <summary>
+              <Icon name="chevron" />
+              <span>{fill(ui.koreanOnly, koreanOnly.length)}</span>
+            </summary>
+            {koreanOnly.slice(0, PAGE_SIZE).map((post) => (
+              <PostRow post={post} lang={lang} />
+            ))}
+            {koreanOnly.length > PAGE_SIZE && (
+              <a class="more-link" href={href(path(DEFAULT_LANG))} hreflang={DEFAULT_LANG}>
+                {ui.koreanAll}
+                <Icon name="arrow" />
+              </a>
+            )}
+          </details>
+        )
+      }
+    </div>
+  </main>
+  <Footer lang={lang} />
+  <script>
+    import '../scripts/list.ts';
+  </script>
+</Base>

@@ -1,0 +1,49 @@
+---
+import { LANG_NAMES, type Lang } from '../i18n/langs.ts';
+import { UI } from '../i18n/ui.ts';
+import { href } from '../lib/content.ts';
+import { homePath } from '../lib/urls.ts';
+import Icon from './Icon.astro';
+
+export interface Props {
+  lang: Lang;
+  /** Existing versions of this page. A single language shows no choice. */
+  versions: { lang: Lang; path: string }[];
+}
+
+const { lang, versions } = Astro.props;
+const ui = UI[lang];
+---
+
+<header class="top wrap">
+  <a class="brand" href={href(homePath(lang))}>
+    <img src={href('/logo-mark.svg')} width="40" height="40" alt="" />
+    <span class="name">
+      <span lang="ko">요우데브위키</span>
+      <span class="bar" aria-hidden="true">|</span>
+      <span lang="en">YOWU DEV WIKI</span>
+    </span>
+  </a>
+  {
+    versions.length > 1 && (
+      <nav class="langs" aria-label={ui.language}>
+        <ul class="plain">
+          {versions.map((v) => (
+            <li>
+              <a href={href(v.path)} lang={v.lang} hreflang={v.lang} aria-current={v.lang === lang ? 'true' : undefined}>
+                {LANG_NAMES[v.lang]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+  <slot />
+  {/* The search button (issue #3) belongs here. */}
+  <button type="button" class="tool" data-theme-toggle>
+    <Icon name="theme" />
+    <span class="to-dark">{ui.dark}</span>
+    <span class="to-light">{ui.light}</span>
+  </button>
+</header>

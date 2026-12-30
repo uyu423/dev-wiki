@@ -1,0 +1,39 @@
+---
+import type { Lang } from '../i18n/langs.ts';
+import { UI } from '../i18n/ui.ts';
+import Icon from './Icon.astro';
+
+export interface Props {
+  lang: Lang;
+  /** Icons only, for the side of the home page */
+  compact?: boolean;
+}
+
+const { lang, compact = false } = Astro.props;
+const ui = UI[lang];
+const links = [
+  { url: 'https://github.com/uyu423', name: 'GitHub', icon: 'github' },
+  { url: 'https://resume.yowu.dev', name: ui.resume, icon: 'resume' },
+  { url: 'https://brunch.co.kr/@yowu', name: 'brunch', icon: 'brunch' },
+  { url: 'https://facebook.com/luckyyowu', name: 'Facebook', icon: 'facebook' },
+  { url: 'mailto:me@yowu.dev', name: ui.mail, icon: 'mail' },
+] as const;
+---
+
+<ul class:list={['plain', 'profile', compact ? 'compact' : 'full']} aria-label={ui.author}>
+  {
+    links.map(({ url, name, icon }) => (
+      <li>
+        <a
+          href={url}
+          rel={url.startsWith('mailto:') ? undefined : 'me'}
+          aria-label={compact ? name : undefined}
+          title={compact ? name : undefined}
+        >
+          <Icon name={icon} />
+          {!compact && <span>{name}</span>}
+        </a>
+      </li>
+    ))
+  }
+</ul>
