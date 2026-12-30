@@ -2,7 +2,7 @@
 title: "Claude Code 가이드 07: 시스템 최적화와 자동화"
 description: "시스템 프롬프트 줄이기, 긴 작업의 지수 백오프, 백그라운드 실행과 headless 모드 CI/CD 연동을 다룬다."
 createdAt: 2026-02-12T03:43:32.332Z
-updatedAt: 2026-02-17T10:13:42.294Z
+updatedAt: 2026-02-12T03:43:32.332Z
 tags: ["claude-code"]
 series: { id: "claude-code-guide", order: 7 }
 ---

@@ -2,7 +2,7 @@
 title: "NestJS 학습 자료 링크"
 description: "NestJS 공식 문서 영문판과 한글판, Wikidocs의 백엔드 프로그래밍, 번역 Gitbook 링크를 모았다."
 createdAt: 2022-12-05T08:21:39.626Z
-updatedAt: 2026-02-17T10:10:26.246Z
+updatedAt: 2022-12-05T08:43:20.998Z
 tags: []
 ---
 

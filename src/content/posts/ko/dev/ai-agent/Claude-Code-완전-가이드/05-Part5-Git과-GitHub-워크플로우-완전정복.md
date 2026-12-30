@@ -2,7 +2,7 @@
 title: "Claude Code 가이드 05: Git과 GitHub 워크플로우"
 description: "커밋 메시지와 draft PR 자동 작성, git worktree 병렬 작업, 대화형 PR 리뷰, 승인한 명령어 감사 방법을 다룬다."
 createdAt: 2026-02-12T03:42:24.879Z
-updatedAt: 2026-02-17T10:13:38.299Z
+updatedAt: 2026-02-12T03:42:24.879Z
 tags: ["claude-code"]
 series: { id: "claude-code-guide", order: 5 }
 ---

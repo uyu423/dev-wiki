@@ -2,7 +2,7 @@
 title: "Spring Boot Mockito 04: 기본 사용법"
 description: "@Mock과 Mockito.mock()으로 객체를 만들고, 연속 호출, 예외, void 메서드를 stubbing한 뒤 호출을 확인하는 방법이다."
 createdAt: 2023-09-15T09:15:08.299Z
-updatedAt: 2026-02-17T10:11:52.326Z
+updatedAt: 2023-09-15T10:13:43.316Z
 tags: []
 series: { id: "spring-boot-mockito-series", order: 4 }
 ---

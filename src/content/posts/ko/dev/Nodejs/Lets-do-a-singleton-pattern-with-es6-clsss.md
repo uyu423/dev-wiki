@@ -2,7 +2,7 @@
 title: "ES6 class로 싱글톤 패턴 구현하기"
 description: "require나 import로 다른 파일에서 불러와도 같은 메모리를 쓰는지 확인해 봤다. 결론부터 뱉자면 싱글톤은 유지된다."
 createdAt: 2022-11-24T04:40:51.154Z
-updatedAt: 2026-02-17T10:09:07.123Z
+updatedAt: 2022-11-24T04:40:51.154Z
 tags: ["singleton","nodejs"]
 ---
 

@@ -2,7 +2,7 @@
 title: "에이전트 공장 01: Claude Code가 강한 이유"
 description: "컨텍스트 엔지니어링, 서브 에이전트, 병렬 처리를 기능 나열이 아닌 운영 모델의 관점에서 설명한다."
 createdAt: 2026-02-16T21:02:26.709Z
-updatedAt: 2026-02-17T10:15:12.297Z
+updatedAt: 2026-02-17T09:59:00.957Z
 tags: []
 series: { id: "claude-code-agent-factory", order: 1 }
 ---

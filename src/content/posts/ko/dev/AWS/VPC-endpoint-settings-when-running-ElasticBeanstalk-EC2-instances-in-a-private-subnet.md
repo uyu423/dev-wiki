@@ -2,7 +2,7 @@
 title: "Beanstalk private subnet의 VPC endpoint"
 description: "EC2를 private subnet에 띄우면 elasticbeanstalk, cloudformation 등의 VPC endpoint를 만들어야 인스턴스가 정상 프로비저닝된다."
 createdAt: 2022-11-26T15:31:40.385Z
-updatedAt: 2026-02-17T10:08:03.172Z
+updatedAt: 2022-11-26T15:36:45.983Z
 tags: ["ec2","elasticbeanstalk","aws","vpc"]
 ---
 

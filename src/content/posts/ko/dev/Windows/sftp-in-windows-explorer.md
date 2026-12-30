@@ -2,7 +2,7 @@
 title: "Windows 탐색기에서 SFTP 폴더 쓰기"
 description: "WinFsp와 SSHFS-Win을 설치해 네트워크 드라이브로 연결한다. 홈 디렉토리 밖은 마운트해 두면 접근할 수 있다."
 createdAt: 2023-02-19T11:44:01.082Z
-updatedAt: 2026-02-17T10:10:18.264Z
+updatedAt: 2023-02-19T11:46:16.253Z
 tags: ["sftp","windows"]
 ---
 

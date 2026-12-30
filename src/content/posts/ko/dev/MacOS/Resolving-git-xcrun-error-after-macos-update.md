@@ -2,7 +2,7 @@
 title: "macOS 업데이트 후 git의 xcrun: error 해결"
 description: "업데이트할 때마다 곧잘 생기는 invalid active developer path 에러는 Xcode Command Line Tools를 다시 설치하면 해결된다."
 createdAt: 2022-12-19T14:50:03.519Z
-updatedAt: 2026-02-17T10:08:52.990Z
+updatedAt: 2022-12-19T14:50:19.968Z
 tags: []
 ---
 

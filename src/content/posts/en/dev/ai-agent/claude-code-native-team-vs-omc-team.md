@@ -2,7 +2,7 @@
 title: "Claude Code native team vs OMC Team/Swarm architecture"
 description: "OMC Team wraps the native team tools of Claude Code and adds orchestration. How the layers work inside and which one to use in which case."
 createdAt: 2026-02-17T11:01:20.248Z
-updatedAt: 2026-02-17T11:01:21.441Z
+updatedAt: 2026-02-17T11:01:20.248Z
 tags: ["ai-agent","oh-my-claudecode","multi-agent","orchestration","architecture","swarm","team","claude-code"]
 ---
 

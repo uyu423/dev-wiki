@@ -2,7 +2,7 @@
 title: "Spring Boot Mockito 02: 기본 개념"
 description: "Mocking이 필요한 이유, Stubbing, Mocking, Spying의 차이, 객체 생성부터 호출 검증까지의 핵심 API를 설명한다."
 createdAt: 2023-09-15T08:57:56.887Z
-updatedAt: 2026-02-17T10:11:48.328Z
+updatedAt: 2023-09-22T05:10:05.030Z
 tags: []
 series: { id: "spring-boot-mockito-series", order: 2 }
 ---

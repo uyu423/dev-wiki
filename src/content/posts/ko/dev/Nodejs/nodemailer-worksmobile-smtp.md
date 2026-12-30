@@ -2,7 +2,7 @@
 title: "Nodemailer로 WorksMobile SMTP 메일 보내기"
 description: "네이버 WorksMobile SMTP는 외부 앱 비밀번호가 필요하다. 587, 465 포트 설정과 TypeScript 예제, 인증 실패 대처를 담았다."
 createdAt: 2026-02-15T16:58:49.233Z
-updatedAt: 2026-02-17T10:14:36.296Z
+updatedAt: 2026-02-16T13:16:23.864Z
 tags: []
 ---
 

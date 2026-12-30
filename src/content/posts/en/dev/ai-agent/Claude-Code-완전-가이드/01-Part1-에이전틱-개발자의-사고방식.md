@@ -2,7 +2,7 @@
 title: "Claude Code Guide 01: The agentic developer mindset"
 description: "Breaking big problems into small ones, choosing between plan mode and YOLO mode, and strategies for keeping the context under control."
 createdAt: 2026-02-17T10:14:42.725Z
-updatedAt: 2026-02-17T10:14:43.884Z
+updatedAt: 2026-02-17T10:14:42.725Z
 tags: ["claude-code"]
 series: { id: "claude-code-guide", order: 1 }
 ---

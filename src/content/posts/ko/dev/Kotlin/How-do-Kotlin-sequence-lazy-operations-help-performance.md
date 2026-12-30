@@ -2,7 +2,7 @@
 title: "Kotlin Sequence의 지연 연산이 성능에 주는 도움"
 description: "Sequence는 반복을 시작하기 전까지 연산을 실행하지 않고 필요한 요소만 처리해 불필요한 작업을 줄인다."
 createdAt: 2022-12-22T09:58:59.616Z
-updatedAt: 2026-02-17T10:08:47.296Z
+updatedAt: 2022-12-24T19:28:55.306Z
 tags: ["kotlin","lambda"]
 ---
 

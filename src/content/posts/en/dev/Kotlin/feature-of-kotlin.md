@@ -2,7 +2,7 @@
 title: "Kotlin features compared with Java"
 description: "Concise syntax, null safety, data classes, extension functions, type inference, coroutines and Java interoperability, side by side."
 createdAt: 2022-12-24T19:07:03.704Z
-updatedAt: 2026-02-17T10:12:34.289Z
+updatedAt: 2022-12-24T19:22:20.382Z
 tags: ["kotlin"]
 ---
 

@@ -2,7 +2,7 @@
 title: "MySQL EXPLAIN으로 쿼리 성능 분석하기"
 description: "EXPLAIN SELECT 결과의 컬럼이 각각 무엇을 뜻하는지 예제로 읽고 인덱스, WHERE, ORDER BY를 고치는 방법을 적었다."
 createdAt: 2023-03-08T19:19:33.299Z
-updatedAt: 2026-02-17T10:08:14.524Z
+updatedAt: 2023-03-08T19:25:36.839Z
 tags: ["database","mysql"]
 ---
 

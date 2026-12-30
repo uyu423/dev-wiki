@@ -2,7 +2,7 @@
 title: "Oh My OpenCode vs Oh My ClaudeCode 비교"
 description: "두 오케스트레이션 플러그인의 철학, 에이전트와 훅, 실행 모드, 강점과 약점을 비교하고 상황별 선택법을 정리했다."
 createdAt: 2026-02-13T02:21:07.876Z
-updatedAt: 2026-02-17T10:14:02.401Z
+updatedAt: 2026-02-13T02:21:07.876Z
 tags: ["opencode","claude-code","ai-agent","oh-my-opencode","oh-my-claudecode","sisyphus","multi-agent","orchestration","llm"]
 ---
 

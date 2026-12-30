@@ -2,7 +2,7 @@
 title: "requarks-wiki-mcp — Wiki.js MCP Server"
 description: "让 AI 代理把 Wiki.js 实例当作知识库使用的 MCP 服务器，提供 19 个读取工具和 10 个写入工具、多层写入安全机制以及对 LLM 友好的错误处理。"
 createdAt: 2026-02-16T13:42:23.412Z
-updatedAt: 2026-02-17T10:14:54.333Z
+updatedAt: 2026-02-16T13:42:23.412Z
 tags: ["mcp","wikijs","typescript","graphql","knowledge-base","ai-agent","claude-code"]
 ---
 

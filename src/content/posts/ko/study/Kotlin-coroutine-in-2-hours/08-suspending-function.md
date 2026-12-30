@@ -2,7 +2,7 @@
 title: "코틀린 코루틴 08: suspending function"
 description: "suspend 함수가 다른 suspend 함수를 부를 수 있는 원리와 coroutineScope, withContext, withTimeout 사용법을 다룬다."
 createdAt: 2024-07-22T06:05:17.969Z
-updatedAt: 2026-02-17T10:10:44.307Z
+updatedAt: 2024-07-30T09:46:33.215Z
 tags: ["coroutine","study","kotlin"]
 series: { id: "kotlin-coroutine-in-2-hours", order: 8 }
 ---

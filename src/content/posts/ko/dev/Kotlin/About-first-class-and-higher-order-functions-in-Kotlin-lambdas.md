@@ -2,7 +2,7 @@
 title: "Kotlin 람다의 일급 함수와 고차 함수"
 description: "함수를 변수에 담고 인수로 넘기고 결과로 반환하는 예제로 일급 함수와 고차 함수가 무엇인지 설명한다."
 createdAt: 2022-12-22T10:17:44.669Z
-updatedAt: 2026-02-17T10:08:45.875Z
+updatedAt: 2022-12-24T19:33:48.821Z
 tags: ["lambda","kotlin"]
 ---
 

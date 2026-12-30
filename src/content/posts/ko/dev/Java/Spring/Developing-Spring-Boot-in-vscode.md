@@ -2,7 +2,7 @@
 title: "VS Code로 Spring Boot 개발하기"
 description: "JDK 설치, 확장 설치, 프로젝트 생성, Maven 실행까지 따라간 기록이다. 지금은 얌전히 IntelliJ를 쓴다."
 createdAt: 2022-11-24T04:40:59.243Z
-updatedAt: 2026-02-17T10:11:34.286Z
+updatedAt: 2022-11-24T08:35:23.143Z
 tags: ["springboot","vscode"]
 ---
 

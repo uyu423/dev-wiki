@@ -2,7 +2,7 @@
 title: "Oh My OpenCode vs Oh My ClaudeCode compared"
 description: "Philosophy, agents, hooks, execution modes, strengths and weaknesses of the two orchestration plugins, and which one to pick for what."
 createdAt: 2026-02-13T06:44:45.240Z
-updatedAt: 2026-02-17T10:14:12.359Z
+updatedAt: 2026-02-13T06:45:55.008Z
 tags: ["ai-agent","oh-my-claudecode","sisyphus","multi-agent","orchestration","llm","claude-code","oh-my-opencode","opencode"]
 ---
 

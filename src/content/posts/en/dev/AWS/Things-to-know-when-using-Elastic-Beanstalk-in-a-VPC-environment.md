@@ -2,7 +2,7 @@
 title: "Things to know when running Elastic Beanstalk in a VPC"
 description: "VPC, DNS, subnet and security group settings to check when an Elastic Beanstalk environment in a custom VPC cannot reach the internet."
 createdAt: 2022-12-24T20:49:42.720Z
-updatedAt: 2026-02-17T10:12:06.286Z
+updatedAt: 2022-12-24T21:00:07.477Z
 tags: ["elasticbeanstalk","elasticip","vpc","aws","english"]
 ---
 

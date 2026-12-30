@@ -2,7 +2,7 @@
 title: "Node.js 이벤트 루프의 단계별 동작"
 description: "싱글 스레드 이벤트 루프가 non-blocking I/O를 처리하는 방식을 timers, poll, check 등 단계와 의사 코드로 설명한다."
 createdAt: 2022-12-26T12:35:42.101Z
-updatedAt: 2026-02-17T10:09:10.311Z
+updatedAt: 2022-12-26T14:30:17.422Z
 tags: ["v8","nodejs"]
 ---
 

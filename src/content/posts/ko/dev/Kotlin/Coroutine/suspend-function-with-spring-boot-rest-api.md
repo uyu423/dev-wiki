@@ -2,7 +2,7 @@
 title: "Spring Boot에서 suspend 함수로 비동기 API 만들기"
 description: "Spring MVC 기준으로 서비스와 컨트롤러에 suspend 함수를 쓰는 방법과 WebFlux, runBlocking 관련 고려사항, 테스트를 적었다."
 createdAt: 2024-07-19T09:33:01.696Z
-updatedAt: 2026-02-17T10:11:40.286Z
+updatedAt: 2024-07-19T09:34:16.466Z
 tags: ["coroutine","springboot","kotlin"]
 ---
 

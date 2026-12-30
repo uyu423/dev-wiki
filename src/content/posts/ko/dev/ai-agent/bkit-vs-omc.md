@@ -2,7 +2,7 @@
 title: "bkit vs Oh My ClaudeCode 플러그인 비교"
 description: "구조와 품질 보증이 먼저면 bkit, 속도와 병렬화가 먼저면 OMC다. 2026-02-15 공개 자료 기준으로 철학과 장단점을 비교했다."
 createdAt: 2026-02-15T07:47:48.303Z
-updatedAt: 2026-02-17T10:14:34.404Z
+updatedAt: 2026-02-15T07:47:48.303Z
 tags: ["ai-agent","pdca","bkit","workflow","plugin","orchestration","claude-code","oh-my-claudecode","context-engineering"]
 ---
 

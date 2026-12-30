@@ -2,7 +2,7 @@
 title: "네이버 블로그 검색 상위 노출 SEO 팁"
 description: "제목과 메타 설명의 키워드, 정기 업데이트, 태그, 백링크 등을 물었을 때 ChatGPT가 답한 내용을 무지성으로 기록해 둔 것이다."
 createdAt: 2023-01-19T07:07:04.853Z
-updatedAt: 2026-02-17T10:11:24.303Z
+updatedAt: 2023-01-19T07:33:50.744Z
 tags: ["tips","seo","naver"]
 ---
 

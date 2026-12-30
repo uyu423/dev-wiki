@@ -2,7 +2,7 @@
 title: "Claude Code: The Complete Guide (70 Power Tips from Hackathon Winners)"
 description: "Tips from ykdojo and Ado Kukic on Claude Code, gathered into one guide with commands, scripts and configuration files. Index of all parts."
 createdAt: 2026-02-17T10:12:05.857Z
-updatedAt: 2026-02-17T10:19:46.155Z
+updatedAt: 2026-02-17T10:12:05.857Z
 tags: ["guide","ai-agent","claude-code"]
 ---
 

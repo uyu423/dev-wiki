@@ -2,7 +2,7 @@
 title: "Java에서 ffmpeg 품질과 CPU 사용량 조절하기"
 description: "CRF와 Audio Quality Scale로 화질과 용량을 맞추고 -threads로 CPU 점유를 제한하는 방법을 테스트 결과와 함께 적었다."
 createdAt: 2023-01-25T10:23:02.739Z
-updatedAt: 2026-02-17T10:08:40.182Z
+updatedAt: 2023-01-25T13:31:17.453Z
 tags: ["ffmpeg","java"]
 ---
 

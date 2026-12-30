@@ -2,7 +2,7 @@
 title: "Receiving LocalDateTime with @RequestParam in Spring Boot"
 description: "A query string arrives as a String, so binding it throws ConversionFailedException until API and caller agree on a DateTimeFormat."
 createdAt: 2022-12-24T19:39:41.600Z
-updatedAt: 2026-02-17T10:12:56.423Z
+updatedAt: 2022-12-24T19:39:41.600Z
 tags: []
 ---
 

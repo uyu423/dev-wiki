@@ -2,7 +2,7 @@
 title: "Claude Code 네이티브 팀과 OMC Team/Swarm 비교"
 description: "OMC Team은 네이티브 팀 도구를 감싸 오케스트레이션을 더한 레이어다. 내부 동작과 상황별로 무엇을 쓸지 분석했다."
 createdAt: 2026-02-17T10:56:05.002Z
-updatedAt: 2026-02-17T10:56:06.202Z
+updatedAt: 2026-02-17T10:56:05.002Z
 tags: ["multi-agent","ai-agent","claude-code","team","swarm","architecture","orchestration","oh-my-claudecode"]
 ---
 

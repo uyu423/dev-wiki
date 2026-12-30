@@ -2,7 +2,7 @@
 title: "Claude Code Guide 02: Setup and essential commands"
 description: "Build the basics with a custom status line showing tokens and Git state, the slash commands you need and a short, useful CLAUDE.md."
 createdAt: 2026-02-17T10:15:30.489Z
-updatedAt: 2026-02-17T10:15:31.636Z
+updatedAt: 2026-02-17T10:15:30.489Z
 tags: ["claude-code"]
 series: { id: "claude-code-guide", order: 2 }
 ---

@@ -2,7 +2,7 @@
 title: "Atom 에디터의 Python 패키지"
 description: "자동완성의 autocomplete-python, 정의 이동의 python-tools, PEP8 들여쓰기를 맞추는 python-indent를 적었다."
 createdAt: 2022-11-24T04:40:22.407Z
-updatedAt: 2026-02-17T10:08:05.987Z
+updatedAt: 2022-11-24T08:05:20.713Z
 tags: ["python","atom"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Elastic Beanstalk에서 HTTP를 HTTPS로 리다이렉트하기"
 description: "EB 구성 화면에는 리다이렉트 설정이 없다. EC2 로드밸런서의 80 포트 리스너를 직접 Redirect로 바꿔야 한다."
 createdAt: 2022-11-26T20:31:42.413Z
-updatedAt: 2026-02-17T10:08:01.724Z
+updatedAt: 2022-11-26T20:32:12.959Z
 tags: ["ec2","elasticbeanstalk","aws"]
 ---
 

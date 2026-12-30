@@ -2,7 +2,7 @@
 title: "Claude Agent 가이드 4: Multi-Agent와 프롬프트"
 description: "Claude 4.6 Agent Teams의 설계 원칙과 Multi-Agent 패턴, System Prompt 작성과 CLAUDE.md 활용법을 다룬다."
 createdAt: 2026-02-13T13:36:34.789Z
-updatedAt: 2026-02-17T10:14:24.347Z
+updatedAt: 2026-02-13T14:18:55.146Z
 tags: []
 series: { id: "claude-agent-guide", order: 4 }
 ---

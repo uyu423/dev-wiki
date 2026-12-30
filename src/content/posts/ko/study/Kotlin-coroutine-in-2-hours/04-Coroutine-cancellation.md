@@ -2,7 +2,7 @@
 title: "코틀린 코루틴 04: 코루틴의 취소"
 description: "컴퓨팅 자원을 아끼려면 취소해야 하고, 코루틴도 취소에 협조해야 한다. delay()나 yield()에서 취소를 확인하는 원리를 본다."
 createdAt: 2024-07-21T17:12:17.694Z
-updatedAt: 2026-02-17T10:10:36.281Z
+updatedAt: 2024-07-30T09:44:12.599Z
 tags: ["study","coroutine","kotlin"]
 series: { id: "kotlin-coroutine-in-2-hours", order: 4 }
 ---

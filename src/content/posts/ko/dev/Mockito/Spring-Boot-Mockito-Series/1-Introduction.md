@@ -2,7 +2,7 @@
 title: "Spring Boot Mockito 01: 소개"
 description: "테스트가 왜 중요한지, Mockito의 장점과 핵심 기능은 무엇인지, Spring Boot와 함께 쓸 때 주의할 점을 짚는 첫 편이다."
 createdAt: 2023-09-15T08:24:20.819Z
-updatedAt: 2026-02-17T10:11:42.285Z
+updatedAt: 2023-09-22T04:57:17.300Z
 tags: []
 series: { id: "spring-boot-mockito-series", order: 1 }
 ---

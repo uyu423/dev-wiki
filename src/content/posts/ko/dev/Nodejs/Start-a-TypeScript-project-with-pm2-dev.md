@@ -2,7 +2,7 @@
 title: "pm2-dev로 TypeScript 프로젝트 띄우기"
 description: "pm2를 이미 쓴다면 nodemon 대신 pm2-dev를 쓸 수 있다. --interpreter 옵션에 ts-node를 지정해 .ts 파일을 띄운다."
 createdAt: 2022-11-24T04:40:53.123Z
-updatedAt: 2026-02-17T10:09:08.543Z
+updatedAt: 2022-11-24T08:27:56.058Z
 tags: ["pm2","typescript","nodejs"]
 ---
 

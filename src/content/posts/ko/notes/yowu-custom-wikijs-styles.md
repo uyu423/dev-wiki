@@ -2,7 +2,7 @@
 title: "Wiki.js 가독성을 높이는 커스텀 CSS 테마"
 description: "기본 스타일을 유지하며 타이포그래피, 코드 블록, 테이블, 콜아웃을 다시 정의했다. 적용 방법과 주의 사항, 전체 코드를 담았다."
 createdAt: 2026-02-16T16:23:39.840Z
-updatedAt: 2026-02-17T10:15:08.449Z
+updatedAt: 2026-02-16T16:37:35.462Z
 tags: ["wikijs","custom-style","theme","css","ui-ux"]
 ---
 

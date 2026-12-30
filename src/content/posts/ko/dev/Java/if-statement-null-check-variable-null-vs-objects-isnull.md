@@ -2,7 +2,7 @@
 title: "Java null 체크: == null과 Objects.isNull()"
 description: "Objects.isNull()은 Predicate로 쓰라고 만든 메서드라 if문에는 맞지 않는다는 의견과 성능 차이 논란을 정리했다."
 createdAt: 2023-04-04T02:44:38.925Z
-updatedAt: 2026-02-17T10:08:41.606Z
+updatedAt: 2023-10-06T07:05:56.330Z
 tags: []
 ---
 

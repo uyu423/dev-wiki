@@ -2,7 +2,7 @@
 title: "How Kotlin's lazy sequence operations help performance"
 description: "A Sequence runs nothing until you iterate it and processes only the elements it needs, which avoids work on the whole collection."
 createdAt: 2022-12-24T19:27:57.210Z
-updatedAt: 2026-02-17T10:12:30.267Z
+updatedAt: 2022-12-24T19:47:43.979Z
 tags: ["kotlin","english","lambda"]
 ---
 

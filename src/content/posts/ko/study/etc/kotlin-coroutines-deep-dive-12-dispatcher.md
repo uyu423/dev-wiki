@@ -2,7 +2,7 @@
 title: "코틀린 코루틴 Deep Dive 12장: 디스패처"
 description: "코루틴이 어느 스레드에서 돌지는 디스패처가 정한다. Default, Main, IO, 제한 디스패처, 가상 스레드와 성능 비교를 다룬다."
 createdAt: 2024-08-26T11:27:53.356Z
-updatedAt: 2026-02-17T10:13:06.335Z
+updatedAt: 2024-08-26T14:31:25.984Z
 tags: []
 ---
 

@@ -2,7 +2,7 @@
 title: "HTTP/3와 QUIC: HTTP/1.x, HTTP/2와 비교"
 description: "UDP 기반 QUIC을 쓰는 HTTP/3가 이전 버전과 어떻게 다른지, 서버와 클라이언트에서 쓰려면 무엇이 필요한지 정리했다."
 createdAt: 2023-04-19T05:35:30.498Z
-updatedAt: 2026-02-17T10:09:01.494Z
+updatedAt: 2023-04-19T05:37:55.741Z
 tags: ["quic","http"]
 ---
 

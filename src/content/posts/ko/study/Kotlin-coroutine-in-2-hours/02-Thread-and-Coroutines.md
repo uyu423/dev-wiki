@@ -2,7 +2,7 @@
 title: "코틀린 코루틴 02: 스레드와 코루틴"
 description: "프로세스와 스레드의 관계에 빗대되 차이도 짚는다. 코루틴 코드는 스레드가 있어야 실행되며 스레드보다 작은 단위다."
 createdAt: 2024-07-21T16:11:48.461Z
-updatedAt: 2026-02-17T10:10:32.304Z
+updatedAt: 2024-07-30T09:42:51.314Z
 tags: ["coroutine","study","kotlin"]
 series: { id: "kotlin-coroutine-in-2-hours", order: 2 }
 ---

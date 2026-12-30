@@ -2,7 +2,7 @@
 title: "EUC-KR 파일을 UTF-8로 바꾸는 iconv 명령어"
 description: "터미널에서 iconv에 원본 인코딩과 대상 인코딩을 지정해 파일을 변환하는 명령과 예시를 짧게 적어 둔 메모다."
 createdAt: 2022-11-24T04:41:07.577Z
-updatedAt: 2026-02-17T10:09:30.259Z
+updatedAt: 2022-12-05T05:50:26.731Z
 tags: ["encoding","terminal"]
 ---
 

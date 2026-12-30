@@ -2,7 +2,7 @@
 title: "Claude Code 완전 가이드: 해커톤 우승자의 70가지 파워 팁"
 description: "ykdojo와 Ado Kukic의 Claude Code 팁을 묶어 번역한 PDF를 위키 문서로 옮긴 것이다. 명령어와 설정 파일을 곁들인 14편의 목차다."
 createdAt: 2026-02-12T03:38:17.740Z
-updatedAt: 2026-02-17T10:13:28.274Z
+updatedAt: 2026-02-17T09:57:03.487Z
 tags: []
 ---
 

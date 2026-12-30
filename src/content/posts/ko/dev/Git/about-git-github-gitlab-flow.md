@@ -2,7 +2,7 @@
 title: "Git Flow, GitHub Flow, GitLab Flow 비교와 예제"
 description: "큰 프로젝트에 맞는 Git Flow부터 GitHub Flow, GitLab Flow까지 브랜치 구성 요소와 작업 예시로 비교한다."
 createdAt: 2023-03-16T02:50:43.656Z
-updatedAt: 2026-02-17T10:08:28.700Z
+updatedAt: 2023-03-17T06:50:14.080Z
 tags: ["gitlab","gitflow","git","github"]
 ---
 

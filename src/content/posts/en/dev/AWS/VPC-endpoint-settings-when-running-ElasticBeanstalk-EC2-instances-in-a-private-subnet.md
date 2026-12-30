@@ -2,7 +2,7 @@
 title: "VPC endpoints for Elastic Beanstalk in a private subnet"
 description: "EC2 instances in a private subnet provision properly only after you create VPC endpoints for elasticbeanstalk, cloudformation and more."
 createdAt: 2022-12-24T20:55:11.583Z
-updatedAt: 2026-02-17T10:12:08.277Z
+updatedAt: 2022-12-24T20:57:45.520Z
 tags: ["vpc","aws","elasticbeanstalk","ec2","english"]
 ---
 

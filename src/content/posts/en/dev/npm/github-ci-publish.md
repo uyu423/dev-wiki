@@ -2,7 +2,7 @@
 title: "Automated npm Package Publishing with GitHub Actions"
 description: "Publish npm packages from GitHub Actions with token-free Trusted Publishing (OIDC) or a Granular Access Token, compared with setup steps."
 createdAt: 2026-02-12T12:42:10.335Z
-updatedAt: 2026-02-17T10:14:00.370Z
+updatedAt: 2026-02-12T12:42:10.335Z
 tags: ["automation","npm","github-actions","ci-cd","trusted-publishing","oidc","devops"]
 ---
 

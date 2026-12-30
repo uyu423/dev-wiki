@@ -2,7 +2,7 @@
 title: "Automating Releases with requarks/changelog-action"
 description: "Generate a changelog from Conventional Commits and publish a GitHub Release with requarks/changelog-action, with settings and a working example."
 createdAt: 2026-02-13T05:05:22.477Z
-updatedAt: 2026-02-17T10:14:06.350Z
+updatedAt: 2026-02-13T05:05:22.477Z
 tags: ["ci-cd","conventional-commits","release","changelog","automation","github-actions"]
 ---
 

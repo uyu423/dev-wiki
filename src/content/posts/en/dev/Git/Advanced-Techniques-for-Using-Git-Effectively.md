@@ -2,7 +2,7 @@
 title: "Advanced Techniques for Using Git Effectively"
 description: "What rebase, interactive rebase, cherry-pick, stash and reflog are good for, when to be careful with them and which commands to run."
 createdAt: 2023-02-17T17:13:28.377Z
-updatedAt: 2026-02-17T10:12:10.263Z
+updatedAt: 2023-02-17T17:27:42.621Z
 tags: ["git"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Git cherry-pick: applying only the commits you need"
 description: "How to apply single commits to another branch without merging the whole branch, with a hotfix example and the pitfalls to watch for."
 createdAt: 2023-02-17T17:18:25.616Z
-updatedAt: 2026-02-17T10:12:12.259Z
+updatedAt: 2023-02-17T17:27:51.245Z
 tags: ["git"]
 ---
 

@@ -2,7 +2,7 @@
 title: "에이전트 공장 03: 서브 에이전트 설계"
 description: "서브 에이전트는 프롬프트 저장이 아니라 라우팅, 격리, 비용 최적화 장치다. description, 도구, 모델, 권한 설계를 다룬다."
 createdAt: 2026-02-16T21:04:05.754Z
-updatedAt: 2026-02-17T10:15:16.391Z
+updatedAt: 2026-02-17T10:01:02.462Z
 tags: []
 series: { id: "claude-code-agent-factory", order: 3 }
 ---

@@ -2,7 +2,7 @@
 title: "Spring Boot Mockito 11: FixtureMonkey (부록)"
 description: "복잡한 테스트 데이터를 만들기 어려울 때 FixtureMonkey의 giveMe()로 객체를 생성해 Mockito와 함께 쓰는 방법이다."
 createdAt: 2023-10-06T07:17:34.025Z
-updatedAt: 2026-02-17T10:11:46.275Z
+updatedAt: 2023-10-06T07:17:34.025Z
 tags: []
 series: { id: "spring-boot-mockito-series", order: 11 }
 ---

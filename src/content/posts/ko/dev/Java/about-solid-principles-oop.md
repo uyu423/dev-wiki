@@ -2,7 +2,7 @@
 title: "객체지향 설계의 SOLID 원칙"
 description: "Robert C. Martin의 SRP, OCP, LSP, ISP, DIP를 하나씩 설명하고 지켰을 때 유연성과 재사용성이 어떻게 좋아지는지 정리했다."
 createdAt: 2022-12-24T22:39:17.183Z
-updatedAt: 2026-02-17T10:08:38.722Z
+updatedAt: 2022-12-26T11:35:57.262Z
 tags: ["java","oop"]
 ---
 

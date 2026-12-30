@@ -2,7 +2,7 @@
 title: "Ghostty 터미널 설정 파일"
 description: "~/.config/ghostty/config에 두고 쓰는 설정을 그대로 적었다. Elice DigitalCoding ver.H 폰트 파일도 함께 올려 두었다."
 createdAt: 2026-02-14T04:52:45.970Z
-updatedAt: 2026-02-17T10:14:30.262Z
+updatedAt: 2026-02-14T04:52:45.970Z
 tags: []
 ---
 

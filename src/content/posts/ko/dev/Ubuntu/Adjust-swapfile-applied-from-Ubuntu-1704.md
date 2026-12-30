@@ -2,7 +2,7 @@
 title: "Ubuntu 17.04부터 쓰는 swapfile 크기 조절하기"
 description: "스왑이 파티션 대신 /swapfile이라 gparted로는 못 바꾼다. 해제하고 다시 만들어 마운트하는 방법과 우선순위 조절을 적었다."
 createdAt: 2022-11-24T04:41:13.830Z
-updatedAt: 2026-02-17T10:09:42.249Z
+updatedAt: 2025-02-03T09:00:00.246Z
 tags: ["ubuntu","swapfile"]
 ---
 

@@ -2,7 +2,7 @@
 title: "NAVER WORKS SAML SSO 세션 관리와 보안"
 description: "이메일 같은 민감 정보가 담기는 세션을 왜 JWT가 아닌 JWE로 만드는지, CSRF 방어와 감사 로그, 점검 체크리스트를 다룬다."
 createdAt: 2026-02-16T13:15:34.263Z
-updatedAt: 2026-02-17T10:14:46.298Z
+updatedAt: 2026-02-16T14:27:31.772Z
 tags: []
 ---
 

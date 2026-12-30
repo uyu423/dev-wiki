@@ -2,7 +2,7 @@
 title: "에이전트 공장 04: 스킬 레이어와 메타 스킬"
 description: "스킬은 필요할 때만 로드하는 절차 모듈이다. 스킬이 스킬을 만들게 하는 방법과 서브 에이전트와의 경계, 설계 점검 항목을 다룬다."
 createdAt: 2026-02-16T21:04:05.885Z
-updatedAt: 2026-02-17T10:15:20.295Z
+updatedAt: 2026-02-16T21:39:31.997Z
 tags: []
 series: { id: "claude-code-agent-factory", order: 4 }
 ---

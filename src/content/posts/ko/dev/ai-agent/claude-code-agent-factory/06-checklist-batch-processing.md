@@ -2,7 +2,7 @@
 title: "에이전트 공장 06: 체크리스트 배치 실행"
 description: "작업 상태를 YAML 체크리스트로 빼 두고 배치 크기, 재시도, 품질 게이트로 125~200개 작업을 병렬 처리하는 운영 방식이다."
 createdAt: 2026-02-16T21:04:50.275Z
-updatedAt: 2026-02-17T10:15:22.319Z
+updatedAt: 2026-02-17T10:01:02.020Z
 tags: []
 series: { id: "claude-code-agent-factory", order: 6 }
 ---

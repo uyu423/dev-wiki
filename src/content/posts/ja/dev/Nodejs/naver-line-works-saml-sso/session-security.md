@@ -2,7 +2,7 @@
 title: "NAVER WORKS SAML SSO セッション管理とセキュリティ"
 description: "メールアドレスなどを含むセッションを JWT ではなく JWE にする理由と、CSRF 対策、監査ログ、総合チェックリストを扱う。"
 createdAt: 2026-02-16T14:53:36.763Z
-updatedAt: 2026-02-17T10:15:04.331Z
+updatedAt: 2026-02-16T14:53:36.763Z
 tags: ["saml","naver-works","security","session","jwe","sso","line-works"]
 ---
 

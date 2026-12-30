@@ -2,7 +2,7 @@
 title: "Atom 에디터의 TypeScript 패키지"
 description: "atom-typescript와 함께 설치를 권하는 linter, hyperclick, intentions 패키지가 무엇을 해 주는지 적었다."
 createdAt: 2022-11-24T04:40:26.330Z
-updatedAt: 2026-02-17T10:08:08.808Z
+updatedAt: 2022-11-24T08:07:45.333Z
 tags: ["typescript","atom"]
 ---
 

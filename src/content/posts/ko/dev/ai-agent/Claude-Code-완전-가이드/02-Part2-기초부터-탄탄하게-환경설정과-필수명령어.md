@@ -2,7 +2,7 @@
 title: "Claude Code 가이드 02: 환경 설정과 필수 명령어"
 description: "토큰과 Git 상태를 보여 주는 커스텀 상태 라인, 꼭 쓰는 슬래시 명령어, CLAUDE.md 작성법으로 기초를 다진다."
 createdAt: 2026-02-12T03:40:34.437Z
-updatedAt: 2026-02-17T10:13:32.309Z
+updatedAt: 2026-02-12T03:51:39.241Z
 tags: ["claude-code"]
 series: { id: "claude-code-guide", order: 2 }
 ---

@@ -2,7 +2,7 @@
 title: "Nginx VirtualHost와 Proxy 설정하기"
 description: "Apache처럼 도메인 이름에 따라 프록시를 나누는 방법이다. 설정 파일 수정과 심볼릭 링크 관리, HTTPS일 때 추가할 구문을 적었다."
 createdAt: 2022-11-24T08:20:30.225Z
-updatedAt: 2026-02-17T10:10:02.267Z
+updatedAt: 2022-12-14T09:27:19.884Z
 tags: ["virtualhost","nginx","proxy"]
 ---
 

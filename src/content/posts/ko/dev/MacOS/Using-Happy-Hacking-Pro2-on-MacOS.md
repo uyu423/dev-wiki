@@ -2,7 +2,7 @@
 title: "해피해킹 Professional2(HHKB2) macOS 설정"
 description: "딥 스위치 2번과 5번을 켜고, Karabiner나 OS의 보조키 설정에서 Control과 Command를 바꾸는 방법을 적었다."
 createdAt: 2022-11-24T04:40:38.792Z
-updatedAt: 2026-02-17T10:08:57.250Z
+updatedAt: 2022-11-24T08:14:03.559Z
 tags: ["hhkb","macos"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Claude Code 컨텍스트와 토큰 관리 전략"
 description: "컨텍스트가 쌓이면 성능과 비용이 나빠진다. Anthropic 공식 자료를 바탕으로 Claude Code와 API에서 관리하는 방법을 모았다."
 createdAt: 2026-02-17T09:43:30.606Z
-updatedAt: 2026-02-17T10:15:28.341Z
+updatedAt: 2026-02-17T09:43:30.606Z
 tags: ["ai-agent","context-window","compaction","prompt-caching","token","context-engineering","claude-code"]
 ---
 

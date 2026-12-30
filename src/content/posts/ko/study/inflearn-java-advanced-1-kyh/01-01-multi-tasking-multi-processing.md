@@ -2,7 +2,7 @@
 title: "Java 고급 01-01: 멀티태스킹과 멀티프로세싱"
 description: "CPU 코어 하나로 여러 프로그램을 번갈아 실행하는 시분할에서 시작해 멀티태스킹과 멀티프로세싱의 차이를 정리했다."
 createdAt: 2024-07-17T11:17:34.778Z
-updatedAt: 2026-02-17T10:10:50.299Z
+updatedAt: 2024-07-17T11:18:20.195Z
 tags: []
 series: { id: "inflearn-java-advanced-1-kyh", order: 1 }
 ---

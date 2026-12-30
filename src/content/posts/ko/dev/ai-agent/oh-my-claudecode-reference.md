@@ -2,7 +2,7 @@
 title: "Oh My ClaudeCode agents/skills/hooks 레퍼런스"
 description: "OMC에 내장된 항목마다 무엇을 하는지, 왜 만들어졌는지, 언제 쓰고 언제 피해야 하는지를 개발자 관점에서 정리했다."
 createdAt: 2026-02-17T16:06:48.405Z
-updatedAt: 2026-02-17T16:49:11.497Z
+updatedAt: 2026-02-17T16:49:10.244Z
 tags: ["ai-agent","mcp","claude-code","skills","oh-my-claudecode","plugin","hooks","omc","agents"]
 ---
 

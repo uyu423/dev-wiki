@@ -2,7 +2,7 @@
 title: "Wiki.js 2.x 저장소로 AWS S3 사용하기"
 description: "공식 문서에 설명이 없어 적는다. S3 버킷과 IAM access key를 만들고 AWS S3 또는 S3 Generic 방식으로 Storage를 설정한다."
 createdAt: 2022-12-01T13:45:14.526Z
-updatedAt: 2026-02-17T10:10:14.276Z
+updatedAt: 2022-12-01T13:46:20.473Z
 tags: ["wikijs","aws"]
 ---
 
