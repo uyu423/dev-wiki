@@ -2,6 +2,7 @@
 import type { SearchData } from '../components/SearchDialog.astro';
 import { categoryName } from '../data/categories.ts';
 import { fill } from '../i18n/ui.ts';
+import { track } from '../lib/analytics.ts';
 import { formatDate } from '../lib/dates.ts';
 import { bestSections, highlight, nearestTag, queryWords, withoutHeading } from '../lib/search-query.ts';
 import { SearchEngine, type Answer, type PostHit } from './search-engine.ts';
@@ -220,6 +221,14 @@ const setup = (dialog: HTMLDialogElement): void => {
       input.focus();
       void run();
     }
+  });
+  // One event for a finished search, not one for every letter
+  let sent = '';
+  dialog.addEventListener('close', () => {
+    const term = input.value.trim();
+    if (!queryWords(term).length || term === sent) return;
+    sent = term;
+    track({ name: 'search', search_term: term });
   });
   input.addEventListener('input', () => {
     clearTimeout(timer);

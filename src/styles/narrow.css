@@ -11,7 +11,6 @@
   :root{--sticky:76px}
   .grid{--gap:0px}
   .top{flex-wrap:wrap;column-gap:0;padding-top:4px}
-  .langs{order:9;flex-basis:100%;overflow-x:auto;margin-inline:-10px;scrollbar-width:none}
   .home .band .grid{display:block;padding-block:12px 18px}
   .home main.grid{display:block;padding-block:0 40px}
   .home .nav{display:block;position:static;max-height:none;margin-inline:calc(clamp(20px,3.6vw,48px)*-1);padding:10px clamp(10px,3vw,38px);border-bottom:1px solid var(--line);margin-bottom:26px}
@@ -19,7 +18,7 @@
   .home .c1.solo{width:auto}
   .home :is(.c1,.c2) ul{display:flex;columns:auto;overflow-x:auto;scrollbar-width:none}
   /* Inside a scrolling row an outer focus ring would be cut off */
-  .home :is(.c1,.c2) a:focus-visible,.langs a:focus-visible{outline-offset:-3px}
+  .home :is(.c1,.c2) a:focus-visible{outline-offset:-3px}
   .home .c2{padding:0}
   .c1 a,.c2 a{height:auto;min-height:44px;white-space:nowrap}
   .home :is(.c1,.c2) .icon{display:none}
@@ -27,7 +26,7 @@
   .post .band{padding-top:4px}
   .post .top{min-height:64px}
   .post .board{display:block}
-  .post .board :is(.c1,.c2){display:none}
+  .post .here{display:none}
   .path{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:18px}
   .path a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:var(--plate);color:var(--on-plate);border-radius:var(--r);font-weight:700;font-size:15px;text-decoration:none}
   .path .icon{width:16px;height:16px}
@@ -50,10 +49,9 @@
   .sub{font-size:16.5px}
   .brand .name{flex-direction:column;gap:0;font-size:15px}
   .brand .bar{display:none}
+  .langs .now,.top [data-search-open] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .langs summary{gap:4px}
+  .top [data-search-open]{justify-content:center;min-width:44px;padding:0}
+  .top [data-search-open] .icon{width:20px;height:20px}
   .brand .bar+span{font-size:12px;font-weight:500;letter-spacing:.01em}
-}
-
-@media (max-width:360px){
-  .top .tool:not(.side-btn){padding:0 11px}
-  .top .tool:not(.side-btn) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }

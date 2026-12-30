@@ -1,0 +1,33 @@
+---
+// GitHub Pages cannot redirect, so each old address is a small page that leads on.
+import { siteConfig } from '../../site.config.ts';
+import { redirectProblems, REDIRECTS } from '../data/redirects.ts';
+import { isLang } from '../i18n/langs.ts';
+import { UI } from '../i18n/ui.ts';
+import { absolute, getIndex, href } from '../lib/content.ts';
+
+export async function getStaticPaths() {
+  const problems = redirectProblems(REDIRECTS, (await getIndex()).addresses());
+  if (problems.length > 0) throw new Error(`src/data/redirects.ts\n${problems.join('\n')}`);
+  return Object.entries(REDIRECTS).map(([from, to]) => ({ params: { from: decodeURIComponent(from.slice(1)) }, props: { to } }));
+}
+
+const { to } = Astro.props as { to: string };
+const first = to.split('/')[1] ?? '';
+const lang = isLang(first) ? first : 'ko';
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{UI[lang].siteName}</title>
+    {!siteConfig.isProduction && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={absolute(to)} />
+    <meta http-equiv="refresh" content={`0;url=${href(to)}`} />
+  </head>
+  <body>
+    <a href={href(to)}>{UI[lang].home}</a>
+  </body>
+</html>

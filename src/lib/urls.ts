@@ -14,6 +14,8 @@ export const postPath = (lang: Lang, path: string): string => `/${lang}/${encode
 
 export const categoryPath = (lang: Lang, folder: string, page = 1): string => paged(postPath(lang, folder), page);
 
+export const feedPath = (lang: Lang): string => (lang === DEFAULT_LANG ? '/rss.xml' : `/${lang}/rss.xml`);
+
 /** `c#` -> `c-sharp`: a file name with `#`, `?` or `%` cannot be served by GitHub Pages reliably. */
 export const tagSlug = (tag: string): string => tag.replaceAll('#', '-sharp').replace(/[?%]/g, '-');
 

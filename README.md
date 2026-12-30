@@ -9,7 +9,8 @@ Node 24와 pnpm이 필요합니다.
 ```sh
 pnpm install
 pnpm dev       # 개발 서버
-pnpm verify    # 타입 검사, 단위 테스트, 빌드
+pnpm verify    # 타입 검사, 단위 테스트, 빌드, 빌드 결과 검사
+pnpm test:production  # 실제 글을 wiki.yowu.dev 주소로 빌드해 tmp/production에서 검사
 pnpm preview   # 빌드 결과를 GitHub Pages와 같은 주소 규칙으로 확인
 pnpm test:ui   # 브라우저 테스트. CHROME_PATH에 Chrome 실행 파일 경로가 있어야 합니다
 ```
@@ -19,5 +20,13 @@ pnpm test:ui   # 브라우저 테스트. CHROME_PATH에 Chrome 실행 파일 경
 검색 품질과 전송량은 빌드한 뒤 `pnpm search:report 코루틴을 샤드키 nginx`처럼 검색어를 붙여 잽니다. `--lang=en`으로 언어를 바꿉니다. 이 명령에도 `CHROME_PATH`가 필요합니다.
 
 사이트 주소는 환경 변수 `SITE_URL`로 바꿉니다. 기본값은 `site.config.ts`에 있습니다.
+
+## 주소와 검색 노출
+
+- 글을 지우거나 옮기면 `src/data/redirects.ts`에 이전 주소와 새 주소를 한 줄 추가합니다.
+- `tests/data/old-addresses.txt`는 옛 위키의 주소 목록입니다. 하나라도 응답하지 않으면 `pnpm verify`가 실패합니다. 앞에 `?`가 붙은 주소는 글이 아직 없다는 표시이며, 글을 추가하면 `?`를 지워야 합니다.
+- `/sitemap.xml`은 Search Console에 제출한 주소라 바꾸지 않습니다.
+- Google Analytics와 Naver 사이트 확인 태그는 `wiki.yowu.dev`용 빌드에만 들어갑니다.
+- AI가 읽을 수 있게 글 주소에 `.md`를 붙이면 markdown 원문이 나오고, 글 목록은 `/llms.txt`에 있습니다.
 
 진행 상황은 [Issues](https://github.com/uyu423/dev-wiki/issues)에서 관리합니다.

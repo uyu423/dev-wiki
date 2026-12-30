@@ -24,29 +24,40 @@ const ui = UI[lang];
       <span lang="en">YOWU DEV WIKI</span>
     </span>
   </a>
-  {
-    versions.length > 1 && (
-      <nav class="langs" aria-label={ui.language}>
-        <ul class="plain">
-          {versions.map((v) => (
-            <li>
-              <a href={href(v.path)} lang={v.lang} hreflang={v.lang} aria-current={v.lang === lang ? 'true' : undefined}>
-                {LANG_NAMES[v.lang]}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    )
-  }
   <slot />
   <button type="button" class="tool" data-search-open aria-keyshortcuts="/ Meta+K Control+K">
     <Icon name="search" />
     <span>{ui.search}</span>
   </button>
-  <button type="button" class="tool" data-theme-toggle>
-    <Icon name="theme" />
-    <span class="to-dark">{ui.dark}</span>
-    <span class="to-light">{ui.light}</span>
+  {
+    versions.length > 1 && (
+      // Links in a <details>: works without script, and search engines can follow them
+      <details class="langs" data-menu>
+        <summary class="tool">
+          <Icon name="globe" />
+          <span class="sr">{ui.language}: </span>
+          <span class="now">{LANG_NAMES[lang]}</span>
+          <Icon name="chevron" />
+        </summary>
+        <ul class="plain">
+          {versions.map((v) => (
+            <li>
+              <a href={href(v.path)} lang={v.lang} hreflang={v.lang} aria-current={v.lang === lang ? 'true' : undefined}>
+                {LANG_NAMES[v.lang]}
+                {v.lang === lang && <Icon name="check" />}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    )
+  }
+  <button type="button" class="tool icon-only" data-theme-toggle>
+    <span class="to-dark"><Icon name="moon" /><span class="sr">{ui.dark}</span></span>
+    <span class="to-light"><Icon name="sun" /><span class="sr">{ui.light}</span></span>
   </button>
 </header>
+
+<script>
+  import '../scripts/menus.ts';
+</script>

@@ -1,11 +1,13 @@
 ---
 // Home, category and tag lists. They look the same and differ in their set of posts.
 import { categoryName } from '../data/categories.ts';
-import { DEFAULT_LANG, LANGS, type Lang } from '../i18n/langs.ts';
+import { DEFAULT_LANG, type Lang } from '../i18n/langs.ts';
 import { fill, SITE_TITLE, UI } from '../i18n/ui.ts';
 import Base from '../layouts/Base.astro';
-import { getIndex, href } from '../lib/content.ts';
-import { ancestry, inFolder, PAGE_SIZE, paginate, withTag, type Post } from '../lib/site-index.ts';
+import { absolute, getIndex, href } from '../lib/content.ts';
+import { isThinTag, listVersions, pageTitle } from '../lib/seo.ts';
+import { ancestry, folderOf, inFolder, PAGE_SIZE, paginate, withTag, type Post } from '../lib/site-index.ts';
+import { breadcrumbs, webSite } from '../lib/structured-data.ts';
 import { categoryPath, homePath, tagPath } from '../lib/urls.ts';
 import Footer from './Footer.astro';
 import Header from './Header.astro';
@@ -29,19 +31,19 @@ const ui = UI[lang];
 
 const select = (posts: Post[]) => (tag ? withTag(posts, tag) : inFolder(posts, folder));
 const path = (l: Lang, n = 1) => (tag ? tagPath(l, tag, n) : folder ? categoryPath(l, folder, n) : homePath(l, n));
-// A folder that is also a post is a post page in that language, not a version of this list.
-const exists = (l: Lang) =>
-  tag ? index.tags(l).includes(tag) : !folder || (index.hasFolder(l, folder) && (l === lang || !index.post(l, folder)));
 
 const list = paginate(select(index.posts(lang)), page);
 const koreanOnly = page === 1 ? select(index.koreanOnly(lang)) : [];
-const versions = LANGS.filter(exists).map((l) => ({ lang: l, path: path(l) }));
+const versions = listVersions(index, lang, tag ? { tag } : { folder });
+const noindex = tag !== undefined && isThinTag(index, lang, tag);
+// A tag page that stays out of search results is not offered as a version of the others.
+const indexed = versions.filter((v) => !tag || !isThinTag(index, v.lang, tag));
 
 const heading = tag ? `#${tag}` : folder ? ancestry(folder).map(categoryName).join(' / ') : ui.allPosts;
 const count = fill(ui.count, list.total);
 const place = page > 1 ? `, ${fill(ui.page, page)}` : '';
 const isHome = !tag && !folder;
-const title = isHome && page === 1 ? SITE_TITLE : `${heading}${place} | ${ui.siteName}`;
+const title = isHome && page === 1 ? SITE_TITLE : pageTitle(`${heading}${place}`, ui.siteName);
 const category = folder.split('/')[0] || undefined;
 const hasSubs = folder !== '' && index.subfolders(lang, category ?? '').length > 0;
 ---
@@ -52,8 +54,16 @@ const hasSubs = folder !== '' && index.subfolders(lang, category ?? '').length >
   title={title}
   description={`${isHome ? SITE_TITLE : ui.siteName}: ${heading}, ${count}${place}`}
   path={path(lang, page)}
-  versions={page === 1 ? versions : []}
+  versions={page === 1 ? indexed : []}
   category={category}
+  noindex={noindex}
+  jsonLd={page > 1
+    ? []
+    : isHome
+      ? [webSite(lang, absolute)]
+      : folder
+        ? [breadcrumbs(index, lang, folderOf(folder), categoryName(folder), absolute)]
+        : []}
 >
   <a class="skip" href="#_list">{ui.skip}</a>
   <div class="band">

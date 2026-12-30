@@ -5,10 +5,12 @@ import { seriesTitle } from '../data/series.ts';
 import type { Lang } from '../i18n/langs.ts';
 import { fill, UI } from '../i18n/ui.ts';
 import Base from '../layouts/Base.astro';
-import { getIndex, href } from '../lib/content.ts';
+import { absolute, getIndex, href, imagePath, summaryOf } from '../lib/content.ts';
 import { formatDate, isLaterDay } from '../lib/dates.ts';
+import { pageTitle, postVersions } from '../lib/seo.ts';
 import { ancestry, folderOf, inFolder, paginate } from '../lib/site-index.ts';
-import { cutText, readingMinutes } from '../lib/text.ts';
+import { blogPosting, breadcrumbs } from '../lib/structured-data.ts';
+import { readingMinutes } from '../lib/text.ts';
 import { categoryPath, postPath, tagPath } from '../lib/urls.ts';
 import type { RenderInfo } from '../markdown/rehype-wiki.ts';
 import Footer from './Footer.astro';
@@ -17,8 +19,7 @@ import Icon from './Icon.astro';
 import Pager from './Pager.astro';
 import PostRow from './PostRow.astro';
 import RelatedPosts from './RelatedPosts.astro';
-import SubCategories from './SubCategories.astro';
-import TopCategories from './TopCategories.astro';
+import Whereabouts from './Whereabouts.astro';
 
 export interface Props {
   lang: Lang;
@@ -33,18 +34,17 @@ const entry = await getEntry('posts', `${lang}/${path}`);
 if (!post || !entry) throw new Error(`Post not found: ${lang}/${path}`);
 
 const { Content, remarkPluginFrontmatter } = await render(entry);
-const { toc, firstText } = remarkPluginFrontmatter.render as RenderInfo;
+const { toc } = remarkPluginFrontmatter.render as RenderInfo;
 
 const folder = folderOf(path);
 // A post that is also a folder is the page of that category.
 const place = index.hasFolder(lang, path) ? path : folder;
 const below = paginate(inFolder(index.posts(lang), path), 1);
-const versions = index.translations(path).map((l) => ({ lang: l, path: postPath(l, path) }));
+const versions = postVersions(index, path);
 const series = post.series ? index.series(lang, post.series.id) : [];
 const part = series.indexOf(post) + 1;
-const description = post.description || cutText(firstText, 155, lang) || post.title;
+const description = await summaryOf(post);
 const category = place.split('/')[0] || undefined;
-const hasSubs = category !== undefined && index.subfolders(lang, category).length > 0;
 // Read by scripts/search-index.ts: only a page with `data-pagefind-body` gets into the search.
 // The date is a filter, because words in the metadata are searched: `2022` would find every post of that year.
 const searchData = {
@@ -72,12 +72,19 @@ export type PostStrings = typeof strings;
 <Base
   lang={lang}
   kind="post"
-  title={`${post.title} | ${ui.siteName}`}
+  title={pageTitle(post.title, ui.siteName)}
+  shareTitle={post.title}
   description={description}
   path={postPath(lang, path)}
   versions={versions}
   category={category}
   published={post}
+  image={imagePath(post)}
+  markdown={`${postPath(lang, path)}.md`}
+  jsonLd={[
+    blogPosting(post, description, absolute(imagePath(post)), absolute),
+    breadcrumbs(index, lang, folder, post.title, absolute),
+  ]}
 >
   <a class="skip" href="#_content">{ui.skip}</a>
   <div class="band">
@@ -93,16 +100,7 @@ export type PostStrings = typeof strings;
     </Header>
     <div class="wrap">
       <div class="grid board">
-        <nav class="c1 no-print" aria-label={ui.categories}><TopCategories lang={lang} folder={place} /></nav>
-        {
-          hasSubs ? (
-            <nav class="c2 no-print" aria-label={ui.subcategories}>
-              <SubCategories lang={lang} folder={place} />
-            </nav>
-          ) : (
-            <div />
-          )
-        }
+        <Whereabouts lang={lang} folder={place} />
         <header class="c3">
           {
             folder && (

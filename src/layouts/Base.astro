@@ -10,26 +10,43 @@ import '../styles/markdown.css';
 import '../styles/profile.css';
 import '../styles/narrow.css';
 import { siteConfig } from '../../site.config.ts';
+import Analytics from '../components/Analytics.astro';
 import SearchDialog from '../components/SearchDialog.astro';
 import { DEFAULT_LANG, LOCALES, type Lang } from '../i18n/langs.ts';
 import { SITE_TITLE } from '../i18n/ui.ts';
-import { absolute, href } from '../lib/content.ts';
+import { absolute, href, imagePath } from '../lib/content.ts';
+import { scriptJson, type Version } from '../lib/seo.ts';
+import { feedPath } from '../lib/urls.ts';
 
 export interface Props {
   lang: Lang;
   kind: 'home' | 'post';
+  /** The finished <title> */
   title: string;
+  /** Title for share previews, without the site name */
+  shareTitle?: string;
   description: string;
   /** Site path of this page. The 404 page has none. */
   path?: string;
   /** Versions in other languages, this one included */
-  versions?: { lang: Lang; path: string }[];
+  versions?: Version[];
   category?: string | undefined;
   published?: { createdAt: Date; updatedAt: Date };
+  /** Site path of the share picture */
+  image?: string;
+  /** Site path of the markdown source of this page */
+  markdown?: string;
+  /** Leave this page out of search results, but follow its links */
+  noindex?: boolean;
+  jsonLd?: object[];
 }
 
-const { lang, kind, title, description, path, versions = [], category, published } = Astro.props;
+const { lang, kind, title, shareTitle = title, description, path, category, published, markdown } = Astro.props;
+const { image = imagePath(lang), noindex = false, jsonLd = [] } = Astro.props;
+// A page that stays out of search results must not be named as a version of another one.
+const versions = noindex ? [] : (Astro.props.versions ?? []);
 const fallback = versions.find((v) => v.lang === DEFAULT_LANG) ?? versions[0];
+const robots = !siteConfig.isProduction || !path ? 'noindex' : noindex ? 'noindex, follow' : undefined;
 ---
 
 <!doctype html>
@@ -50,20 +67,34 @@ const fallback = versions.find((v) => v.lang === DEFAULT_LANG) ?? versions[0];
     </script>
     <title>{title}</title>
     <meta name="description" content={description} />
-    {(!siteConfig.isProduction || !path) && <meta name="robots" content="noindex" />}
+    {robots && <meta name="robots" content={robots} />}
+    {siteConfig.isProduction && <meta name="naver-site-verification" content="534bf5c5a89c1d9bce85d111f8a3270d4a3a9ed7" />}
     {path && <link rel="canonical" href={absolute(path)} />}
     {versions.length > 1 && versions.map((v) => <link rel="alternate" hreflang={v.lang} href={absolute(v.path)} />)}
     {versions.length > 1 && fallback && <link rel="alternate" hreflang="x-default" href={absolute(fallback.path)} />}
     <meta property="og:site_name" content={SITE_TITLE} />
     <meta property="og:type" content={published ? 'article' : 'website'} />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={shareTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content={LOCALES[lang].replace('-', '_')} />
+    {versions.filter((v) => v.lang !== lang).map((v) => <meta property="og:locale:alternate" content={LOCALES[v.lang].replace('-', '_')} />)}
     {path && <meta property="og:url" content={absolute(path)} />}
+    <meta property="og:image" content={absolute(image)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={shareTitle} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={shareTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absolute(image)} />
     {published && <meta property="article:published_time" content={published.createdAt.toISOString()} />}
     {published && <meta property="article:modified_time" content={published.updatedAt.toISOString()} />}
+    <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={href(feedPath(lang))} />
+    {markdown && <link rel="alternate" type="text/markdown" href={href(markdown)} />}
+    {jsonLd.map((data) => <script is:inline type="application/ld+json" set:html={scriptJson(data)} />)}
     <link rel="icon" href={href('/logo-mark.svg')} type="image/svg+xml" />
     <link rel="stylesheet" href={href(`/fonts/${lang}.css`)} />
+    <Analytics />
   </head>
   <body class={kind}>
     <slot />

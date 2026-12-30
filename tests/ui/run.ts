@@ -5,7 +5,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import puppeteer, { type Browser, type Page } from 'puppeteer-core';
-import { resolveFile, serve } from '../../scripts/serve.ts';
+import { parseSiteUrl } from '../../site.config.ts';
+import { checkDist } from '../../scripts/check-dist.ts';
+import { resolveFile, serve, TYPES } from '../../scripts/serve.ts';
 import { audit } from './audit.ts';
 import { build, htmlFiles, preparePosts } from './build.ts';
 import { searchTests } from './search.ts';
@@ -23,7 +25,10 @@ const WIDTHS = [360, 390, 900, 1440];
 const only = process.argv[2] ?? '';
 
 preparePosts();
-const preview = await build('preview', 'https://uyu423.github.io/dev-wiki');
+const [preview, production] = await Promise.all([
+  build('preview', 'https://uyu423.github.io/dev-wiki'),
+  build('production', 'https://wiki.yowu.dev'),
+]);
 const server = await serve(preview, '/dev-wiki');
 console.log(`built in ${Math.round(performance.now())}ms`);
 
@@ -58,10 +63,11 @@ Object.assign(tests, {
     await page.waitForFunction(() => document.documentElement.dataset.theme === 'light');
     await page.click('[data-theme-toggle]');
     assert.equal(await isDark(page), 'dark');
+    await page.click('.langs summary');
     await Promise.all([page.waitForNavigation(), page.click('.langs a[lang=ja]')]);
     assert.equal(await page.evaluate(() => document.documentElement.lang), 'ja');
     assert.equal(await isDark(page), 'dark');
-    assert.equal(await page.$eval('[data-theme-toggle]', (b) => (b as HTMLElement).innerText.trim()), 'ライト');
+    assert.equal(await page.$eval('[data-theme-toggle]', (b) => (b as HTMLElement).innerText.trim()), 'ライトテーマに切り替え');
   },
   async 'lists are newest first and pages are links'(open) {
     const page = await open('/');
@@ -93,8 +99,55 @@ Object.assign(tests, {
     assert.deepEqual(await langs(await open('/ko/dev/Prometheus/histogram-quantile')), ['ko', 'ja']);
     assert.deepEqual(await langs(await open('/ko/tips/USB-specification-and-speed')), []);
     const page = await open(POST);
+    await page.click('.langs summary');
     await Promise.all([page.waitForNavigation(), page.click('.langs a[lang=es]')]);
     assert.ok(page.url().endsWith(POST.replace('/ko/', '/es/')));
+  },
+  async 'language menu closes with Escape, a click elsewhere and Tab'(open) {
+    for (const width of [1440, 360]) {
+      const page = await open(POST);
+      await page.setViewport({ width, height: 800 });
+      await page.reload({ waitUntil: 'load' }); // no transition of the contents panel
+      const isOpen = () => page.$eval('.langs', (d) => (d as HTMLDetailsElement).open);
+      assert.equal(await isOpen(), false);
+      await page.focus('.langs summary');
+      await page.keyboard.press('Enter');
+      assert.equal(await isOpen(), true);
+      const box = await page.$eval('.langs ul', (u) => u.getBoundingClientRect().toJSON());
+      assert.ok(box.left >= 0 && box.right <= width, `menu from ${box.left} to ${box.right} at ${width}px`);
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Escape');
+      assert.equal(await isOpen(), false);
+      assert.equal(await page.evaluate(() => document.activeElement?.tagName), 'SUMMARY');
+      await page.click('.langs summary');
+      await page.mouse.click(4, 600); // the menu may cover the title on a phone
+      assert.equal(await isOpen(), false);
+      await page.click('.langs summary');
+      await page.focus('[data-theme-toggle]');
+      assert.equal(await isOpen(), false);
+    }
+  },
+  async 'number of categories does not push the text of a post down'(open) {
+    const page = await open(POST);
+    await page.setViewport({ width: 1440, height: 900 });
+    const bottom = () => page.$eval('.band', (b) => b.getBoundingClientRect().bottom);
+    const before = await bottom();
+    // Forty more categories
+    await page.$eval('.panel .c2 ul', (ul) => {
+      for (let i = 0; i < 40; i++) ul.append(ul.firstElementChild!.cloneNode(true));
+    });
+    assert.equal(await bottom(), before);
+    assert.deepEqual(await page.$$eval('.steps a', (a) => a.map((x) => x.textContent.trim())), ['Dev', 'MongoDB']);
+    await page.click('.browse summary');
+    assert.equal(await bottom(), before);
+    const panel = await page.$eval('.panel', (p) => p.getBoundingClientRect().toJSON());
+    assert.ok(panel.left >= 0 && panel.height <= 560, `panel ${JSON.stringify(panel)}`);
+    assert.equal(await page.$eval('.panel .c2 [aria-current=page]', (a) => a.textContent.trim()), 'MongoDB');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.$eval('.browse', (d) => (d as HTMLDetailsElement).open), false);
+    await page.click('.browse summary');
+    await Promise.all([page.waitForNavigation(), page.click('.panel .c1 a[data-cat=tips]')]);
+    assert.ok(page.url().endsWith('/ko/tips'));
   },
   async 'a post that is a folder shows the posts below it'(open) {
     const page = await open('/ko/dev/Prometheus');
@@ -169,6 +222,8 @@ Object.assign(tests, {
       ['/home', '/'],
       ['/ko', '/'],
       ['/ko/home', '/'],
+      ['/ko/projects', '/'],
+      ['/en/book', '/en'],
     ];
     for (const [from = '', to = ''] of cases) {
       const page = await open(from);
@@ -262,8 +317,51 @@ function checkFiles(dir: string, base: string, origin: string, isProduction: boo
   }
   return [...bad];
 }
+const GOOGLE = /google|gstatic|doubleclick/;
+
+tests['no request goes to Google from the preview or from localhost'] = async (open) => {
+  const local = await serve(production, '');
+  try {
+    for (const origin of [server.url, local.url]) {
+      const page = await open('/ko/no/such/page');
+      const urls: string[] = [];
+      page.on('request', (r) => urls.push(r.url()));
+      for (const address of ['/', POST]) await page.goto(origin + address, { waitUntil: 'networkidle0' });
+      assert.deepEqual(urls.filter((u) => GOOGLE.test(new URL(u).hostname)), [], origin);
+      await page.close();
+    }
+  } finally {
+    local.close();
+  }
+};
+
+tests['analytics loads on the real host'] = async (open) => {
+  const page = await open('/');
+  const google: string[] = [];
+  // The production build under its real name, without any request leaving the machine.
+  await page.setRequestInterception(true);
+  page.on('request', (request) => {
+    const url = new URL(request.url());
+    if (url.hostname === 'www.googletagmanager.com') {
+      google.push(url.href);
+      void request.respond({ contentType: 'text/javascript', body: '' });
+      return;
+    }
+    const file = url.hostname === 'wiki.yowu.dev' ? resolveFile(production, url.pathname) : undefined;
+    if (!file) void request.abort('aborted');
+    else void request.respond({ contentType: TYPES[path.extname(file)] ?? 'application/octet-stream', body: fs.readFileSync(file) });
+  });
+  await page.goto(`https://wiki.yowu.dev${POST}`, { waitUntil: 'networkidle0' });
+  assert.deepEqual(google, ['https://www.googletagmanager.com/gtag/js?id=G-E44ZG1HNM0']);
+  const events = await page.evaluate(() => (window.dataLayer as ArrayLike<unknown>[]).map((args) => String(args[0])));
+  assert.deepEqual(events, ['js', 'config']);
+};
+
 tests['files of the preview build'] = async () => {
+  assert.deepEqual(checkDist(preview, parseSiteUrl('https://uyu423.github.io/dev-wiki')), []);
   assert.deepEqual(checkFiles(preview, '/dev-wiki', 'https://uyu423.github.io', false), []);
+  const markdown = fs.readFileSync(path.join(preview, `${POST}.md`), 'utf8');
+  assert.ok(markdown.includes(`- Canonical: https://uyu423.github.io/dev-wiki${POST}\n`));
   const html = fs.readFileSync(path.join(preview, `${POST}.html`), 'utf8');
   assert.match(html, new RegExp(`<link rel="canonical" href="https://uyu423\\.github\\.io/dev-wiki${POST}"`));
   assert.equal(html.match(/rel="alternate" hreflang=/g)?.length, 6);
@@ -274,10 +372,14 @@ tests['files of the preview build'] = async () => {
   assert.match(odd, /<title>Java 1\.8 (&lt;|<)람다/);
 };
 tests['files of the production build'] = async () => {
-  const dir = await build('production', 'https://wiki.yowu.dev');
-  assert.deepEqual(checkFiles(dir, '', 'https://wiki.yowu.dev', true), []);
-  const css = fs.readdirSync(path.join(dir, '_astro')).filter((f) => f.endsWith('.css'));
-  for (const f of css) assert.ok(!fs.readFileSync(path.join(dir, '_astro', f), 'utf8').includes('/dev-wiki'));
+  assert.deepEqual(checkDist(production, parseSiteUrl('https://wiki.yowu.dev')), []);
+  assert.deepEqual(checkFiles(production, '', 'https://wiki.yowu.dev', true), []);
+  const css = fs.readdirSync(path.join(production, '_astro')).filter((f) => f.endsWith('.css'));
+  for (const f of css) assert.ok(!fs.readFileSync(path.join(production, '_astro', f), 'utf8').includes('/dev-wiki'));
+  // The fixtures have one post with the tag `java` and more with `mongodb`.
+  const tag = (name: string) => fs.readFileSync(path.join(production, `ko/tags/${name}.html`), 'utf8');
+  const thin = fs.readdirSync(path.join(production, 'ko/tags')).filter((f) => tag(f.slice(0, -5)).includes('content="noindex, follow"'));
+  assert.ok(thin.length > 0, 'no thin tag page in the fixtures');
 };
 
 const queue = Object.entries(tests).filter(([name]) => name.includes(only));
