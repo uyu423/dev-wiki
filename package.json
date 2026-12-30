@@ -16,7 +16,11 @@
     "test:production": "node tests/production.ts",
     "check:dist": "node scripts/check-dist.ts",
     "post:find": "node scripts/post-find.ts",
-    "verify":"pnpm check && pnpm test && pnpm post:check --all --errors-only && pnpm build && pnpm check:dist",
+    "post:new": "node scripts/post-new.ts",
+    "post:touch": "node scripts/post-touch.ts",
+    "post:check": "node scripts/post-check.ts",
+    "post:translations": "node scripts/post-translations.ts",
+    "verify": "pnpm check && pnpm test && pnpm post:check --all --errors-only && pnpm build && pnpm check:dist",
     "shots": "node scripts/shots.ts",
     "search:report": "node scripts/search-report.ts",
     "fonts:code": "node scripts/slice-code-font.mjs"
