@@ -57,10 +57,11 @@ Object.assign(tests, {
     await page.waitForFunction(() => document.documentElement.dataset.theme === 'light');
     await page.click('[data-theme-toggle]');
     assert.equal(await isDark(page), 'dark');
+    await page.click('.langs summary');
     await Promise.all([page.waitForNavigation(), page.click('.langs a[lang=ja]')]);
     assert.equal(await page.evaluate(() => document.documentElement.lang), 'ja');
     assert.equal(await isDark(page), 'dark');
-    assert.equal(await page.$eval('[data-theme-toggle]', (b) => (b as HTMLElement).innerText.trim()), 'ライト');
+    assert.equal(await page.$eval('[data-theme-toggle]', (b) => (b as HTMLElement).innerText.trim()), 'ライトテーマに切り替え');
   },
   async 'lists are newest first and pages are links'(open) {
     const page = await open('/');
@@ -92,8 +93,33 @@ Object.assign(tests, {
     assert.deepEqual(await langs(await open('/ko/dev/Prometheus/histogram-quantile')), ['ko', 'ja']);
     assert.deepEqual(await langs(await open('/ko/tips/USB-specification-and-speed')), []);
     const page = await open(POST);
+    await page.click('.langs summary');
     await Promise.all([page.waitForNavigation(), page.click('.langs a[lang=es]')]);
     assert.ok(page.url().endsWith(POST.replace('/ko/', '/es/')));
+  },
+  async 'language menu closes with Escape, a click elsewhere and Tab'(open) {
+    for (const width of [1440, 360]) {
+      const page = await open(POST);
+      await page.setViewport({ width, height: 800 });
+      await page.reload({ waitUntil: 'load' }); // no transition of the contents panel
+      const isOpen = () => page.$eval('.langs', (d) => (d as HTMLDetailsElement).open);
+      assert.equal(await isOpen(), false);
+      await page.focus('.langs summary');
+      await page.keyboard.press('Enter');
+      assert.equal(await isOpen(), true);
+      const box = await page.$eval('.langs ul', (u) => u.getBoundingClientRect().toJSON());
+      assert.ok(box.left >= 0 && box.right <= width, `menu from ${box.left} to ${box.right} at ${width}px`);
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Escape');
+      assert.equal(await isOpen(), false);
+      assert.equal(await page.evaluate(() => document.activeElement?.tagName), 'SUMMARY');
+      await page.click('.langs summary');
+      await page.click('h1');
+      assert.equal(await isOpen(), false);
+      await page.click('.langs summary');
+      await page.focus('[data-theme-toggle]');
+      assert.equal(await isOpen(), false);
+    }
   },
   async 'a post that is a folder shows the posts below it'(open) {
     const page = await open('/ko/dev/Prometheus');
