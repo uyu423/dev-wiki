@@ -1,0 +1,28 @@
+---
+// In the page only when built for the real domain, and active only while running on it.
+// A copy of the build on localhost or elsewhere sends nothing.
+import { siteConfig } from '../../site.config.ts';
+import { GA_ID } from '../lib/analytics.ts';
+
+const host = new URL(siteConfig.origin).hostname;
+---
+
+{
+  siteConfig.isProduction && (
+    <script is:inline define:vars={{ id: GA_ID, host }}>
+      if (location.hostname === host) {
+        window.dataLayer = window.dataLayer || [];
+        // gtag.js expects the arguments object itself, not an array of it.
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', id);
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+        document.head.append(script);
+      }
+    </script>
+  )
+}
