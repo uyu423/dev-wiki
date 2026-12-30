@@ -1,0 +1,37 @@
+name: Outside links
+
+# Not part of the deployment: it runs by the calendar or by hand, never on a push.
+on:
+  schedule:
+    # 1st of each month, 03:17 UTC
+    - cron: '17 3 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: links
+  cancel-in-progress: false
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # The version of pnpm comes from package.json
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm links:check --report tmp/links.md
+      # Only this step gets the token
+      - run: node scripts/links-issue.ts tmp/links.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
