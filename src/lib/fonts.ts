@@ -21,6 +21,12 @@ export const FONTS: Record<Lang, Family[]> = {
 
 const folder = (name: string): string => path.resolve('node_modules/@fontsource', name);
 
+/** The @font-face rules of one weight, with the folder of their files. Used for the share pictures. */
+export async function fontFaces(name: string, weight: number): Promise<{ css: string; folder: string }[]> {
+  const css = await fs.readFile(path.join(folder(name), `${weight}.css`), 'utf8');
+  return (css.match(/@font-face\s*{[^}]+}/g) ?? []).map((face) => ({ css: face, folder: folder(name) }));
+}
+
 async function faces(family: Family): Promise<string[][]> {
   return Promise.all(
     family.weights.map(async (weight) => {
