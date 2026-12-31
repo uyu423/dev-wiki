@@ -176,9 +176,13 @@ Object.assign(tests, {
       const bad: string[] = [];
       for (const h of document.querySelectorAll('.md h2:not(.fn-title), .md h3')) {
         h.scrollIntoView({ behavior: 'instant' });
-        await new Promise((done) => setTimeout(done, 50));
-        const link = document.querySelector<HTMLAnchorElement>('[data-toc] [aria-current]');
-        if (decodeURIComponent(link?.hash ?? '') !== `#${h.id}` || !link?.checkVisibility()) bad.push(h.id);
+        const isMarked = () => {
+          const link = document.querySelector<HTMLAnchorElement>('[data-toc] [aria-current]');
+          return decodeURIComponent(link?.hash ?? '') === `#${h.id}` && link?.checkVisibility() === true;
+        };
+        // A busy machine draws the next frame late
+        for (let i = 0; i < 40 && !isMarked(); i++) await new Promise((done) => setTimeout(done, 50));
+        if (!isMarked()) bad.push(h.id);
       }
       return bad;
     });

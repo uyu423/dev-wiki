@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseFrontmatter } from '@astrojs/markdown-remark';
-import { siteConfig } from '../../site.config.ts';
+import { DEFAULT_SITE_URL, parseSiteUrl, siteConfig } from '../../site.config.ts';
 import { DEFAULT_LANG, isLang, type Lang } from '../../src/i18n/langs.ts';
 import { postSchema } from '../../src/lib/post-schema.ts';
 import { parseEntryPath, type Post } from '../../src/lib/site-index.ts';
@@ -163,7 +163,9 @@ export function parseRef(repo: Repo, value: string): PostRef {
   let text = value.trim().normalize('NFC');
   if (/^https?:\/\//.test(text)) {
     text = decodeURIComponent(new URL(text).pathname);
-    if (siteConfig.base && text.startsWith(`${siteConfig.base}/`)) text = text.slice(siteConfig.base.length);
+    // The preview address stays in old notes and chats, also after the switch to the real domain
+    const base = [siteConfig.base, parseSiteUrl(DEFAULT_SITE_URL).base].find((b) => b && text.startsWith(`${b}/`));
+    if (base) text = text.slice(base.length);
   } else {
     const relative = toPosix(path.relative(repo.postsDir, path.resolve(repo.root, text)));
     if (text.endsWith('.md') && !relative.startsWith('..')) text = relative;

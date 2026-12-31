@@ -9,6 +9,10 @@ import { checkDist, checkOldAddresses } from '../scripts/check-dist.ts';
 const SITE_URL = 'https://wiki.yowu.dev';
 const dir = path.resolve('tmp/production');
 
+// The deploy workflow runs the unit tests with the same SITE_URL. One that knows only the preview would stop the switch.
+const units = spawnSync('pnpm', ['test'], { env: { ...process.env, SITE_URL }, encoding: 'utf8', maxBuffer: 1 << 26 });
+if (units.status !== 0) throw new Error(`unit tests failed\n${`${units.stdout}${units.stderr}`.slice(-3000)}`);
+
 const started = performance.now();
 const env = { ...process.env, SITE_URL, OUT_DIR: dir };
 delete (env as Record<string, string | undefined>).POSTS_DIR;

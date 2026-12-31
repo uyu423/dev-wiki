@@ -365,7 +365,7 @@ describe('post:find', () => {
 
   it('understands files, addresses and paths', () => {
     const at = repo();
-    for (const value of [post('en/dev/a'), '/en/dev/a', 'en/dev/a', 'https://uyu423.github.io/dev-wiki/en/dev/a']) {
+    for (const value of [post('en/dev/a'), '/en/dev/a', 'en/dev/a', 'https://uyu423.github.io/dev-wiki/en/dev/a', 'https://wiki.yowu.dev/en/dev/a']) {
       assert.deepEqual(parseRef(at, value), { lang: 'en', path: 'dev/a' }, value);
     }
   });
