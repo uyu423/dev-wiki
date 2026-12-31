@@ -55,7 +55,7 @@ const robots = !siteConfig.isProduction || !path ? 'noindex' : noindex ? 'noinde
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <script is:inline>
-      // Before the first paint: the reader's choice, or else the system setting.
+      // Before the first paint: the theme that the reader chose, or else that of the system, and what the browser can do.
       (() => {
         let theme;
         try {
@@ -63,6 +63,7 @@ const robots = !siteConfig.isProduction || !path ? 'noindex' : noindex ? 'noinde
         } catch {}
         if (theme !== 'dark' && theme !== 'light') theme = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
         document.documentElement.dataset.theme = theme;
+        if (navigator.share) document.documentElement.dataset.canShare = '';
       })();
     </script>
     <title>{title}</title>

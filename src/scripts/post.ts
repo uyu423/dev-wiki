@@ -26,39 +26,34 @@ for (const button of $$('.md .copy')) {
 }
 
 // ---- Share ----
-const shareGroup = $('.share');
 const shareStatus = $('.share [role=status]');
-const address = (): string => location.href.split('#')[0] ?? '';
+// Without the query: a shared link must not carry the tracking marks of the link the reader came by
+const address = (): string => location.origin + location.pathname;
 const title = (): string => $('h1')?.textContent.trim() ?? '';
 let copiedTimer = 0;
-const shareBy: Record<string, () => unknown> = {
-  copy: async () => {
-    const isCopied = await copyText(address());
-    const button = $('[data-share=copy]');
-    clearTimeout(copiedTimer);
-    button?.classList.toggle('ok', isCopied);
-    if (shareStatus) {
-      // A failure is shown and stays, because the reader has to do something
-      shareStatus.classList.toggle('sr', isCopied);
-      shareStatus.textContent = isCopied ? strings.linkCopied : strings.linkFailed;
-    }
-    copiedTimer = window.setTimeout(() => {
-      button?.classList.remove('ok');
-      if (isCopied && shareStatus) shareStatus.textContent = '';
-    }, 3000);
-  },
-  // Rejected when the reader closes the sheet
-  native: () => navigator.share({ title: title(), url: address() }).catch(() => undefined),
-  x: () => open(`https://x.com/intent/post?text=${encodeURIComponent(title())}&url=${encodeURIComponent(address())}`, '_blank', 'noopener'),
-  linkedin: () => open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(address())}`, '_blank', 'noopener'),
-};
-for (const button of $$('[data-share]')) button.addEventListener('click', () => void shareBy[button.dataset.share ?? '']?.());
-// On phones and tablets the sheet of the system knows the apps of the reader. It replaces the two sites.
-if ('share' in navigator && matchMedia('(pointer:coarse)').matches) {
-  for (const button of $$('[data-share]', shareGroup ?? document)) {
-    if (button.dataset.share !== 'copy') button.hidden = button.dataset.share !== 'native';
+const copyAddress = async (): Promise<void> => {
+  const isCopied = await copyText(address());
+  const button = $('[data-share=copy]');
+  clearTimeout(copiedTimer);
+  button?.classList.toggle('ok', isCopied);
+  if (shareStatus) {
+    // A failure is shown and stays, because the reader has to do something
+    shareStatus.classList.toggle('sr', isCopied);
+    shareStatus.textContent = isCopied ? strings.linkCopied : strings.linkFailed;
   }
-}
+  copiedTimer = window.setTimeout(() => {
+    button?.classList.remove('ok');
+    if (isCopied && shareStatus) shareStatus.textContent = '';
+  }, 3000);
+};
+$('[data-share=copy]')?.addEventListener('click', () => void copyAddress());
+// The sheet of the system knows the apps of the reader. post.css shows the button only where there is one.
+$('[data-share=native]')?.addEventListener('click', () => {
+  navigator.share({ title: title(), url: address() }).catch((error: unknown) => {
+    // AbortError: the reader closed the sheet
+    if (!(error instanceof DOMException && error.name === 'AbortError')) void copyAddress();
+  });
+});
 
 // ---- Table of contents panel on narrow screens ----
 const side = $('#_side');

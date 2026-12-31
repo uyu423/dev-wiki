@@ -275,7 +275,7 @@ Object.assign(tests, {
       assert.equal(href, `${root}src/content/posts${address}.md`);
     }
   },
-  async 'sharing: a copied link is confirmed, a failure stays, phones use their own sheet'(open) {
+  async 'sharing: a copied link is confirmed, a failure stays, the sheet of the system is used where there is one'(open) {
     const page = await open(POST);
     const width = () => page.$eval('[data-share=copy]', (b) => b.getBoundingClientRect().width);
     const label = () => page.$eval('[data-share=copy]', (b) => (b as HTMLElement).innerText.trim());
@@ -294,15 +294,30 @@ Object.assign(tests, {
     await wait(3200);
     assert.deepEqual((await status())[1], false);
     const shown = (p: Page) => p.$$eval('[data-share]', (b) => b.filter((x) => x.checkVisibility()).map((x) => (x as HTMLElement).dataset.share));
-    assert.deepEqual(await shown(page), ['copy', 'x', 'linkedin']);
-    const phone = await open('/', { width: 390, touch: true });
-    await phone.evaluateOnNewDocument(() => {
-      navigator.share = async (data) => void (document.body.dataset.shared = data?.url ?? '');
-    });
-    await phone.goto(server.url + POST, { waitUntil: 'load' });
-    assert.deepEqual(await shown(phone), ['copy', 'native']);
-    await phone.tap('[data-share=native]');
-    assert.equal(await phone.evaluate(() => document.body.dataset.shared), phone.url());
+    assert.deepEqual(await shown(page), ['copy'], 'no share sheet in this browser');
+    for (const options of [{ width: 390, touch: true }, { width: 1440 }]) {
+      const other = await open('/', options);
+      await other.evaluateOnNewDocument(() => {
+        navigator.clipboard.writeText = async (text) => void (document.body.dataset.copied = text);
+        navigator.share = async (data) => {
+          document.body.dataset.shared = data?.url ?? '';
+          const failure = document.body.dataset.failure;
+          if (failure) throw new DOMException('no', failure);
+        };
+      });
+      await other.goto(`${server.url}${POST}?utm_source=x`, { waitUntil: 'load' });
+      const data = (name: string) => other.evaluate((n) => document.body.dataset[n], name);
+      assert.deepEqual(await shown(other), ['copy', 'native']);
+      await other.evaluate(() => void (document.body.dataset.failure = 'AbortError'));
+      await other.click('[data-share=native]');
+      await wait(100);
+      assert.deepEqual([await data('shared'), await data('copied')], [server.url + POST, undefined], 'closing the sheet does nothing');
+      await other.evaluate(() => void (document.body.dataset.failure = 'NotAllowedError'));
+      await other.click('[data-share=native]');
+      await wait(100);
+      assert.equal(await data('copied'), server.url + POST, 'a sheet that fails leaves the link in the clipboard');
+      await other.close();
+    }
   },
   async 'code, wrap and link buttons'(open) {
     const page = await open(POST, { width: 390 });

@@ -23,6 +23,8 @@
 .share a{text-decoration:none}
 .share .tool:hover{color:var(--ink)}
 .share .icon{width:17px;height:17px}
+/* Only where the browser has a share sheet, known before the first paint (Base.astro) */
+html:not([data-can-share]) [data-share=native]{display:none}
 /* Both labels lie on each other, so the buttons beside do not move */
 [data-share=copy]{display:inline-grid}
 [data-share=copy] span{grid-area:1/1;display:inline-flex;align-items:center;gap:8px}

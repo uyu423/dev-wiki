@@ -63,8 +63,6 @@ export interface Ui {
   // share
   share: string;
   copyLink: string;
-  shareX: string;
-  shareLinkedIn: string;
   linkCopied: string;
   linkFailed: string;
   // theme
@@ -147,8 +145,6 @@ export const UI: Record<Lang, Ui> = {
     sourceOnGitHub: 'GitHub에서 원본 마크다운 보기',
     share: '공유',
     copyLink: '링크 복사',
-    shareX: 'X에 공유',
-    shareLinkedIn: 'LinkedIn에 공유',
     linkCopied: '링크를 복사했습니다',
     linkFailed: '복사하지 못했습니다. 주소창의 링크를 복사하세요',
     dark: '어두운 화면으로 바꾸기',
@@ -218,8 +214,6 @@ export const UI: Record<Lang, Ui> = {
     sourceOnGitHub: 'View the markdown source on GitHub',
     share: 'Share',
     copyLink: 'Copy link',
-    shareX: 'Share on X',
-    shareLinkedIn: 'Share on LinkedIn',
     linkCopied: 'Link copied',
     linkFailed: 'Could not copy. Copy the link from the address bar',
     dark: 'Switch to dark theme',
@@ -289,8 +283,6 @@ export const UI: Record<Lang, Ui> = {
     sourceOnGitHub: 'GitHubで原文のMarkdownを見る',
     share: '共有',
     copyLink: 'リンクをコピー',
-    shareX: 'X で共有',
-    shareLinkedIn: 'LinkedIn で共有',
     linkCopied: 'リンクをコピーしました',
     linkFailed: 'コピーできませんでした。アドレスバーからコピーしてください',
     dark: 'ダークテーマに切り替え',
@@ -360,8 +352,6 @@ export const UI: Record<Lang, Ui> = {
     sourceOnGitHub: '在 GitHub 查看 Markdown 源文件',
     share: '分享',
     copyLink: '复制链接',
-    shareX: '分享到 X',
-    shareLinkedIn: '分享到 LinkedIn',
     linkCopied: '链接已复制',
     linkFailed: '复制失败，请从地址栏复制链接',
     dark: '切换到深色主题',
@@ -431,8 +421,6 @@ export const UI: Record<Lang, Ui> = {
     sourceOnGitHub: 'Ver el Markdown original en GitHub',
     share: 'Compartir',
     copyLink: 'Copiar enlace',
-    shareX: 'Compartir en X',
-    shareLinkedIn: 'Compartir en LinkedIn',
     linkCopied: 'Enlace copiado',
     linkFailed: 'No se pudo copiar. Copia el enlace de la barra de direcciones',
     dark: 'Cambiar al tema oscuro',

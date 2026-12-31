@@ -147,9 +147,7 @@ export type PostStrings = typeof strings;
                 <span class="idle"><Icon name="link" />{ui.copyLink}</span>
                 <span class="done"><Icon name="check" />{ui.copyOk}</span>
               </button>
-              <button type="button" class="tool" data-share="native" hidden><Icon name="share" />{ui.share}</button>
-              <button type="button" class="tool icon-only" data-share="x" title={ui.shareX}><Icon name="x" /><span class="sr">{ui.shareX}</span></button>
-              <button type="button" class="tool icon-only" data-share="linkedin" title={ui.shareLinkedIn}><Icon name="linkedin" /><span class="sr">{ui.shareLinkedIn}</span></button>
+              <button type="button" class="tool icon-only" data-share="native" title={ui.share}><Icon name="share" /><span class="sr">{ui.share}</span></button>
               <a
                 class="tool"
                 href={sourceUrl(lang, path)}
