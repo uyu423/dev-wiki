@@ -203,6 +203,20 @@ Object.assign(tests, {
     await page.evaluate(() => scrollTo({ top: 700, behavior: 'instant' }));
     await page.waitForSelector('.side-btn:not(.away)');
   },
+  async 'the logo leads to yowu.dev, the name beside it to the home page'(open) {
+    for (const width of [1440, 390]) {
+      const page = await open(POST, { width });
+      const at = (selector: string) =>
+        page.$eval(selector, (e) => {
+          const box = e.getBoundingClientRect();
+          const link = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)?.closest('a');
+          return [link?.href, link?.target, box.width >= 44 && box.height >= 44];
+        });
+      assert.deepEqual(await at('.logo'), ['https://yowu.dev/', '_blank', true]);
+      assert.deepEqual(await at('.brand'), [`${server.url}/`, '', true]);
+      await page.close();
+    }
+  },
   async 'links of the author are once on a page, beside the name of the site'(open) {
     for (const address of ['/', POST]) {
       for (const width of [1440, 1000, 900, 390, 360]) {

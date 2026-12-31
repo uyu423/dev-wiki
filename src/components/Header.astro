@@ -1,4 +1,5 @@
 ---
+import { AUTHOR_SITE } from '../data/profile.ts';
 import { LANG_NAMES, type Lang } from '../i18n/langs.ts';
 import { UI } from '../i18n/ui.ts';
 import { href } from '../lib/content.ts';
@@ -17,8 +18,11 @@ const ui = UI[lang];
 ---
 
 <header class="top wrap">
-  <a class="brand" href={href(homePath(lang))}>
+  {/* Two links: the logo is the mark of the author, the name is this wiki */}
+  <a class="logo" href={AUTHOR_SITE} target="_blank" rel="noopener" aria-label={`yowu.dev (${ui.newWindow})`} title="yowu.dev">
     <img src={href('/logo-mark.svg')} width="40" height="40" alt="" />
+  </a>
+  <a class="brand" href={href(homePath(lang))}>
     <span class="name">
       <span lang="ko">요우데브위키</span>
       <span class="bar" aria-hidden="true">|</span>

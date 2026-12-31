@@ -53,8 +53,9 @@
   .brand .bar{display:none}
   .langs .now,.top [data-search-open] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .langs summary{gap:4px}
-  .brand{gap:8px;margin-right:0}
-  .brand img{width:36px;height:36px}
+  .brand{margin-right:0}
+  .logo{margin:0 0 0 -4px}
+  .logo img{width:36px;height:36px}
   .top [data-search-open]{justify-content:center;min-width:44px;padding:0}
   .top [data-search-open] .icon{width:20px;height:20px}
   .brand .bar+span{font-size:12px;font-weight:500;letter-spacing:.01em}
@@ -62,7 +63,7 @@
 
 /* Small phones: the bar stays one line */
 @media (max-width:379px){
-  .brand img{display:none}
+  .logo{display:none}
   .top{gap:0}
   .brand .name{font-size:14px}
   .brand .bar+span{font-size:11.5px;letter-spacing:0}
