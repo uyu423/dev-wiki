@@ -10,6 +10,7 @@ import { checkDist } from '../../scripts/check-dist.ts';
 import { resolveFile, serve, TYPES } from '../../scripts/serve.ts';
 import { audit } from './audit.ts';
 import { build, htmlFiles, preparePosts } from './build.ts';
+import { readingTests } from './reading.ts';
 import { searchTests } from './search.ts';
 
 const POST = '/ko/dev/MongoDB/ordered-bulk-hashed-shard-round-trips';
@@ -19,7 +20,7 @@ const PAGES = [
   '/ko/dev', '/ko/dev/Kotlin/Coroutine', '/en/dev/MongoDB', '/ko/study/kotlin-in-action', '/ko/tags/mongodb',
   ...['ko', 'en', 'ja', 'zh', 'es'].map((l) => POST.replace('ko', l)),
   '/ko/dev/Prometheus', '/ko/study/kotlin-in-action/chapter-1', ODD, '/ko/no/such/page',
-  '/ko/dev/github-actions', '/ko/dev/github-actions/changelog',
+  '/ko/dev/github-actions', '/ko/dev/github-actions/changelog', '/ko/notes/wide-and-narrow',
 ];
 const WIDTHS = [360, 390, 900, 1440];
 const only = process.argv[2] ?? '';
@@ -432,7 +433,7 @@ Object.assign(tests, {
     const foreign = [...plain, ...english].filter((u) => !u.startsWith(server.url) && !u.startsWith('data:'));
     assert.deepEqual(foreign, []);
   },
-} satisfies typeof tests, searchTests);
+} satisfies typeof tests, readingTests, searchTests);
 
 /** Every internal link, image, script and font of a build must exist, and stay inside its base. */
 function checkFiles(dir: string, base: string, origin: string, isProduction: boolean): string[] {

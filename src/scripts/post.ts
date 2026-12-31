@@ -17,11 +17,19 @@ const copyText = async (text: string): Promise<boolean> => {
 };
 
 // ---- Copy code ----
+const codeStatus = $('#_copied');
+let codeTimer = 0;
 for (const button of $$('.md .copy')) {
   button.addEventListener('click', async () => {
     const lines = $$('.line', button.closest('.code') ?? document).map((line) => line.textContent);
-    button.textContent = (await copyText(lines.join('\n'))) ? strings.copyOk : strings.copyFailed;
+    const result = (await copyText(lines.join('\n'))) ? strings.copyOk : strings.copyFailed;
+    button.textContent = result;
     setTimeout(() => (button.textContent = strings.copy), 1600);
+    if (!codeStatus) return;
+    // Emptied again, or the same words after the next click would not be a change to announce
+    codeStatus.textContent = result;
+    clearTimeout(codeTimer);
+    codeTimer = window.setTimeout(() => (codeStatus.textContent = ''), 1600);
   });
 }
 
@@ -58,8 +66,23 @@ $('[data-share=native]')?.addEventListener('click', () => {
 // ---- Table of contents panel on narrow screens ----
 const side = $('#_side');
 const sideButton = $('[data-side-toggle]');
+/** Everything outside the panel and its button. A dialog stays usable: the search opens with a key. */
+const behindSide = (): HTMLElement[] => {
+  const found = new Set<HTMLElement>();
+  for (const start of [side, sideButton]) {
+    for (let e = start; e && e !== document.body; e = e.parentElement) {
+      for (const other of e.parentElement?.children ?? []) {
+        if (!(other instanceof HTMLElement) || other.matches('dialog,script')) continue;
+        if (!other.contains(side) && !other.contains(sideButton)) found.add(other);
+      }
+    }
+  }
+  return [...found];
+};
 const setSide = (isOpen: boolean): void => {
   if (!side || !sideButton) return;
+  // The panel covers the page, so the Tab key must not reach what lies below it.
+  for (const e of behindSide()) e.inert = isOpen;
   side.classList.toggle('open', isOpen);
   sideButton.setAttribute('aria-expanded', String(isOpen));
   document.body.style.overflow = isOpen ? 'hidden' : '';
@@ -94,6 +117,8 @@ addEventListener(
 // ---- Code, tables and diagrams that are wider than the column ----
 const markEdge = (box: HTMLElement): void => {
   const isWide = box.scrollWidth - box.clientWidth > 1;
+  // Kept when scrolled to the end: print needs to know, see markdown.css
+  if (box.clientWidth) box.classList.toggle('wide', isWide);
   box.classList.toggle('more', isWide && box.scrollLeft < box.scrollWidth - box.clientWidth - 2);
   if (isWide) box.tabIndex = 0;
   const figure = box.closest('.code');

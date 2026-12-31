@@ -1,6 +1,7 @@
 /* ---- Narrow screens. Last in the order, because it changes the files before it ---- */
 @media (max-width:1120px){
-  .grid{--c1:104px;--c2:216px;--gap:32px}
+  /* --c2: the longest name of the second level needs 118px in each of the two columns */
+  .grid{--c1:100px;--c2:248px;--gap:28px}
   .post .grid{--side:228px;--gap:36px}
   .home .grid.solo{--c2:228px;--gap:36px}
   .brand{font-size:16px}
@@ -15,16 +16,18 @@
   .top{flex-wrap:wrap;column-gap:0;padding-top:4px}
   .home .band .grid{display:block;padding-block:12px 18px}
   .home main.grid{display:block;padding-block:0 40px}
-  .home .nav{display:block;position:static;max-height:none;margin-inline:calc(clamp(20px,3.6vw,48px)*-1);padding:10px clamp(10px,3vw,38px);border-bottom:1px solid var(--line);margin-bottom:26px}
+  .home .nav{display:block;position:static;max-height:none;margin-top:0;margin-inline:calc(clamp(20px,3.6vw,48px)*-1);padding:10px clamp(10px,3vw,38px);border-bottom:1px solid var(--line);margin-bottom:26px}
   .home .nav:not(:has(.c2)){padding-block:8px}
   .home .c1.solo{width:auto}
   .home :is(.c1,.c2) ul{display:flex;columns:auto;overflow-x:auto;scrollbar-width:none}
   /* Inside a scrolling row an outer focus ring would be cut off */
   .home :is(.c1,.c2) a:focus-visible{outline-offset:-3px}
-  .home .c2{padding:0}
+  /* The ring of the current entry lies on its dark plate */
+  .home :is(.c1,.c2) [aria-current]:focus-visible{outline-color:var(--on-plate)}
+  .home .c2{padding:8px 0 0}
   .c1 a,.c2 a{height:auto;min-height:44px;white-space:nowrap}
   .home :is(.c1,.c2) .icon{display:none}
-  .c2 .third{padding-left:10px;white-space:nowrap}
+  .c2 .third{min-height:44px;padding-left:10px;white-space:nowrap}
   .post .band{padding-top:4px}
   .post .top{min-height:64px}
   .post .board{display:block}
@@ -32,7 +35,7 @@
   .path ol{margin-block:-6px 4px}
   .read{display:block;padding-top:32px}
   .col{max-width:684px}
-  .side{position:fixed;inset:0;z-index:19;max-height:none;padding:80px clamp(12px,4vw,40px) 32px;background:var(--bg);visibility:hidden;opacity:0;transform:translateY(10px);transition:opacity .16s,transform .16s,visibility .16s}
+  .side{position:fixed;inset:0;z-index:19;max-height:none;margin:0;padding:80px clamp(12px,4vw,40px) 32px;background:var(--bg);visibility:hidden;opacity:0;transform:translateY(10px);transition:opacity .16s,transform .16s,visibility .16s}
   .side.open{visibility:visible;opacity:1;transform:none}
   .toc{text-align:left}
   .toc .d3{display:block}
@@ -46,9 +49,9 @@
 }
 
 @media (max-width:560px){
-  body{font-size:16.5px}
-  .row h2{font-size:18.5px!important}
-  .sub{font-size:16.5px}
+  body{font-size:1.03125rem}
+  .row h2{font-size:1.15625rem!important}
+  .sub{font-size:1.03125rem}
   .brand .name{flex-direction:column;gap:0;font-size:15px}
   .brand .bar{display:none}
   .langs .now,.top [data-search-open] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

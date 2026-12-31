@@ -230,6 +230,7 @@ export type PostStrings = typeof strings;
     </div>
   </main>
   <Footer lang={lang} />
+  <span class="sr" role="status" id="_copied"></span>
   <script type="application/json" id="_strings" set:html={JSON.stringify(strings)} />
   <script>
     import '../scripts/post.ts';

@@ -32,6 +32,8 @@
 [data-cat=research]{--h:300;--k:.7}
 [data-cat=study]{--h:130;--k:.9}
 
+/* On the screen only: paper is always light */
+@media screen{
 [data-theme=dark],[data-theme=dark] [data-cat]{
   --tint:oklch(.30 calc(.028*var(--k)) var(--h));
   --mark:oklch(.40 calc(.05*var(--k)) var(--h));
@@ -47,4 +49,5 @@
   --note:oklch(.8 .08 250);--tip:oklch(.8 .08 155);--important:oklch(.8 .08 300);--warning:oklch(.82 .08 75);--caution:oklch(.78 .1 25);
   --al:.29;--ac:.02;
   --check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 5' fill='none' stroke='%23222' stroke-width='2.2'/%3E%3C/svg%3E");
+}
 }
