@@ -107,7 +107,7 @@ ffmpeg -y -v error -ss 01:10:30 -t 120 \
   /var/folders/9w/wbdl0s1s67vc1rv789307n9h0000gn/T/video-14701788610086880799/shortclip-4230-4350_a6fd876f-72db-11ec-9990-246e963a41ed.mp4
 ```
 
-- 쇼오시간: 23sec 172ms
+- 소요시간: 23sec 172ms
 
 ![ffmpeg 성능 최적화 with Java: -threads 옵션을 사용하는 경우](/files/ffmpeg-java-2.png)
 

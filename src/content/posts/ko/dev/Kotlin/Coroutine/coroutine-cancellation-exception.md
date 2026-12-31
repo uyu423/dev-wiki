@@ -54,7 +54,7 @@ suspend fun <T> getRedisValue(
         reactiveRedisTemplate.opsForValue().getAndAwait(key)?.let {
             serializedGson.fromJson(it, type) as T
         }
-    }.onFailure { e > Throwable
+    }.onFailure { e: Throwable ->
         log.error(e) { "getRedisValue | $key | ${e.message}" }
     }.getOrNull()
 }
@@ -196,7 +196,7 @@ suspend fun timeout(): String {
 
 ---
 
-코루틴 환경에서 `CanellationException` 을 제대로 전파하는 것은 굉장히 중요하다.\
+코루틴 환경에서 `CancellationException` 을 제대로 전파하는 것은 굉장히 중요하다.\
 최근에 합류한 팀에서 이것에 대한 중요도나 필요성을 잘 모르는 분들이 있어, 코드 리뷰시 보일 때 마다 열심히 쫓아가서 설명 중이다.
 
 아래는 그냥 기념 스샷
