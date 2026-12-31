@@ -15,6 +15,7 @@ import SearchDialog from '../components/SearchDialog.astro';
 import { DEFAULT_LANG, LOCALES, type Lang } from '../i18n/langs.ts';
 import { SITE_TITLE } from '../i18n/ui.ts';
 import { absolute, href, imagePath } from '../lib/content.ts';
+import { preloadFiles } from '../lib/fonts.ts';
 import { scriptJson, type Version } from '../lib/seo.ts';
 import { feedPath } from '../lib/urls.ts';
 
@@ -47,6 +48,7 @@ const { image = imagePath(lang), noindex = false, jsonLd = [] } = Astro.props;
 const versions = noindex ? [] : (Astro.props.versions ?? []);
 const fallback = versions.find((v) => v.lang === DEFAULT_LANG) ?? versions[0];
 const robots = !siteConfig.isProduction || !path ? 'noindex' : noindex ? 'noindex, follow' : undefined;
+const preloads = await preloadFiles(lang, kind);
 ---
 
 <!doctype html>
@@ -94,6 +96,7 @@ const robots = !siteConfig.isProduction || !path ? 'noindex' : noindex ? 'noinde
     {markdown && <link rel="alternate" type="text/markdown" href={href(markdown)} />}
     {jsonLd.map((data) => <script is:inline type="application/ld+json" set:html={scriptJson(data)} />)}
     <link rel="icon" href={href('/logo-mark.svg')} type="image/svg+xml" />
+    {preloads.map((file) => <link rel="preload" as="font" type="font/woff2" href={href(`/fonts/files/${file}`)} crossorigin="anonymous" />)}
     <link rel="stylesheet" href={href(`/fonts/${lang}.css`)} />
     <Analytics />
   </head>
