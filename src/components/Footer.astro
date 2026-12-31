@@ -1,6 +1,5 @@
 ---
 import type { Lang } from '../i18n/langs.ts';
-import { UI } from '../i18n/ui.ts';
 import { href } from '../lib/content.ts';
 import { feedPath } from '../lib/urls.ts';
 
@@ -9,9 +8,8 @@ export interface Props {
 }
 
 const { lang } = Astro.props;
-const ui = UI[lang];
 ---
 
 <footer class="wrap foot no-print">
-  <span>{ui.siteName}, {ui.author} <a href={href(feedPath(lang))} type="application/rss+xml">RSS</a></span>
+  <a href={href(feedPath(lang))} type="application/rss+xml">RSS</a>
 </footer>

@@ -203,6 +203,10 @@ Object.assign(tests, {
     await page.evaluate(() => scrollTo({ top: 700, behavior: 'instant' }));
     await page.waitForSelector('.side-btn:not(.away)');
   },
+  async 'the foot of the page holds the feed and nothing else'(open) {
+    const page = await open(POST);
+    assert.equal(await page.$eval('.foot', (f) => f.textContent.trim()), 'RSS');
+  },
   async 'the logo leads to yowu.dev, the name beside it to the home page'(open) {
     for (const width of [1440, 390]) {
       const page = await open(POST, { width });

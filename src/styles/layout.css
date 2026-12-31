@@ -38,8 +38,8 @@ h1:lang(ja),h1:lang(zh){font-size:clamp(25px,2.6vw,34px);line-height:1.42}
 .tags{max-width:42.75rem;display:flex;flex-wrap:wrap;gap:0 16px}
 .tags a{display:inline-flex;align-items:center;min-height:32px;font-size:14.5px;color:var(--muted);text-decoration:none}
 .tags a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
-.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding-block:40px 56px;color:var(--muted);font-size:14.5px}
-.foot>span a{margin-left:12px;text-decoration:underline;text-underline-offset:3px}
+.foot{padding-block:28px 44px;color:var(--muted);font-size:14.5px}
+.foot a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
 
 /* ---- 404 ---- */
 .missing{padding-block:72px 96px}
