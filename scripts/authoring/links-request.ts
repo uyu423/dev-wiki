@@ -30,6 +30,8 @@ export interface Response {
   headers: IncomingHttpHeaders;
   /** Only when asked for, and only the start of it */
   body: string;
+  /** The same as bytes */
+  data?: Buffer;
 }
 
 export interface Options {
@@ -117,7 +119,7 @@ export function createRequester(network: Network = {}) {
       });
       request.on('error', (error) => fail(signal.aborted ? Object.assign(new Error('time limit'), { code: 'ETIMEDOUT' }) : error));
       request.on('response', (response) => {
-        const result = { status: response.statusCode ?? 0, headers: response.headers, body: '' };
+        const result = { status: response.statusCode ?? 0, headers: response.headers, body: '' } as Response;
         const finish = () => {
           done(result);
           request.destroy();
@@ -127,7 +129,8 @@ export function createRequester(network: Network = {}) {
         const chunks: Buffer[] = [];
         let size = 0;
         const end = () => {
-          result.body = Buffer.concat(chunks).toString('utf8');
+          result.data = Buffer.concat(chunks);
+          result.body = result.data.toString('utf8');
           finish();
         };
         response.on('data', (chunk: Buffer) => {

@@ -2,6 +2,7 @@ import path from 'node:path';
 import { defineConfig } from 'astro/config';
 import { devHomeAddress } from './scripts/dev-home.ts';
 import { siteConfig } from './site.config.ts';
+import imageSizes from './src/data/image-sizes.json' with { type: 'json' };
 import { wikiMarkdown } from './src/markdown/processor.ts';
 
 const root = import.meta.dirname;
@@ -23,6 +24,7 @@ export default defineConfig({
       base: siteConfig.base,
       postsDir: path.resolve(root, process.env.POSTS_DIR || './src/content/posts'),
       publicDir: path.join(root, 'public'),
+      imageSizes,
     }),
   },
   vite: {

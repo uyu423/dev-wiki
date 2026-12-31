@@ -166,8 +166,8 @@ function location(value: string): string {
   return utf8.includes('\uFFFD') ? value : utf8;
 }
 
-/** Follows the redirects with one method. */
-async function follow(requester: Requester, start: URL, method: 'HEAD' | 'GET') {
+/** Follows the redirects with one method. `read`: how many bytes of the body. */
+export async function follow(requester: Requester, start: URL, method: 'HEAD' | 'GET', read = 0) {
   const hops: Hop[] = [];
   // Some sites redirect forever to a client that keeps no cookie.
   const cookies = new Map<string, Map<string, string>>();
@@ -175,7 +175,7 @@ async function follow(requester: Requester, start: URL, method: 'HEAD' | 'GET') 
   for (;;) {
     const jar = cookies.get(url.host);
     const headers: Record<string, string> = jar ? { cookie: [...jar].map(([k, v]) => `${k}=${v}`).join('; ') } : {};
-    const response = await requester.request(url, { method, headers });
+    const response = await requester.request(url, { method, headers, read });
     for (const line of response.headers['set-cookie'] ?? []) {
       const [, name, value] = /^([^=;]+)=([^;]*)/.exec(line) ?? [];
       if (name) cookies.set(url.host, (cookies.get(url.host) ?? new Map()).set(name, value ?? ''));

@@ -17,7 +17,11 @@ export interface WikiOptions {
   base: string;
   postsDir: string;
   publicDir: string;
+  /** Width and height of images on other hosts by their address, see src/data/image-sizes.json */
+  imageSizes?: ImageSizes | undefined;
 }
+
+export type ImageSizes = Record<string, readonly number[]>;
 
 export interface TocItem {
   depth: 2 | 3;
@@ -62,7 +66,7 @@ export function shikiLanguage(name: string): BundledLanguage | 'text' {
   return key in bundledLanguages || key in bundledLanguagesAlias ? (key as BundledLanguage) : 'text';
 }
 
-async function codeFigure(code: Element, ui: Ui): Promise<Element> {
+async function codeFigure(code: Element, ui: Ui, heading: string): Promise<Element> {
   const fence = classes(code)
     .find((c) => c.startsWith('language-'))
     ?.slice('language-'.length);
@@ -71,7 +75,8 @@ async function codeFigure(code: Element, ui: Ui): Promise<Element> {
   const title = /title="([^"]+)"/.exec(meta)?.[1];
 
   if (fence === 'mermaid') {
-    return el('figure', { className: ['mermaid-fig'], role: 'img', ariaLabel: title ?? ui.figure }, [
+    const name = title ?? (heading ? `${ui.figure}: ${heading}` : ui.figure);
+    return el('figure', { className: ['mermaid-fig'], role: 'img', ariaLabel: name }, [
       el('pre', { className: ['mermaid-src'] }, [text(source)]),
     ]);
   }
@@ -105,26 +110,37 @@ async function codeFigure(code: Element, ui: Ui): Promise<Element> {
   ]);
 }
 
-/** Width and height from the file, so that the text does not jump when the image arrives. */
-async function completeImage(img: Element, publicDir: string, file: VFile): Promise<void> {
+/** Of a file in this repository, or as recorded for an image on another host */
+async function naturalSize(src: string, { publicDir, imageSizes }: WikiOptions, file: VFile): Promise<readonly number[] | undefined> {
+  if (/^(?:https?:)?\/\//.test(src)) return imageSizes?.[src];
+  if (!src.startsWith('/')) return undefined;
+  const local = path.join(publicDir, decodeURIComponent(src.split(/[?#]/)[0] ?? ''));
+  if (!existsSync(local)) {
+    console.warn(`[markdown] ${file.path}: image not found: ${src}`);
+    return undefined;
+  }
+  const { width, height, orientation = 1 } = await imageSizeFromFile(local);
+  // Phones store portrait photos as rotated landscape images.
+  return orientation >= 5 ? [height, width] : [width, height];
+}
+
+/** Width and height in the markup, so that the text does not jump when the image arrives. */
+async function completeImage(img: Element, options: WikiOptions, file: VFile): Promise<void> {
   const src = String(img.properties.src ?? '');
   img.properties.loading ??= 'lazy';
   img.properties.decoding ??= 'async';
   img.properties.alt ??= '';
-  if (!src.startsWith('/') || src.startsWith('//')) return;
   const { width: w, height: h } = img.properties;
   if (w && h) return;
-  const local = path.join(publicDir, decodeURIComponent(src.split(/[?#]/)[0] ?? ''));
-  if (!existsSync(local)) {
-    console.warn(`[markdown] ${file.path}: image not found: ${src}`);
-    return;
-  }
-  const size = await imageSizeFromFile(local);
-  // Phones store portrait photos as rotated landscape images.
-  const [width, height] = (size.orientation ?? 1) >= 5 ? [size.height, size.width] : [size.width, size.height];
+  const [width, height] = (await naturalSize(src, options, file)) ?? [];
+  if (!width || !height) return;
   if (w || h) {
     const given = Number(w ?? h);
-    if (!Number.isFinite(given)) return;
+    if (!Number.isFinite(given)) {
+      // `width="100%"`
+      img.properties.style ??= `aspect-ratio:${width}/${height}`;
+      return;
+    }
     img.properties.width = w ?? Math.round((given * width) / height);
     img.properties.height = h ?? Math.round((given * height) / width);
     return;
@@ -153,13 +169,16 @@ function themePicture(picture: Element): Element | undefined {
   return el('span', {}, [image('light'), image('dark')]);
 }
 
-export function rehypeWiki({ origin, base, postsDir, publicDir }: WikiOptions) {
+export function rehypeWiki(options: WikiOptions) {
+  const { origin, base, postsDir } = options;
   return async (tree: Root, file: VFile): Promise<void> => {
     const folder = path.relative(postsDir, String(file.path ?? '')).split(path.sep)[0] ?? '';
     const lang: Lang = isLang(folder) ? folder : DEFAULT_LANG;
     const ui = UI[lang];
     const toc: TocItem[] = [];
     let parent = '';
+    /** Text of the last heading of any level: it names a diagram without a title. */
+    let heading = '';
 
     const visit = async (node: Element, inItem = false): Promise<Element> => {
       const { properties, tagName } = node;
@@ -173,7 +192,7 @@ export function rehypeWiki({ origin, base, postsDir, publicDir }: WikiOptions) {
       if (tagName === 'img') {
         const theme = /#gh-(dark|light)-mode-only$/.exec(String(properties.src ?? ''))?.[1];
         if (theme) properties.className = [`only-${theme}`];
-        await completeImage(node, publicDir, file);
+        await completeImage(node, options, file);
       }
       for (const key of ['href', 'src', 'poster'] as const) {
         const value = properties[key];
@@ -201,6 +220,7 @@ export function rehypeWiki({ origin, base, postsDir, publicDir }: WikiOptions) {
       }
 
       const id = String(properties.id ?? '');
+      if (/^h[2-6]$/.test(tagName)) heading = textOf(node).trim();
       if (id === 'footnote-label') {
         node.children = [text(ui.footnotes)];
         properties.className = ['fn-title'];
@@ -214,7 +234,7 @@ export function rehypeWiki({ origin, base, postsDir, publicDir }: WikiOptions) {
 
       if (tagName === 'pre') {
         const code = node.children.find((c): c is Element => c.type === 'element' && c.tagName === 'code');
-        return code ? codeFigure(code, ui) : node;
+        return code ? codeFigure(code, ui, heading) : node;
       }
       await visitChildren(node, inItem || tagName === 'li');
       if (tagName === 'table') {

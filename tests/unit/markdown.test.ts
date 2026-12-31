@@ -4,10 +4,11 @@ import { pathToFileURL } from 'node:url';
 import { describe, it } from 'node:test';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import { wikiMarkdown } from '../../src/markdown/processor.ts';
-import type { RenderInfo } from '../../src/markdown/rehype-wiki.ts';
+import type { ImageSizes, RenderInfo } from '../../src/markdown/rehype-wiki.ts';
 
 const postsDir = path.resolve('some/posts');
-const { options } = wikiMarkdown({ origin: 'https://uyu423.github.io', base: '/dev-wiki', postsDir, publicDir: path.resolve('public') });
+const imageSizes: ImageSizes = { 'https://x.dev/a.png': [1200, 800] };
+const { options } = wikiMarkdown({ origin: 'https://uyu423.github.io', base: '/dev-wiki', postsDir, publicDir: path.resolve('public'), imageSizes });
 const processor = await createMarkdownProcessor({ ...options, syntaxHighlight: false } as Parameters<typeof createMarkdownProcessor>[0]);
 
 async function render(markdown: string, lang = 'ko') {
@@ -42,6 +43,13 @@ describe('markdown', () => {
     assert.match(images[1] ?? '', /width="50"/);
     assert.match(images[1] ?? '', /height="50"/); // the logo is square
   });
+  it('gives images on other hosts the recorded size', async () => {
+    const image = async (source: string) => /<img[^>]+>/.exec((await render(source)).html)?.[0] ?? '';
+    assert.match(await image('![a](https://x.dev/a.png)'), /width="1200" height="800"/);
+    assert.match(await image('<img src="https://x.dev/a.png" width="300">'), /width="300"[^>]*height="200"/);
+    assert.match(await image('<img src="https://x.dev/a.png" width="100%">'), /width="100%"[^>]*style="aspect-ratio:1200\/800"/);
+    assert.doesNotMatch(await image('![b](https://x.dev/unknown.png)'), /width=|height=|style=/);
+  });
   it('names alerts, buttons and footnotes in the language of the post', async () => {
     const source = '> [!WARNING]\n> x\n\ny[^1]\n\n```js\n1\n```\n\n[^1]: z';
     assert.match((await render(source, 'ko')).html, /<\/svg>주의[\s\S]*>복사<[\s\S]*각주/);
@@ -61,6 +69,12 @@ describe('markdown', () => {
   it('leaves diagrams as source for the browser', async () => {
     const { html } = await render('```mermaid\ngraph TD; a-->b\n```');
     assert.match(html, /<figure class="mermaid-fig" role="img" aria-label="도표"><pre class="mermaid-src">graph TD; a-->b/);
+  });
+  it('names a diagram after its title or the heading above it', async () => {
+    const name = async (source: string) => /class="mermaid-fig" role="img" aria-label="([^"]*)"/.exec((await render(source)).html)?.[1];
+    assert.equal(await name('## 요청 `순서`\n\ntext\n\n```mermaid\ngraph TD; a-->b\n```'), '도표: 요청 순서');
+    assert.equal(await name('## 하나\n\n#### 둘\n\n```mermaid\ngraph TD; a-->b\n```'), '도표: 둘');
+    assert.equal(await name('## 하나\n\n```mermaid title="셋"\ngraph TD; a-->b\n```'), '셋');
   });
   it('renders formulas as MathML only', async () => {
     const { html } = await render('$1/S$\n\n$$\nx^2\n$$');

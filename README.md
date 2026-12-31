@@ -32,6 +32,7 @@ AI 에이전트에게 이 저장소에서 "위키에 …에 관한 글을 추가
 | `pnpm post:touch <경로>` | 수정일을 지금으로 바꾸기 |
 | `pnpm post:check` | 바꾼 글의 형식, 링크, 이미지, 비밀값 검사 |
 | `pnpm post:translations` | 원문보다 오래됐거나 원문과 다른 번역 찾기 |
+| `pnpm images:sizes` | 외부 이미지의 크기를 `src/data/image-sizes.json`에 기록. 외부 이미지를 새로 넣은 뒤 실행하고 바뀐 파일을 함께 커밋한다. 빌드는 이 파일만 읽고 네트워크를 쓰지 않는다. `--refresh`는 모두 다시 확인한다 |
 | `pnpm links:check` | 글의 바깥 링크와 이미지 검사. `--report <파일>.md`는 보고서를 쓰고, `--limit <수>`나 경로로 일부만 검사한다 |
 
 바깥 링크는 `links.yml` workflow가 매달 1일에 검사해 이슈 하나에 결과를 씁니다. 죽은 링크가 없으면 이슈를 닫습니다. 배포와는 관계가 없습니다.
