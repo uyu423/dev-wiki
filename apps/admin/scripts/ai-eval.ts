@@ -6,14 +6,16 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { loadPosts, openRepo, type PostFile } from '../../../scripts/authoring/repo.ts';
 import { LANG_NAMES } from '../../../src/i18n/langs.ts';
-import { AiError, modelFromEnv, refine, similarPosts, suggestPlace, suggestTitles, translatePost, writeDraft, type Kind, type Model, type Target } from '../server/ai/index.ts';
+import { AiError, modelFromEnv, refine, suggestPlace, suggestTitles, translatePost, writeDraft, type Kind, type Model, type Target } from '../server/ai/index.ts';
+import { claimsOf } from '../server/ai/grounding.ts';
 
 const TASKS = ['translate', 'suggest', 'draft', 'refine'] as const;
 const TRANSLATE = ['dev/Wiki-js/moving-from-wiki-js-to-astro', 'dev/Docker/gh-cli-dbus-daemon-leak'];
 const SUGGEST = [...TRANSLATE, 'dev/MongoDB/secondary-read-staleconfig', 'tips/wireless-charging-slow-in-car', 'dev/Git/git-stash'];
 const LANGS: Target[] = ['en', 'ja', 'zh', 'es'];
-const DRAFTS: { kind: Kind; memo: string }[] = [
+const DRAFTS: { name: string; kind: Kind; memo: string }[] = [
   {
+    name: 'wiki',
     kind: 'wiki',
     memo: `- 컨테이너에서 gh 명령을 쓸 때마다 dbus-daemon 프로세스가 하나씩 남음
 - 872개까지 쌓여서 Chromium이 스레드를 못 만들고 죽음
@@ -22,12 +24,20 @@ const DRAFTS: { kind: Kind; memo: string }[] = [
 - gh 래퍼 스크립트에 넣어서 해결`,
   },
   {
+    name: 'blog',
     kind: 'blog',
     memo: `- 몇 년간 개인 서버에서 쓰던 Wiki.js를 Astro 정적 사이트로 옮김. 호스팅은 GitHub Pages
 - 혼자 쓰는 위키라 공동 편집, 여러 사이트 기능은 안 씀
 - 글은 대부분 AI로 등록해서 에디터를 쓸 일이 줄었음
 - 서버를 외부에 열어 두는 것이 부담이었음
 - 문서 382건 중 369건을 옮기고 주소를 유지함. 사흘 걸림`,
+  },
+  {
+    // Short, and the model knows much more about it than the notes say
+    name: 'wiki-413',
+    kind: 'wiki',
+    memo: `- nginx 뒤의 서비스에 파일을 올리면 413 오류가 남
+- client_max_body_size를 20m으로 올려서 해결`,
   },
 ];
 const REFINE: { kind: Kind; text: string; wish?: string }[] = [
@@ -162,17 +172,35 @@ if (only.includes('suggest')) {
 }
 
 if (only.includes('draft')) {
-  table('초안', ['성격', '초', '첫 글자(초)', '글자', '확인할 것', '메모에 없는 숫자', '지운 링크', '가장 비슷한 글']);
-  for (const { kind, memo } of DRAFTS) {
-    const [same] = similarPosts(memo, posts);
-    const near = same ? `${same.score} ${same.title}` : '';
+  table('초안', ['메모', '초', '첫 글자(초)', '근거 확인(초)', '요청', '글자', '문장과 코드', '근거 없음', '확인할 것', '메모에 없는 숫자', '계산한 숫자', '지운 링크', '같은 주제의 글', '알림']);
+  for (const { name, kind, memo } of DRAFTS) {
+    /** When the text was written and the checks began */
+    let written = 0;
+    let first = 0;
     await measure(
-      () => writeDraft({ model, kind, memo, posts }),
-      ({ body, questions, unknownNumbers, removedLinks }, seconds) => {
-        save(`draft-${kind}.md`, `${body}\n---\n\n확인할 것:\n${questions.map((question) => `- ${question}`).join('\n')}\n\n메모:\n${memo}\n`);
-        row(kind, seconds, (slowest / 1000).toFixed(1), body.length, `${questions.length}개`, unknownNumbers.join(', '), removedLinks.length, near);
+      () =>
+        writeDraft({
+          model,
+          kind,
+          memo,
+          posts,
+          onStep: (step) => {
+            if (step === 'checking') [written, first] = [performance.now(), slowest];
+          },
+        }),
+      (draft, seconds) => {
+        const checking = ((performance.now() - written) / 1000).toFixed(1);
+        const { body, questions, unsupported } = draft;
+        const marked = unsupported.map(({ line, text, part }) => `- ${line}행: ${text.replace(/\s+/g, ' ')}${part ? ` (${part.replace(/\s+/g, ' ')})` : ''}`);
+        save(`draft-${name}.md`, `${body}\n---\n\n메모에 근거가 없는 곳${draft.isChecked ? '' : ' (모델이 확인하지 못함)'}:\n${marked.join('\n')}\n\n확인할 것:\n${questions.map((question) => `- ${question}`).join('\n')}\n\n메모:\n${memo}\n`);
+        row(
+          name, seconds, (first / 1000).toFixed(1), checking, requests, body.length, claimsOf(body).length, `${unsupported.length}개${draft.isChecked ? '' : ' (확인 실패)'}`,
+          `${questions.length}개`, draft.unknownNumbers.join(', '), draft.calculatedNumbers.map(({ number, from }) => `${number} = ${from}`).join(', '), draft.removedLinks.length,
+          draft.sameTopic.map(({ score, title }) => `${score} ${title}`).join('<br>'), draft.notes.join('<br>'),
+        );
+        if (!draft.isChecked) failures++;
       },
-      (code, seconds) => row(kind, seconds, '', code, '', '', '', near),
+      (code, seconds) => row(name, seconds, '', '', requests, code, '', '', '', '', '', '', '', ''),
     );
   }
 }
