@@ -41,6 +41,8 @@ export interface CheckOptions {
   base?: string | undefined;
   /** Repairs that are no news for a reader: typing errors, dead links. The old updatedAt may stay. */
   minor?: boolean | undefined;
+  /** What has changed, by repository path, for a caller without git. Then `base` is not read. */
+  changes?: Map<string, Change> | undefined;
   now?: Date | undefined;
 }
 
@@ -126,7 +128,7 @@ function suggestion(address: string, addresses: Set<string>): string {
 }
 
 /** Body without what an update of `updatedAt` is not needed for: spaces, targets of links, and repairs of code fences and escapes */
-const essence = (body: string): string =>
+export const essence = (body: string): string =>
   body
     .replace(/\]\((?:\/|#)[^)\s]*\)/g, ']()')
     .replace(/^([ \t>]*)(?:`{3,}|~{3,})[ \t]*[\w#+.-]*/gm, '$1```')
@@ -140,7 +142,7 @@ export async function checkPosts(repo: Repo, options: CheckOptions = {}): Promis
   const now = options.now ?? new Date();
   const base = options.base ?? 'origin/main';
   const byChange = !options.all && !options.paths?.length;
-  const changes = changesSince(repo, base);
+  const changes = options.changes ?? changesSince(repo, base);
   if (!changes && byChange) {
     throw new Error(`cannot compare with ${base}. Fix: run \`git fetch origin main\`, or name the posts, or use --all`);
   }
