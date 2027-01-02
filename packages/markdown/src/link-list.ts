@@ -1,5 +1,4 @@
 import type { Element, ElementContent } from 'hast';
-import { isExternal } from '../lib/urls.ts';
 
 // A list of links is shown as rows that can be clicked as a whole. Two ways to write it:
 //   - [Title](address): short note         every item is a link, with or without a note
@@ -70,7 +69,7 @@ function readRow(item: Element, marked: boolean): Row | undefined {
 }
 
 /** Changes the list in place if it is a list of links. */
-export function linkList(list: Element, origin: string): void {
+export function linkList(list: Element, isExternal: (address: string) => boolean): void {
   const items = list.children.filter((c): c is Element => isElement(c, 'li'));
   const last = items.at(-1);
   if (!last) return;
@@ -85,7 +84,7 @@ export function linkList(list: Element, origin: string): void {
   for (const { item, row } of rows) {
     const children: ElementContent[] = [row.link];
     if (row.note.length) children.push({ type: 'element', tagName: 'span', properties: { className: ['note'] }, children: row.note });
-    if (isExternal(String(row.link.properties.href), origin)) item.properties.className = ['out'];
+    if (isExternal(String(row.link.properties.href))) item.properties.className = ['out'];
     item.children = [{ type: 'element', tagName: 'div', properties: {}, children }];
   }
 }

@@ -1,10 +1,10 @@
 import path from 'node:path';
+import { nodeFiles } from '@dev-wiki/markdown/node-files';
 import { defineConfig } from 'astro/config';
 import { devHomeAddress } from './scripts/dev-home.ts';
 import { siteConfig } from './site.config.ts';
 import imageSizes from './src/data/image-sizes.json' with { type: 'json' };
-import { nodeFiles } from './src/markdown/node-files.ts';
-import { wikiMarkdown } from './src/markdown/processor.ts';
+import { siteMarkdown } from './src/lib/markdown.ts';
 
 const root = import.meta.dirname;
 
@@ -20,7 +20,7 @@ export default defineConfig({
   markdown: {
     // Code is highlighted in rehype-wiki, together with its caption and buttons.
     syntaxHighlight: false,
-    processor: wikiMarkdown({
+    processor: siteMarkdown({
       origin: siteConfig.origin,
       base: siteConfig.base,
       files: nodeFiles({

@@ -1,7 +1,7 @@
 import { getCollection, getEntry, render } from 'astro:content';
 import { siteConfig } from '../../site.config.ts';
 import type { Lang } from '../i18n/langs.ts';
-import type { RenderInfo } from '../markdown/rehype-wiki.ts';
+import type { RenderInfo } from '@dev-wiki/markdown/rehype-wiki';
 import { RelatedPosts } from './related.ts';
 import { parseEntryPath, SiteIndex, type Post } from './site-index.ts';
 import { cutText } from './text.ts';

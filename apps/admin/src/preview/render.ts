@@ -1,9 +1,9 @@
-// The conversion of the wiki itself (src/markdown), plus the source line of each block for scrolling.
+// The conversion of the wiki itself (packages/markdown), plus the source line of each block for scrolling.
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
+import { rehypeWiki, type ImageSizes } from '@dev-wiki/markdown/rehype-wiki';
 import type { Element, Root } from 'hast';
 import type { Lang } from '../../../../src/i18n/langs.ts';
-import { wikiMarkdown } from '../../../../src/markdown/processor.ts';
-import { rehypeWiki, type ImageSizes } from '../../../../src/markdown/rehype-wiki.ts';
+import { siteMarkdown } from '../../../../src/lib/markdown.ts';
 
 /** Kept on elements that the wiki conversion may replace, so the lines of the top level are remembered beside them. */
 const LINED = /^(?:h[1-6]|p|li|tr|blockquote|dt|dd|summary)$/;
@@ -49,7 +49,7 @@ export interface RenderSetup {
 }
 
 export async function createRenderer({ origin, base, imageSizes, sizeOf, lines }: RenderSetup) {
-  const { options } = wikiMarkdown({
+  const { options } = siteMarkdown({
     origin,
     base,
     imageSizes,

@@ -7,10 +7,6 @@ settings:
 importers:
 
   .:
-    dependencies:
-      gemoji:
-        specifier: ^8.1.0
-        version: 8.1.0
     devDependencies:
       '@astrojs/check':
         specifier: ^0.9.12
@@ -18,6 +14,9 @@ importers:
       '@astrojs/markdown-remark':
         specifier: ^7.4.0
         version: 7.4.0
+      '@dev-wiki/markdown':
+        specifier: workspace:*
+        version: link:packages/markdown
       '@fontsource/archivo':
         specifier: ^6.0.2
         version: 6.0.2
@@ -30,9 +29,6 @@ importers:
       '@fontsource/zen-kaku-gothic-new':
         specifier: ^6.0.1
         version: 6.0.1
-      '@types/hast':
-        specifier: ^3.0.5
-        version: 3.0.5
       '@types/mdast':
         specifier: ^4.0.4
         version: 4.0.4
@@ -66,18 +62,9 @@ importers:
       puppeteer-core:
         specifier: ^26.3.0
         version: 26.3.0
-      rehype-katex:
-        specifier: ^7.0.1
-        version: 7.0.1
-      rehype-raw:
-        specifier: ^7.0.0
-        version: 7.0.0
       remark-gfm:
         specifier: ^4.0.1
         version: 4.0.1
-      remark-github-blockquote-alert:
-        specifier: ^2.1.1
-        version: 2.1.1
       remark-math:
         specifier: ^6.0.0
         version: 6.0.0
@@ -87,9 +74,6 @@ importers:
       sharp:
         specifier: 0.35.6
         version: 0.35.6(@types/node@24.19.5)
-      shiki:
-        specifier: ^4.8.3
-        version: 4.8.3
       subset-font:
         specifier: ^2.10.0
         version: 2.10.0
@@ -99,12 +83,12 @@ importers:
       unified:
         specifier: ^11.0.6
         version: 11.0.6
-      vfile:
-        specifier: ^6.0.4
-        version: 6.0.4
 
   apps/admin:
     devDependencies:
+      '@astrojs/markdown-remark':
+        specifier: ^7.4.0
+        version: 7.4.0
       '@codemirror/autocomplete':
         specifier: ^6.20.4
         version: 6.20.4
@@ -126,9 +110,15 @@ importers:
       '@codemirror/view':
         specifier: ^6.44.5
         version: 6.44.5
+      '@dev-wiki/markdown':
+        specifier: workspace:*
+        version: link:../../packages/markdown
       '@lezer/highlight':
         specifier: ^1.2.5
         version: 1.2.5
+      '@types/hast':
+        specifier: ^3.0.5
+        version: 3.0.5
       '@types/node':
         specifier: ^24.19.5
         version: 24.19.5
@@ -156,6 +146,46 @@ importers:
       yaml:
         specifier: ^2.9.1
         version: 2.9.1
+
+  packages/markdown:
+    dependencies:
+      '@astrojs/markdown-remark':
+        specifier: ^7.4.0
+        version: 7.4.0
+      gemoji:
+        specifier: ^8.1.0
+        version: 8.1.0
+      image-size:
+        specifier: ^2.4.0
+        version: 2.4.0
+      rehype-katex:
+        specifier: ^7.0.1
+        version: 7.0.1
+      rehype-raw:
+        specifier: ^7.0.0
+        version: 7.0.0
+      remark-github-blockquote-alert:
+        specifier: ^2.1.1
+        version: 2.1.1
+      remark-math:
+        specifier: ^6.0.0
+        version: 6.0.0
+      shiki:
+        specifier: ^4.8.3
+        version: 4.8.3
+    devDependencies:
+      '@types/hast':
+        specifier: ^3.0.5
+        version: 3.0.5
+      '@types/mdast':
+        specifier: ^4.0.4
+        version: 4.0.4
+      '@types/node':
+        specifier: ^24.0.0
+        version: 24.19.5
+      vfile:
+        specifier: ^6.0.4
+        version: 6.0.4
 
 packages:
 

@@ -1,7 +1,7 @@
 // The work of `pnpm images:sizes`: width and height of the images on other hosts, for src/data/image-sizes.json.
 // The build reads only that file, so it never depends on the network.
 import { imageSize } from 'image-size';
-import type { ImageSizes } from '../../src/markdown/rehype-wiki.ts';
+import type { ImageSizes } from '@dev-wiki/markdown/rehype-wiki';
 import { target } from './links-address.ts';
 import { classifyError, follow } from './links-check.ts';
 import { createRequester, type Network } from './links-request.ts';

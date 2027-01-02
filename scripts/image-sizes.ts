@@ -1,7 +1,7 @@
 // `pnpm images:sizes`
 import fs from 'node:fs';
 import path from 'node:path';
-import type { ImageSizes } from '../src/markdown/rehype-wiki.ts';
+import type { ImageSizes } from '@dev-wiki/markdown/rehype-wiki';
 import { run } from './authoring/cli.ts';
 import { sizesJson, updateSizes } from './authoring/image-sizes.ts';
 import { loadPosts, openRepo } from './authoring/repo.ts';

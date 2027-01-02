@@ -4,10 +4,10 @@ import path from 'node:path';
 import { describe, it } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
+import { nodeFiles } from '@dev-wiki/markdown/node-files';
+import type { ImageSizes } from '@dev-wiki/markdown/rehype-wiki';
 import imageSizes from '../../../../src/data/image-sizes.json' with { type: 'json' };
-import { nodeFiles } from '../../../../src/markdown/node-files.ts';
-import { wikiMarkdown } from '../../../../src/markdown/processor.ts';
-import type { ImageSizes } from '../../../../src/markdown/rehype-wiki.ts';
+import { siteMarkdown } from '../../../../src/lib/markdown.ts';
 import { openFile } from '../../src/post/post-file.ts';
 import { createRenderer } from '../../src/preview/render.ts';
 
@@ -18,7 +18,7 @@ const origin = 'https://wiki.example';
 const files = nodeFiles({ postsDir, publicDir });
 const logo = (await files.imageSize('/logo-mark.svg', 'test'))!;
 
-const { options } = wikiMarkdown({ origin, base: '', files, imageSizes: imageSizes as unknown as ImageSizes });
+const { options } = siteMarkdown({ origin, base: '', files, imageSizes: imageSizes as unknown as ImageSizes });
 const wiki = await createMarkdownProcessor({ ...options, syntaxHighlight: false } as Parameters<typeof createMarkdownProcessor>[0]);
 const setup = { origin, base: '', imageSizes: imageSizes as unknown as ImageSizes, sizeOf: (address: string) => (address === '/logo-mark.svg' ? logo : undefined) };
 const plain = await createRenderer({ ...setup, lines: false });
