@@ -1,5 +1,5 @@
-# The admin behind a tunnel of Cloudflare. Every value comes from the environment or from an .env file that is not in git.
-# No port is published: only what is in the same network, the tunnel, can reach the server.
+# The admin behind Cloudflare and the nginx of the host. Every value comes from the environment or from an .env file that is not in git.
+# The port is open on the loopback address of the host only, for its nginx. The server checks Cloudflare Access itself.
 services:
   admin:
     image: ${ADMIN_IMAGE:?}
@@ -13,8 +13,10 @@ services:
       ACCESS_AUD: ${ACCESS_AUD:?}
     secrets:
       - github_client_secret
+    ports:
+      - 127.0.0.1:${ADMIN_PORT:?}:8080
     networks:
-      - tunnel
+      - model
     read_only: true
     tmpfs:
       # The posts while they are checked
@@ -41,6 +43,7 @@ secrets:
     file: ${GITHUB_CLIENT_SECRET_PATH:?}
 
 networks:
-  tunnel:
+  # Where the language model is
+  model:
     external: true
     name: ${ADMIN_NETWORK:?}
