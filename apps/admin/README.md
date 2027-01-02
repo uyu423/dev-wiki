@@ -22,7 +22,7 @@ pnpm dev        # 고치면서 볼 때
 | 명령 | 하는 일 |
 |---|---|
 | `pnpm check`, `pnpm test` | 타입 검사, 단위 검사 |
-| `pnpm test:ui` | 보안, 한국어 입력, 줄 번호, 경로 고르기, 이미지, 단축키, 저장, 키보드, 대비를 Chrome에서 검사. 이름 일부를 붙이면 그 검사만 실행 |
+| `pnpm test:ui` | 보안, 한국어 입력, 줄 번호, 문법 색, 경로 고르기, 이미지, 단축키, 저장, 키보드, 대비를 Chrome에서 검사. 이름 일부를 붙이면 그 검사만 실행 |
 | `pnpm parity` | 모든 글의 미리보기 HTML과 예시 글의 모양을 위키 빌드와 비교. 최상위에서 `pnpm build`를 먼저 한다 |
 | `pnpm measure` | 입력과 미리보기에 걸린 시간, 처음 여는 데 받는 용량 |
 | `pnpm shots` | `tmp/shots`에 화면 저장 |
@@ -32,7 +32,7 @@ pnpm dev        # 고치면서 볼 때
 
 | 위치 | 내용 |
 |---|---|
-| `src/editor/` | CodeMirror 설정, `/` 메뉴, 넣기, 한국어 조합 처리 |
+| `src/editor/` | CodeMirror 설정, 문법 색과 코드 언어, `/` 메뉴, 넣기, 한국어 조합 처리 |
 | `src/preview/` | Web Worker 변환, 격리한 iframe, 스크롤 맞춤 |
 | `src/post/` | 글 파일 읽고 쓰기, 임시 저장, 이미지 줄이기, 입력 안내 |
 | `src/ui/`, `src/App.tsx` | 화면 |
@@ -63,6 +63,31 @@ markdown 변환은 `@dev-wiki/markdown` 패키지로 씁니다. 아래는 위키
 | `scripts/authoring/new.ts`, `tests/ui/audit.ts`, `tests/fixtures/posts/` | 검사에서만 |
 
 `src/preview/frame/wide.ts`는 넓은 코드와 표를 처리하는 코드로 위키의 `src/scripts/post.ts`와 겹칩니다. `post.ts`는 불러오는 순간 페이지 전체에서 실행되어 그대로 쓸 수 없습니다. 공통 부분을 별도 파일로 나누면 위키의 글 페이지 스크립트 내용과 파일 이름이 바뀌므로 합치지 않았습니다. 한쪽의 `markEdge`를 고치면 다른 쪽도 고칩니다.
+
+## 문법 색
+
+색은 `src/app.css`의 `--syn-*`, 적용하는 곳은 `src/editor/highlight.ts`입니다. 색조는 미리보기의 코드 테마(`packages/markdown/src/rehype-wiki.ts`의 `THEMES`)에 맞췄습니다. 본문 글자에는 색을 쓰지 않습니다.
+
+| 토큰 | markdown | 코드 |
+|---|---|---|
+| `--syn-blue` | 제목 | 문자열, 숫자, 상수 |
+| `--syn-purple` | 링크 글자, 이미지, 각주 | 함수, 명령 |
+| `--syn-orange` | 줄 앞의 기호: 목록, 할 일, 인용 | 타입, 애너테이션, 셸 변수 |
+| `--syn-green` | markdown이 아닌 것: HTML 태그, 수식, 코드의 언어 이름 | 태그, JSON과 YAML의 키, 추가한 행 |
+| `--syn-red` | | 키워드, 삭제한 행 |
+| `--syn-grey` | 주소, 주석, 나머지 기호 | 주석 |
+
+- 알림 5개는 위키의 `--note`, `--tip`, `--important`, `--warning`, `--caution`을 씁니다.
+- 제목 단계는 `#`의 수와 밑줄(1단계 두 줄, 2단계 굵게, 3단계 가늘게, 4단계부터 없음)로 구분합니다. 글자 크기를 바꾸면 줄 높이가 달라져 줄 번호와 스크롤 맞춤이 어긋납니다.
+- 색이나 바탕을 바꾸면 `pnpm test:ui highlight`로 대비를 확인합니다. 모든 색을 모든 바탕(편집기, 코드, 인라인 코드, 선택 영역, 찾은 글자) 위에서 재고 4.5:1보다 낮으면 실패합니다.
+
+### 코드의 언어
+
+`src/editor/languages.ts`에 있는 언어만 강조합니다. bash, java, kotlin, python, mermaid, json, javascript, typescript, tsx, yaml, nginx, xml, sql, dockerfile, diff, c, cpp, html, css와 줄인 이름(`sh`, `kt`, `py`, `js`, `ts`, `yml` 등)입니다. `text`와 목록에 없는 언어는 그대로 둡니다.
+
+- `@codemirror/language-data` 대신 직접 골랐습니다. `language-data`는 언어가 100개가 넘어 빌드 파일이 그만큼 늘고, mermaid가 없습니다. 이름의 일부만 같아도 언어로 보는 CodeMirror의 검색도 쓰지 않습니다.
+- 언어 파일은 글에 그 언어가 나올 때 받습니다. javascript, typescript, html, css는 `@codemirror/lang-markdown`이 글 속 HTML을 읽는 데 쓰므로 처음부터 들어 있습니다.
+- `@codemirror/lang-*`, `@codemirror/legacy-modes`, `@lezer/*`는 모두 MIT 라이선스입니다. mermaid는 `src/editor/mermaid.ts`에 직접 만들었습니다.
 
 ## 꼭 지킬 것
 
