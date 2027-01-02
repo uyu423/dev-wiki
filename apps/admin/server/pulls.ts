@@ -80,6 +80,14 @@ export class Pulls {
     return this.#differences.set(key, { fork: answer.merge_base_commit.sha, files });
   }
 
+  /** Two pull requests for one post would end in a conflict. */
+  async refuseSecond(github: GitHub, paths: string[], main: string): Promise<void> {
+    for (const other of await this.open(github)) {
+      const { files } = await this.difference(github, main, other.head.sha);
+      if (files.some(({ file }) => paths.includes(postOf(file)?.path ?? ''))) throw new ApiError('pull_exists', { pull: other.number });
+    }
+  }
+
   /** The files that the admin would not have written like this */
   foreign({ files }: Difference, head: Snapshot): string[] {
     return files

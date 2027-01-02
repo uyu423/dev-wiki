@@ -20,12 +20,12 @@ const ALWAYS = ['secret', 'internal', 'frontmatter', 'place', 'date', 'created-c
 
 // ---- What the browser sent ----
 
-const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
-const need = (isRight: boolean): void => {
+export const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
+export function need(isRight: boolean): asserts isRight {
   if (!isRight) throw new ApiError('bad_request');
-};
+}
 /** One line without control characters */
-const isLine = (value: unknown, max: number): value is string => typeof value === 'string' && value.length <= max && !/\p{Cc}/u.test(value);
+export const isLine = (value: unknown, max: number): value is string => typeof value === 'string' && value.length <= max && !/\p{Cc}/u.test(value);
 
 function readPost(value: unknown): PostToSave {
   need(isObject(value));
@@ -109,18 +109,19 @@ export class Saver {
     this.#pulls = pulls;
   }
 
-  async save(github: GitHub, request: SaveRequest): Promise<SaveResult> {
+  /** `records` are lines for the message of the commit: which text the model wrote, see ai/record.ts. */
+  async save(github: GitHub, request: SaveRequest, records: string[] = []): Promise<SaveResult> {
     const images = new Map<string, Buffer>();
     for (const { name, data } of request.images ?? []) images.set(name, await toWebp(name, Buffer.from(data, 'base64')));
-    return this.#queue.run(() => this.#save(github, request, images));
+    return this.#queue.run(() => this.#save(github, request, images, records));
   }
 
-  async #save(github: GitHub, request: SaveRequest, images: Map<string, Buffer>): Promise<SaveResult> {
+  async #save(github: GitHub, request: SaveRequest, images: Map<string, Buffer>, records: string[]): Promise<SaveResult> {
     const content = this.#content;
     const main = await content.at(github, await content.main(github));
     const pull = request.pull === undefined ? undefined : await this.#pulls.get(github, request.pull);
     if (pull && pull.state !== 'open') throw new ApiError('pull_closed');
-    if (!pull) await this.#refuseSecond(github, request.posts, main.commit);
+    if (!pull) await this.#pulls.refuseSecond(github, request.posts.map(({ path }) => path), main.commit);
 
     // ---- What there is, and who has changed it since the texts were opened ----
     const head = pull ? await content.at(github, pull.head.sha) : main;
@@ -189,7 +190,7 @@ export class Saver {
     });
     const message = messageOf(request.posts, head);
     const commit = await github.send<{ sha: string }>('POST', `${REPO}/git/commits`, {
-      message,
+      message: [message, ...(records.length ? ['', ...records] : [])].join('\n'),
       tree: tree.sha,
       parents: isMerge ? [head.commit, main.commit] : [head.commit],
     });
@@ -203,15 +204,6 @@ export class Saver {
       images: [...images.keys()].map((name) => `/files/${name}.webp`),
       warnings: result.findings,
     };
-  }
-
-  /** Two pull requests for one post would end in a conflict. */
-  async #refuseSecond(github: GitHub, posts: PostToSave[], main: string): Promise<void> {
-    const wanted = new Set(posts.map(({ path }) => path));
-    for (const other of await this.#pulls.open(github)) {
-      const { files } = await this.#pulls.difference(github, main, other.head.sha);
-      if (files.some(({ file }) => wanted.has(postOf(file)?.path ?? ''))) throw new ApiError('pull_exists', { pull: other.number });
-    }
   }
 
   /** Throws when somebody else has changed one of the posts. True when the main branch has to be merged in. */

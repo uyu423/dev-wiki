@@ -2,6 +2,7 @@
 export { createModel, modelFromEnv, type Model, type ModelOptions } from './client.ts';
 export { AI_ERRORS, AiError, type AiErrorCode } from './errors.ts';
 export { type Unsupported } from './grounding.ts';
+export { guidesFor } from './guides.ts';
 export { findRecord, type Pair } from './record.ts';
 export { suggestPlace, suggestTitles, type Line, type PlaceSuggestions, type TitleSuggestions } from './suggest.ts';
 export {

@@ -8,6 +8,7 @@ import { createServer } from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { frontmatterOf } from '../../../../scripts/authoring/new.ts';
+import type { Model } from '../../server/ai/index.ts';
 import { App } from '../../server/app.ts';
 import { OWNER_ID } from '../../server/config.ts';
 import { blobSha } from '../../server/content.ts';
@@ -87,6 +88,8 @@ export class FakeGitHub {
   certRequests = 0;
   isCertsDown = false;
   #clock = Date.parse('2026-12-01T00:00:00Z');
+  /** When a commit is made. The demo takes the real time. */
+  now = (): number => (this.#clock += 1000);
   #server = http.createServer((request, response) => void this.#answer(request, response));
   url = '';
 
@@ -134,7 +137,7 @@ export class FakeGitHub {
   }
 
   #commit(tree: string, parents: string[], message: string): string {
-    const commit = { tree, parents, message, date: new Date((this.#clock += 1000)).toISOString() };
+    const commit = { tree, parents, message, date: new Date(this.now()).toISOString() };
     const sha = sha1(JSON.stringify(commit) + randomBytes(4).toString('hex'));
     this.commits.set(sha, commit);
     return sha;
@@ -305,6 +308,7 @@ export class FakeGitHub {
       }
       if ((parts = at(/^\/git\/blobs\/(.+)$/))) return ok({ content: this.blobs.get(parts[0]!)?.toString('base64') });
       if ((parts = at(/^\/compare\/(.+)\.\.\.(.+)$/))) return ok(this.#compare(parts[0]!, parts[1]!));
+      if (route === '/commits') return ok(this.#history(query.get('sha')!, query.get('path')!).slice(0, Number(query.get('per_page'))));
       if ((parts = at(/^\/commits\/(.+)\/check-runs$/))) return ok({ check_runs: this.runs.get(parts[0]!) ?? [] });
       if ((parts = at(/^\/pulls\/(\d+)$/))) {
         const pull = this.pulls.find(({ number }) => number === Number(parts![0]));
@@ -360,6 +364,19 @@ export class FakeGitHub {
       return ok({ merged: true, sha });
     }
     return none;
+  }
+
+  /** As `git log -- <file>`: the commits that changed it, the newest first */
+  #history(head: string, file: string): { sha: string; commit: { message: string } }[] {
+    const found: { sha: string; commit: { message: string } }[] = [];
+    for (let sha: string | undefined = head; sha !== undefined; ) {
+      const { parents, message }: Commit = this.commits.get(sha)!;
+      const now: string | undefined = this.files(sha).get(file)?.sha;
+      const same: string | undefined = parents.find((parent) => this.files(parent).get(file)?.sha === now);
+      if (same === undefined && now !== undefined) found.push({ sha, commit: { message } });
+      sha = same ?? parents[0];
+    }
+    return found;
   }
 
   #compare(base: string, head: string): { merge_base_commit: { sha: string }; files: { filename: string; status: string }[] } {
@@ -495,7 +512,7 @@ export async function freePort(): Promise<number> {
   return port;
 }
 
-export async function world({ timeout = 1500, changes = 1000 } = {}): Promise<World> {
+export async function world({ timeout = 1500, changes = 1000, model }: { timeout?: number; changes?: number; model?: Model } = {}): Promise<World> {
   const github = new FakeGitHub();
   await github.start();
   github.refs.set(
@@ -512,7 +529,7 @@ export async function world({ timeout = 1500, changes = 1000 } = {}): Promise<Wo
   );
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'admin-dist-'));
   for (const [name, content] of Object.entries({
-    'index.html': '<!doctype html><title>screens</title>', 'assets/app-1.js': 'app', 'wiki.json': '{"posts":[]}', 'preview-frame.js': 'frame', 'wiki/files/a.webp': 'x',
+    'index.html': '<!doctype html><title>screens</title>', 'assets/app-1.js': 'app', 'assets/worker-1.js': 'worker', 'wiki.json': '{"posts":[]}', 'preview-frame.js': 'frame', 'wiki/files/a.webp': 'x',
   })) {
     fs.mkdirSync(path.dirname(path.join(dist, name)), { recursive: true });
     fs.writeFileSync(path.join(dist, name), content);
@@ -527,6 +544,7 @@ export async function world({ timeout = 1500, changes = 1000 } = {}): Promise<Wo
     certs: `${github.url}/certs`,
     timeout,
     changes,
+    ...(model && { model }),
   });
   const port = await app.listen();
   const token = (): string => accessToken(github.keys[0]!);

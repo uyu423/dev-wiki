@@ -124,6 +124,14 @@ export const screenTests: Tests = {
     );
     assert.deepEqual(small, []);
   },
+  async 'without a server there is no saving to GitHub and no AI, and none is asked for'(open) {
+    const { page, requests } = await open({ before: draftOf('본문이다.') });
+    await previewOf(page);
+    await wait(700);
+    const names = await page.$$eval('button,a,[role=tab]', (all) => all.map((e) => `${e.textContent} ${e.getAttribute('aria-label') ?? ''}`).join('\n'));
+    assert.doesNotMatch(names, /PR|AI|GitHub|추천|로그아웃|글 목록/);
+    assert.deepEqual(requests.filter((url) => /\/(?:api|auth)\/|Admin/.test(url)), []);
+  },
   async 'the theme is that of the wiki in both panes, and stays'(open) {
     const { page } = await open({ before: draftOf('```js\nconst a = 1\n```') });
     const frame = await previewOf(page);

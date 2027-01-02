@@ -8,6 +8,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { Worker } from 'node:worker_threads';
+import { GUIDE_FILES } from '../../server/ai/guides.ts';
 import type { CheckInput, CheckOutput } from '../../server/check-worker.ts';
 import type { PostToSave } from '../../server/api.ts';
 import { freePort, LONG } from './fake.ts';
@@ -20,9 +21,9 @@ for (const name of ['dist', 'dist-server']) fs.cpSync(path.join(admin, name), pa
 fs.mkdirSync(path.join(app, 'node_modules'));
 fs.symlinkSync(fs.realpathSync(path.join(admin, 'node_modules/sharp')), path.join(app, 'node_modules/sharp'));
 
-const run = (env: Record<string, string>): { child: ChildProcess; output: () => string } => {
+const run = (env: Record<string, string>, folder = 'dist-server'): { child: ChildProcess; output: () => string } => {
   const rights = ['--permission', '--allow-fs-read=*', `--allow-fs-write=${scratch}`, '--allow-addons', '--allow-worker'];
-  const child = spawn(process.execPath, [...rights, 'dist-server/main.js'], { cwd: app, env: { TMPDIR: scratch, ...env } });
+  const child = spawn(process.execPath, [...rights, `${folder}/main.js`], { cwd: app, env: { TMPDIR: scratch, ...env } });
   let output = '';
   for (const stream of [child.stdout, child.stderr]) stream.on('data', (part) => (output += String(part)));
   return { child, output: () => output };
@@ -39,6 +40,7 @@ const ask = (port: number, address: string, headers: Record<string, string> = {}
   });
 
 const SECRET = 'not-a-real-secret-0123456789';
+const KEY = 'not-a-real-key-0123456789';
 const tests: Record<string, () => Promise<void>> = {
   async 'holds one server and no other program'() {
     const code = fs.readFileSync(path.join(app, 'dist-server/main.js'), 'utf8');
@@ -81,6 +83,37 @@ const tests: Record<string, () => Promise<void>> = {
     }
     const [code] = child.exitCode === null ? ((await once(child, 'exit')) as [number]) : [child.exitCode];
     assert.equal(code, 0, output());
+  },
+
+  async 'has the guides that the model writes by'() {
+    const guides = ['WRITING.md', ...Object.values(GUIDE_FILES).map((name) => `guides/${name}`)];
+    for (const [name, from] of [['WRITING.md', path.resolve(admin, '../../docs/WRITING.md')], ...Object.values(GUIDE_FILES).map((one) => [`guides/${one}`, path.join(admin, 'server/ai/guides', one)])]) {
+      assert.ok(fs.readFileSync(path.join(app, 'dist-server', name!)).equals(fs.readFileSync(from!)), name);
+    }
+    // With a model the server reads them before it starts. It asks nobody until somebody asks it.
+    const settings = (port: number): Record<string, string> => ({
+      HOST: '127.0.0.1', PORT: String(port), ADMIN_ORIGIN: `http://127.0.0.1:${port}`, GITHUB_CLIENT_ID: 'Iv23.testclient', GITHUB_CLIENT_SECRET: SECRET, ACCESS_DISABLED: '1',
+      BASALT_URL: 'http://127.0.0.1:9', BASALT_API_KEY: KEY,
+    });
+    const good = run(settings(await freePort()));
+    for (let tries = 0; !good.output().includes('"start"'); tries++) {
+      assert.ok(tries < 100 && good.child.exitCode === null, good.output());
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    good.child.kill('SIGTERM');
+    if (good.child.exitCode === null) await once(good.child, 'exit');
+    assert.ok(!good.output().includes(KEY));
+    // Each of them is needed, so none can go missing without a word.
+    for (const [i, name] of guides.entries()) {
+      const folder = `without-${i}`;
+      fs.cpSync(path.join(app, 'dist-server'), path.join(app, folder), { recursive: true });
+      fs.rmSync(path.join(app, folder, name));
+      const { child, output } = run(settings(await freePort()), folder);
+      const [code] = (await once(child, 'exit')) as [number];
+      assert.equal(code, 1, name);
+      assert.match(output(), /guides/, name);
+      assert.ok(!output().includes(KEY));
+    }
   },
 
   async 'checks posts, diagrams among them'() {

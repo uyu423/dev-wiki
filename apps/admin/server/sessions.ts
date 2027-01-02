@@ -100,8 +100,12 @@ export class Sessions {
   readonly #logins = new Map<string, Login>();
   readonly #github: GitHubLogin;
 
-  constructor(github: GitHubLogin) {
+  readonly #ended: (session: Session) => void;
+
+  /** `ended` hears of every session that is over, however it came to its end. */
+  constructor(github: GitHubLogin, ended: (session: Session) => void = () => undefined) {
     this.#github = github;
+    this.#ended = ended;
   }
 
   // ---- On the way to GitHub and back ----
@@ -131,7 +135,11 @@ export class Sessions {
     const key = sha256(id);
     const oldest = this.#sessions.keys().next().value;
     if (this.#sessions.size >= MAX_SESSIONS && oldest !== undefined) void this.#end(oldest);
-    this.#sessions.set(key, new Session(login, tokens, this.#github, Date.now(), () => void this.#sessions.delete(key)));
+    const session: Session = new Session(login, tokens, this.#github, Date.now(), () => {
+      this.#sessions.delete(key);
+      this.#ended(session);
+    });
+    this.#sessions.set(key, session);
     return id;
   }
 
@@ -151,8 +159,10 @@ export class Sessions {
 
   async #end(key: string): Promise<void> {
     const session = this.#sessions.get(key);
+    if (!session) return;
     this.#sessions.delete(key);
-    await session?.close();
+    this.#ended(session);
+    await session.close();
   }
 
   close(id: string | undefined): Promise<void> {

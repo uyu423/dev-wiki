@@ -34,6 +34,13 @@ export interface StaticFile {
  */
 const OPEN = /^\/(?:preview-(?:frame|mermaid)\.js|wiki\/.+)$/;
 
+/**
+ * The worker that turns markdown into HTML has the policy of its own file, not that of the page. Its highlighter for
+ * code is WebAssembly. Besides that it may do less than the page: it has no document, and asks for nothing.
+ */
+const WORKER = /^\/assets\/worker-[\w-]+\.js$/;
+export const WORKER_POLICY = "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; frame-ancestors 'none'";
+
 export function listFiles(dist: string): Map<string, StaticFile> {
   const files = new Map<string, StaticFile>();
   if (!fs.existsSync(dist)) return files;
@@ -48,6 +55,7 @@ export function listFiles(dist: string): Map<string, StaticFile> {
       size: stat.size,
       isOpen,
       headers: {
+        ...(WORKER.test(address) && { 'Content-Security-Policy': WORKER_POLICY }),
         'Content-Type': TYPES[path.extname(name)] ?? 'application/octet-stream',
         // `private`: a cache in between must not hand files out without the check of the session.
         // The names in assets/ change with their content, the others do not.

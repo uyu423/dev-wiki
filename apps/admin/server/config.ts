@@ -14,6 +14,8 @@ export interface Config {
   client: { id: string; secret: string };
   /** Undefined only while developing on 127.0.0.1 */
   access: { team: string; audience: string } | undefined;
+  /** The language model. Without it everything but the AI works. */
+  model?: { url: string; key: string };
 }
 
 export type Env = Record<string, string | undefined>;
@@ -50,6 +52,13 @@ export function readConfig(env: Env): Config {
   const access = isOpen
     ? undefined
     : { team: need('ACCESS_TEAM_DOMAIN', /^[a-z0-9-]+\.cloudflareaccess\.com$/), audience: need('ACCESS_AUD', /^[0-9a-f]{64}$/) };
+  // Only from the environment. There is no file for this secret.
+  const [url, key] = [env['BASALT_URL']?.trim() ?? '', env['BASALT_API_KEY']?.trim() ?? ''];
+  const address = URL.parse(url);
+  if (key && !url) problems.push('BASALT_URL is missing');
+  if (url && !key) problems.push('BASALT_API_KEY is missing');
+  if (url && (!address || !/^https?:$/.test(address.protocol) || address.username || address.password)) problems.push('BASALT_URL is not valid');
+  if (!/^[\x21-\x7e]*$/.test(key)) problems.push('BASALT_API_KEY is not valid');
   if (problems.length) throw new Error(problems.join('; '));
-  return { host, port, origin, client, access };
+  return { host, port, origin, client, access, ...(key && { model: { url, key } }) };
 }

@@ -2,14 +2,18 @@
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import fs from 'node:fs';
 import http, { type IncomingMessage, type ServerResponse } from 'node:http';
+import path from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { LANGS, type Lang } from '../../../src/i18n/langs.ts';
 import { AccessCheck } from './access.ts';
-import type { PostContent, SessionInfo } from './api.ts';
+import type { Model } from './ai/index.ts';
+import type { JobList, PostContent, SessionInfo } from './api.ts';
+import { Assistant, readDraft, readPlace, readRefine, readTitles } from './assist.ts';
 import { OWNER_ID, type Config } from './config.ts';
 import { Content, isCommit } from './content.ts';
 import { ApiError } from './errors.ts';
 import { GITHUB, GitHub, TIMEOUT, type GitHubUrls } from './github.ts';
+import { Jobs } from './jobs.ts';
 import { RateLimit } from './limits.ts';
 import { consoleLog, describeError, type Log } from './log.ts';
 import { GitHubLogin } from './login.ts';
@@ -19,6 +23,7 @@ import { Pulls } from './pulls.ts';
 import { readSave, Saver } from './save.ts';
 import { LOGIN_TIME, Sessions, WHOLE, type Session } from './sessions.ts';
 import { listFiles, type StaticFile } from './static.ts';
+import { readChoice, readTranslations, Translator } from './translation.ts';
 
 /** The policy of index.html, and that no other page may show the admin in a frame. The preview inherits it. */
 export const POLICY =
@@ -40,6 +45,9 @@ const LOGIN = '__Host-login';
 const SMALL = 10 * 1024;
 /** Ten images in base64 and ten posts. The browser makes images smaller than 500 KB before it sends them. */
 const LARGE = 24 * 1024 * 1024;
+/** Notes or a part of a post, and the text of a whole one */
+const NOTES = 100 * 1024;
+const POST = 1024 * 1024;
 
 export interface Options {
   config: Config;
@@ -52,6 +60,8 @@ export interface Options {
   timeout?: number;
   /** Changes in a minute */
   changes?: number;
+  /** Without it the routes of the AI answer `ai_off`. */
+  model?: Model;
 }
 
 interface Call {
@@ -115,16 +125,23 @@ export class App {
   readonly #content = new Content();
   readonly #pulls = new Pulls(this.#content);
   readonly #saver = new Saver(this.#content, this.#pulls);
+  readonly #index: string;
+  readonly #ai: Model | undefined;
+  readonly #jobs: Jobs;
+  readonly #assistant: Assistant;
+  readonly #translator: Translator;
   // Counts for everybody together. Only people whom Cloudflare Access lets in can use them up.
   readonly #logins = new RateLimit(20, 600);
   readonly #strangers = new RateLimit(300, 60);
   readonly #reads = new RateLimit(300, 60);
+  // A post alone asks for up to 60 fonts and scripts. They must not use up what the API may be asked.
+  readonly #fileReads = new RateLimit(3000, 60);
   readonly #changes: RateLimit;
   readonly #routes: Route[];
   readonly server: http.Server;
   readonly #sweep: NodeJS.Timeout;
 
-  constructor({ config, dist, log = consoleLog, urls = GITHUB, certs, timeout = TIMEOUT, changes = 30 }: Options) {
+  constructor({ config, dist, log = consoleLog, urls = GITHUB, certs, timeout = TIMEOUT, changes = 30, model }: Options) {
     this.#config = config;
     this.#host = new URL(config.origin).host;
     this.#log = log;
@@ -133,8 +150,15 @@ export class App {
     this.#changes = new RateLimit(changes, 60);
     this.#access = config.access && new AccessCheck(config.access, certs);
     this.#login = new GitHubLogin(config, urls, timeout);
-    this.#sessions = new Sessions(this.#login);
+    this.#ai = model;
+    this.#jobs = new Jobs((error) => log({ event: 'error', route: 'job', error: describeError(error) }));
+    this.#assistant = new Assistant(this.#content, this.#jobs);
+    this.#translator = new Translator(this.#content, this.#pulls, this.#saver, this.#jobs);
+    this.#sessions = new Sessions(this.#login, (session) => this.#jobs.endSession(session));
     this.#files = listFiles(dist);
+    // The same build is also the editor without a server. This tells the screens that there is one.
+    const index = path.join(dist, 'index.html');
+    this.#index = fs.existsSync(index) ? fs.readFileSync(index, 'utf8').replace('<title>', '<meta name="admin-server" />\n    <title>') : '';
     this.#routes = this.#api();
     this.server = http.createServer(
       { headersTimeout: 10_000, requestTimeout: 60_000, keepAliveTimeout: 90_000, maxHeaderSize: 32 * 1024 },
@@ -162,12 +186,50 @@ export class App {
 
   // ---- What the screens can ask for ----
 
+  #model(): Model {
+    if (!this.#ai) throw new ApiError('ai_off');
+    return this.#ai;
+  }
+
+  /** The model takes its time, so each of these begins a job and answers at once. */
+  #work(): Route[] {
+    const [jobs, assistant, translator] = [this.#jobs, this.#assistant, this.#translator];
+    return [
+      { method: 'POST', name: '/api/ai/titles', pattern: /^\/api\/ai\/titles$/, limit: POST, run: async ({ session, body }) => assistant.titles(this.#model(), session, readTitles(body)) },
+      { method: 'POST', name: '/api/ai/place', pattern: /^\/api\/ai\/place$/, run: async ({ session, github, body }) => assistant.place(this.#model(), session, github, readPlace(body)) },
+      { method: 'POST', name: '/api/ai/draft', pattern: /^\/api\/ai\/draft$/, limit: NOTES, run: async ({ session, github, body }) => assistant.draft(this.#model(), session, github, readDraft(body)) },
+      { method: 'POST', name: '/api/ai/refine', pattern: /^\/api\/ai\/refine$/, limit: NOTES, run: async ({ session, body }) => assistant.refine(this.#model(), session, readRefine(body)) },
+      { method: 'POST', name: '/api/translations', pattern: /^\/api\/translations$/, run: async ({ session, github, body }) => translator.start(this.#model(), session, github, readTranslations(body)) },
+      { method: 'GET', name: '/api/jobs', pattern: /^\/api\/jobs$/, run: async ({ session }): Promise<JobList> => ({ jobs: jobs.translations(session) }) },
+      {
+        method: 'GET', name: '/api/jobs/:id', pattern: /^\/api\/jobs\/([0-9a-f]{32})$/,
+        run: async ({ response, session, parts, query }) => {
+          const after = query.get('after') ?? '0';
+          if (!/^\d{1,9}$/.test(after)) throw new ApiError('bad_request');
+          const gone = new AbortController();
+          response.once('close', () => gone.abort());
+          return jobs.poll(session, parts[0]!, Number(after), gone.signal);
+        },
+      },
+      {
+        method: 'POST', name: '/api/jobs/:id/cancel', pattern: /^\/api\/jobs\/([0-9a-f]{32})\/cancel$/,
+        run: async ({ session, parts }) => {
+          const job = jobs.get(session, parts[0]!);
+          job.cancel();
+          return job.show();
+        },
+      },
+      { method: 'POST', name: '/api/jobs/:id/choose', pattern: /^\/api\/jobs\/([0-9a-f]{32})\/choose$/, run: async ({ session, parts, body }) => translator.choose(this.#model(), session, parts[0]!, readChoice(body)) },
+    ];
+  }
+
   #api(): Route[] {
     const number = (parts: string[]): number => Number(parts[0]);
     return [
+      ...this.#work(),
       {
         method: 'GET', name: '/api/session', pattern: /^\/api\/session$/,
-        run: async ({ session }): Promise<SessionInfo> => ({ login: session.login, csrf: session.csrf, expiresAt: new Date(session.since + WHOLE).toISOString() }),
+        run: async ({ session }): Promise<SessionInfo> => ({ login: session.login, csrf: session.csrf, expiresAt: new Date(session.since + WHOLE).toISOString(), ai: this.#ai !== undefined }),
       },
       { method: 'GET', name: '/api/posts', pattern: /^\/api\/posts$/, run: ({ github }) => this.#content.list(github) },
       { method: 'GET', name: '/api/post', pattern: /^\/api\/post$/, run: ({ github, query }) => this.#post(github, query) },
@@ -264,7 +326,8 @@ export class App {
       throw new ApiError('access_denied');
     }
     const session = this.#sessions.find(cookie(request, SESSION));
-    (session ? this.#reads : this.#strangers).take();
+    const isFile = !/^\/(?:$|api\/|auth\/|healthz$)/.test(pathname);
+    (isFile ? this.#fileReads : session ? this.#reads : this.#strangers).take();
     const isRead = request.method === 'GET' || request.method === 'HEAD';
 
     if (pathname === '/healthz') {
@@ -278,10 +341,10 @@ export class App {
       await this.#callback(request, response, new URLSearchParams(search));
     } else if (pathname === '/' && isRead) {
       name('/');
-      const index = this.#files.get('/index.html');
       const note = new URLSearchParams(search).get('login');
-      if (session && index) await this.#file(request, response, index);
-      else this.#html(response, 200, loginPage(isNote(note) ? note : undefined));
+      const isExpired = cookie(request, SESSION) !== undefined;
+      if (session) this.#html(response, 200, this.#index);
+      else this.#html(response, 200, loginPage(isNote(note) ? note : isExpired ? 'expired' : undefined));
     } else if (pathname.startsWith('/api/') || pathname.startsWith('/auth/')) {
       await this.#route(request, response, { pathname, search, session, name });
     } else {
