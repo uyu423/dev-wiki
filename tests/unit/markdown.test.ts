@@ -3,13 +3,13 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, it } from 'node:test';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
-import { nodeFiles } from '../../src/markdown/node-files.ts';
-import { wikiMarkdown } from '../../src/markdown/processor.ts';
-import type { ImageSizes, RenderInfo } from '../../src/markdown/rehype-wiki.ts';
+import { nodeFiles } from '@dev-wiki/markdown/node-files';
+import type { ImageSizes, RenderInfo } from '@dev-wiki/markdown/rehype-wiki';
+import { siteMarkdown } from '../../src/lib/markdown.ts';
 
 const postsDir = path.resolve('some/posts');
 const imageSizes: ImageSizes = { 'https://x.dev/a.png': [1200, 800] };
-const { options } = wikiMarkdown({ origin: 'https://uyu423.github.io', base: '/dev-wiki', files: nodeFiles({ postsDir, publicDir: path.resolve('public') }), imageSizes });
+const { options } = siteMarkdown({ origin: 'https://uyu423.github.io', base: '/dev-wiki', files: nodeFiles({ postsDir, publicDir: path.resolve('public') }), imageSizes });
 const processor = await createMarkdownProcessor({ ...options, syntaxHighlight: false } as Parameters<typeof createMarkdownProcessor>[0]);
 
 async function render(markdown: string, lang = 'ko') {

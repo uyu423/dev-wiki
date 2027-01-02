@@ -44,9 +44,29 @@ pnpm dev        # 고치면서 볼 때
 - 글 수는 하위 폴더의 글을 더한 값이고 번역은 원문과 함께 1개로 셉니다.
 - `PathPicker`는 값을 갖고 있지 않습니다. 밖에서 `value`를 바꾸면 단계와 목록이 따라갑니다.
 
+## 위키에서 불러 쓰는 파일
+
+markdown 변환은 `@dev-wiki/markdown` 패키지로 씁니다. 아래는 위키가 주인이라 패키지로 옮기지 않고 상대 경로로 읽는 파일입니다. 옮기거나 내보내는 이름을 바꾸면 편집기도 고쳐야 합니다.
+
+| 파일 | 쓰는 곳 |
+|---|---|
+| `src/lib/markdown.ts` | 미리보기 변환. 위키의 언어, 문구, 주소를 패키지에 넣는다 |
+| `src/i18n/langs.ts`, `src/i18n/ui.ts` | 언어 목록과 이름, 미리보기 버튼의 문구 |
+| `src/data/categories.ts`, `src/data/image-sizes.json` | 분류 이름, 외부 이미지의 크기 |
+| `src/lib/site-index.ts`, `src/lib/text.ts`, `src/lib/urls.ts` | 폴더 계산, 읽는 시간, 글 주소 |
+| `src/lib/fonts.ts`, `src/styles/code-font.css`, `src/assets/fonts/wikimono/` | `scripts/prepare.ts`가 가져오는 글꼴 |
+| `src/styles/`의 `base`, `categories`, `layout`, `list`, `markdown`, `narrow`, `post`, `profile`, `tokens` | 미리보기의 스타일. `base`와 `tokens`는 편집기 화면에도 쓴다 |
+| `src/scripts/mermaid.ts` | 도표 |
+| `site.config.ts` | 위키의 실제 주소 |
+| `scripts/authoring/repo.ts`, `scripts/authoring/text-rules.ts`, `scripts/serve.ts` | 글 읽기, 태그와 길이 기준, `pnpm preview` |
+| `src/content/posts/`, `public/files/`, `public/logo-mark.svg` | 글 목록, 예시 글, 이미지 |
+| `scripts/authoring/new.ts`, `tests/ui/audit.ts`, `tests/fixtures/posts/` | 검사에서만 |
+
+`src/preview/frame/wide.ts`는 넓은 코드와 표를 처리하는 코드로 위키의 `src/scripts/post.ts`와 겹칩니다. `post.ts`는 불러오는 순간 페이지 전체에서 실행되어 그대로 쓸 수 없습니다. 공통 부분을 별도 파일로 나누면 위키의 글 페이지 스크립트 내용과 파일 이름이 바뀌므로 합치지 않았습니다. 한쪽의 `markEdge`를 고치면 다른 쪽도 고칩니다.
+
 ## 꼭 지킬 것
 
-- 변환과 스타일은 위키의 `src/markdown`, `src/styles`, `src/scripts/mermaid.ts`를 불러 씁니다. 복사하지 않습니다.
+- 변환은 `packages/markdown`과 위키의 `src/lib/markdown.ts`를, 스타일과 도표는 `src/styles`, `src/scripts/mermaid.ts`를 불러 씁니다. 복사하지 않습니다.
 - 미리보기 iframe에 `allow-same-origin`을 넣지 않습니다. 글 속 HTML이 편집기와 저장한 글에 닿게 됩니다.
 - 글을 바꾸는 기능은 `whenSettled()`를 거칩니다. 한글을 조합하는 중에 문서를 바꾸면 글자가 깨집니다.
 - HTTPS가 아닌 주소에서도 열리므로 `navigator.clipboard`, `crypto.randomUUID`처럼 보안 컨텍스트가 필요한 API를 쓰지 않습니다.

@@ -1,12 +1,12 @@
 // Writes what the editor takes from the wiki into .generated/, which Vite copies as it is.
 import fs from 'node:fs';
 import path from 'node:path';
+import { nodeFiles } from '@dev-wiki/markdown/node-files';
 import { build } from 'vite';
 import { loadPosts, openRepo } from '../../../scripts/authoring/repo.ts';
 import { tagCounts } from '../../../scripts/authoring/text-rules.ts';
 import { LANGS } from '../../../src/i18n/langs.ts';
 import { fontCss, fontFiles } from '../../../src/lib/fonts.ts';
-import { nodeFiles } from '../../../src/markdown/node-files.ts';
 import { EXAMPLES, type WikiData } from '../src/wiki-data.ts';
 
 const admin = path.resolve(import.meta.dirname, '..');

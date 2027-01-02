@@ -168,7 +168,7 @@ export function analyze(body: string, offset = 0): Markdown {
         break;
       }
       case 'footnoteDefinition':
-        // Ids as the site writes them, see `clobberPrefix` in src/markdown/processor.ts.
+        // Ids as the site writes them, see `clobberPrefix` in packages/markdown/src/processor.ts.
         result.anchors.add(`fn-${node.identifier}`).add(`fnref-${node.identifier}`).add('footnote-label');
         break;
       case 'html':

@@ -4,15 +4,27 @@
 import type { Element, ElementContent, Properties, Root, RootContent } from 'hast';
 import { bundledLanguages, bundledLanguagesAlias, codeToHast, type BundledLanguage } from 'shiki';
 import type { VFile } from 'vfile';
-import { DEFAULT_LANG, isLang, type Lang } from '../i18n/langs.ts';
-import { UI, type Ui } from '../i18n/ui.ts';
-import { isExternal, withBase } from '../lib/urls.ts';
 import { linkList } from './link-list.ts';
 
+/** The words that the conversion adds to a post */
+export interface Labels {
+  copy: string;
+  table: string;
+  figure: string;
+  code: string;
+  footnotes: string;
+  footnoteBack: string;
+  alerts: { note: string; tip: string; important: string; warning: string; caution: string };
+}
+
+/** What belongs to the wiki and not to the conversion comes from outside, see src/lib/markdown.ts of the wiki. */
 export interface WikiOptions {
-  /** `https://host` of the site: links to other hosts open in a new window */
-  origin: string;
-  base: string;
+  /** The words for a post in this folder, see `WikiFiles.folderOf` */
+  labelsOf: (folder: string) => Labels;
+  /** The address to write for one in a post: with the base of the site */
+  addressOf: (address: string) => string;
+  /** Links to these open in a new window */
+  isExternal: (address: string) => boolean;
   files: WikiFiles;
   /** Width and height of images on other hosts by their address, see src/data/image-sizes.json */
   imageSizes?: ImageSizes | undefined;
@@ -71,7 +83,7 @@ export function shikiLanguage(name: string): BundledLanguage | 'text' {
   return key in bundledLanguages || key in bundledLanguagesAlias ? (key as BundledLanguage) : 'text';
 }
 
-async function codeFigure(code: Element, ui: Ui, heading: string): Promise<Element> {
+async function codeFigure(code: Element, ui: Labels, heading: string): Promise<Element> {
   const fence = classes(code)
     .find((c) => c.startsWith('language-'))
     ?.slice('language-'.length);
@@ -168,11 +180,9 @@ function themePicture(picture: Element): Element | undefined {
 }
 
 export function rehypeWiki(options: WikiOptions) {
-  const { origin, base, files } = options;
+  const { labelsOf, addressOf, isExternal, files } = options;
   return async (tree: Root, file: VFile): Promise<void> => {
-    const folder = files.folderOf(String(file.path ?? ''));
-    const lang: Lang = isLang(folder) ? folder : DEFAULT_LANG;
-    const ui = UI[lang];
+    const ui = labelsOf(files.folderOf(String(file.path ?? '')));
     const toc: TocItem[] = [];
     let parent = '';
     /** Text of the last heading of any level: it names a diagram without a title. */
@@ -186,7 +196,7 @@ export function rehypeWiki(options: WikiOptions) {
         const themed = themePicture(node);
         if (themed) return visit(themed);
       }
-      if (tagName === 'ul' && !inItem) linkList(node, origin);
+      if (tagName === 'ul' && !inItem) linkList(node, isExternal);
       if (tagName === 'img') {
         const theme = /#gh-(dark|light)-mode-only$/.exec(String(properties.src ?? ''))?.[1];
         if (theme) properties.className = [`only-${theme}`];
@@ -194,18 +204,18 @@ export function rehypeWiki(options: WikiOptions) {
       }
       for (const key of ['href', 'src', 'poster'] as const) {
         const value = properties[key];
-        if (typeof value === 'string') properties[key] = withBase(value, base);
+        if (typeof value === 'string') properties[key] = addressOf(value);
       }
 
       // The arrow and its spoken text come from CSS, so the text of the post stays as it was written.
-      if (tagName === 'a' && isExternal(String(properties.href ?? ''), origin)) {
+      if (tagName === 'a' && isExternal(String(properties.href ?? ''))) {
         properties.target = '_blank';
         properties.rel = ['noopener'];
       }
 
       const alert = className.find((c) => c.startsWith('markdown-alert-') && c !== 'markdown-alert-title');
       if (className.includes('markdown-alert') && alert) {
-        const kind = alert.slice('markdown-alert-'.length) as keyof Ui['alerts'];
+        const kind = alert.slice('markdown-alert-'.length) as keyof Labels['alerts'];
         const title = node.children.find(
           (c): c is Element => c.type === 'element' && classes(c).includes('markdown-alert-title'),
         );

@@ -32,11 +32,11 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/markdown-remark": "^7.4.0",
+    "@dev-wiki/markdown": "workspace:*",
     "@fontsource/archivo": "^6.0.2",
     "@fontsource/gothic-a1": "^6.0.1",
     "@fontsource/noto-sans-sc": "^6.0.1",
     "@fontsource/zen-kaku-gothic-new": "^6.0.1",
-    "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",
     "@types/node": "^24.0.0",
     "astro": "^7.5.5",
@@ -48,20 +48,12 @@
     "mermaid": "^13.0.0",
     "pagefind": "^1.6.0",
     "puppeteer-core": "^26.3.0",
-    "rehype-katex": "^7.0.1",
-    "rehype-raw": "^7.0.0",
     "remark-gfm": "^4.0.1",
-    "remark-github-blockquote-alert": "^2.1.1",
     "remark-math": "^6.0.0",
     "remark-parse": "^11.0.0",
     "sharp": "0.35.6",
-    "shiki": "^4.8.3",
     "subset-font": "^2.10.0",
     "typescript": "^6.0.3",
-    "unified": "^11.0.6",
-    "vfile": "^6.0.4"
-  },
-  "dependencies": {
-    "gemoji": "^8.1.0"
+    "unified": "^11.0.6"
   }
 }
