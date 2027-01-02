@@ -1,5 +1,6 @@
 // Code, tables and diagrams that are wider than the column. The wiki does this in src/scripts/post.ts, which runs
-// once for a finished page and cannot be loaded here without changing the files of the site.
+// once for a finished page. Sharing `markEdge` would change the built script of every post page, so a change of one
+// has to be made in the other too.
 import type { Ui } from '../../../../../src/i18n/ui.ts';
 
 const BOXES = '.code pre, .table-wrap, .mermaid-fig';
