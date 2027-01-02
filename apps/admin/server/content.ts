@@ -1,7 +1,7 @@
 // The files of the wiki at a commit. What a commit and a blob hold never changes, so each is asked for once.
 import { createHash } from 'node:crypto';
 import { LANGS, type Lang } from '../../../src/i18n/langs.ts';
-import { parsePost } from '../../../scripts/authoring/repo.ts';
+import { parsePost, type PostFile } from '../../../scripts/authoring/repo.ts';
 import type { ListedPost, PostBrief, PostList } from './api.ts';
 import { REPOSITORY } from './config.ts';
 import { GitHubError, type GitHub } from './github.ts';
@@ -33,6 +33,7 @@ export class Content {
   readonly #snapshots = new Recent<string, Snapshot>(40);
   readonly #blobs = new Recent<string, string>(3000);
   readonly #briefs = new Recent<string, PostBrief>(3000);
+  #parsed: { commit: string; posts: PostFile[] } | undefined;
 
   async main(github: GitHub): Promise<string> {
     const { object } = await github.get<{ object: { sha: string } }>(`${REPO}/git/ref/heads/${REPOSITORY.main}`);
@@ -95,6 +96,22 @@ export class Content {
   async text(github: GitHub, { files }: Snapshot, file: string): Promise<string | undefined> {
     const sha = files.get(file)?.sha;
     return sha === undefined ? undefined : (await this.texts(github, [sha])).get(sha);
+  }
+
+  /** The commits up to `head` that changed a file, the newest first */
+  async history(github: GitHub, head: string, file: string): Promise<{ commit: string; message: string }[]> {
+    const answer = await github.get<{ sha: string; commit: { message: string } }[]>(`${REPO}/commits?sha=${head}&path=${encodeURIComponent(file)}&per_page=30`);
+    return answer.map(({ sha, commit }) => ({ commit: sha, message: commit.message }));
+  }
+
+  /** The published posts, read: what a model is told about the wiki */
+  async parsed(github: GitHub): Promise<PostFile[]> {
+    const snapshot = await this.at(github, await this.main(github));
+    if (this.#parsed?.commit !== snapshot.commit) {
+      const posts = [...(await this.posts(github, snapshot))].filter(([file]) => postOf(file));
+      this.#parsed = { commit: snapshot.commit, posts: posts.map(([file, source]) => parsePost(file, file.slice(POSTS.length), source)) };
+    }
+    return this.#parsed.posts;
   }
 
   /** All posts of a commit with their text */

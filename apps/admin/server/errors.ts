@@ -20,6 +20,7 @@ const STATUS: Record<ErrorCode, number> = {
   not_publishable: 409,
   checks_not_passed: 409,
   not_mergeable: 409,
+  job_exists: 409,
   path_not_allowed: 422,
   image_invalid: 422,
   check_failed: 422,
@@ -30,6 +31,7 @@ const STATUS: Record<ErrorCode, number> = {
   github_forbidden: 503,
   github_rejected: 503,
   busy: 503,
+  ai_off: 503,
   internal: 500,
 };
 

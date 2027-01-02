@@ -7,7 +7,9 @@ export type Kind = 'wiki' | 'blog';
 
 /** Copies of `yowu-write-plugin`, see scripts/style-guides.ts */
 export const GUIDES_DIR = path.join(import.meta.dirname, 'guides');
-const WRITING = path.resolve(import.meta.dirname, '../../../../docs/WRITING.md');
+/** vite.server.config.ts puts a copy of both beside the built server, which has no repository around it. */
+const COPY = path.join(import.meta.dirname, 'WRITING.md');
+export const WRITING = fs.existsSync(COPY) ? COPY : path.resolve(import.meta.dirname, '../../../../docs/WRITING.md');
 
 export const GUIDE_FILES = {
   wiki: 'skills/yowu-write-wiki/SKILL.md',

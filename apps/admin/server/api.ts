@@ -3,6 +3,7 @@
 // Every request goes to the own origin with the session cookie. Requests that change something also need the header
 // `X-CSRF-Token` with the value of `GET /api/session`, and JSON as body. Errors are `ErrorBody` with a fixed code.
 import type { Lang } from '../../../src/i18n/langs.ts';
+import type { AiErrorCode, Draft, Kind, PlaceSuggestions, Refined, Target, TitleSuggestions } from './ai/index.ts';
 
 /** GET /api/session */
 export interface SessionInfo {
@@ -10,6 +11,8 @@ export interface SessionInfo {
   csrf: string;
   /** When the login ends at the latest, whatever is done until then */
   expiresAt: string;
+  /** False when the server has no model: everything but the AI works. */
+  ai: boolean;
 }
 
 // ---- Posts ----
@@ -173,19 +176,134 @@ export interface PublishRequest {
 // ---- Long work ----
 
 /**
- * Translations and drafts take longer than a request should. Such a request answers at once with a `Job`, and
+ * Whatever the model does takes longer than a request should. Such a request answers at once with a `Job`, and
  * `GET /api/jobs/:id?after=<version>` answers when there is something newer than `version`, or after 20 seconds.
  * Polling instead of server-sent events: a job goes on when the window is closed, and after a lost connection the next
- * request simply asks again. The server keeps jobs in memory. The routes come with the AI functions.
+ * request simply asks again. The server keeps jobs in memory and shows each only to the session that began it. They end
+ * with the session, or with POST /api/jobs/:id/cancel.
  */
-export interface Job<Part = unknown> {
+export type JobState = 'run' | 'wait' | 'done' | 'failed' | 'cancelled';
+interface JobBase {
   id: string;
   /** Grows with each change */
   version: number;
-  state: 'run' | 'done' | 'failed' | 'cancelled';
-  /** One for each language of a translation, or the text so far of a draft */
-  parts: Part[];
+  /** `wait`: a person has to decide, see ChooseRequest */
+  state: JobState;
+  /** Since it began, by the clock of the server */
+  seconds: number;
+  error?: JobError;
 }
+export interface JobError {
+  code: ErrorCode | AiErrorCode;
+  /** A fixed sentence in Korean, for errors of the model */
+  message?: string;
+  findings?: Finding[];
+}
+/** POST /api/ai/titles */
+export interface TitlesRequest {
+  lang: Lang;
+  body: string;
+}
+/** POST /api/ai/place */
+export interface PlaceRequest {
+  title: string;
+  description: string;
+}
+/** POST /api/ai/draft */
+export interface DraftRequest {
+  memo: string;
+  kind: Kind;
+}
+/** POST /api/ai/refine */
+export interface RefineRequest {
+  text: string;
+  wish?: string;
+  kind: Kind;
+}
+export interface TitlesJob extends JobBase {
+  kind: 'titles';
+  result?: TitleSuggestions;
+}
+export interface PlaceJob extends JobBase {
+  kind: 'place';
+  result?: PlaceSuggestions;
+}
+export interface DraftJob extends JobBase {
+  kind: 'draft';
+  /** `checking`: the text stands, and is compared with the notes */
+  step: 'writing' | 'checking';
+  /** What was written so far, unchecked. Only to show. */
+  text: string;
+  result?: Draft;
+}
+export interface RefineJob extends JobBase {
+  kind: 'refine';
+  text: string;
+  result?: Refined;
+}
+
+/** POST /api/translations: translates the Korean post as it is in the pull request, and adds it there in one commit */
+export interface TranslationsRequest {
+  pull: number;
+  path: string;
+  langs: Target[];
+  /** As in SaveRequest: a translation repeats the broken links of the Korean post. */
+  withErrors?: boolean;
+}
+export interface ProposedPart {
+  /** Undefined: the sections do not correspond, and the proposal is a whole new translation. */
+  at?: number;
+  /** The Korean text now */
+  source: string;
+  /** What a person wrote */
+  text: string;
+  /** Undefined when the model did not manage it */
+  proposal?: string;
+}
+export interface TranslationPart {
+  lang: Target;
+  /**
+   * `review`: a person wrote sections whose Korean text has changed since. Nothing was replaced, `proposed` has to be read.
+   * `rejected`: the model changed what must stay, twice.
+   */
+  state: 'run' | 'done' | 'review' | 'failed' | 'rejected';
+  /** Sections */
+  done: number;
+  total: number;
+  /** What to look at while reading */
+  notes: string[];
+  /** Why it failed */
+  message?: string;
+  problems?: { heading: string; message: string }[];
+  proposed?: ProposedPart[];
+  /** To be read while the others go on */
+  text?: { title: string; description: string; body: string };
+}
+export interface TranslationJob extends JobBase {
+  kind: 'translation';
+  pull: number;
+  path: string;
+  parts: TranslationPart[];
+  /** The commit with all of them */
+  commit?: string;
+  /** The Korean post was changed while it was being translated. */
+  isOutdated?: boolean;
+}
+export type Job = TitlesJob | PlaceJob | DraftJob | RefineJob | TranslationJob;
+/** GET /api/jobs: the translations of this session, without their texts */
+export interface JobList {
+  jobs: TranslationJob[];
+}
+/**
+ * POST /api/jobs/:id/choose, for a translation in the state `wait`. When nothing is open any more, it is committed.
+ * `take` ends a review: `at` names the proposals that replace what a person wrote, the others stay as they are.
+ * `save` tries the commit again.
+ */
+export type ChooseRequest =
+  | { lang: Target; choice: 'retry' }
+  | { lang: Target; choice: 'drop' }
+  | { lang: Target; choice: 'take'; at: number[] | 'all' }
+  | { choice: 'save'; accepted?: string[] };
 
 // ---- Errors ----
 
@@ -213,6 +331,8 @@ export type ErrorCode =
   | 'not_publishable'
   | 'checks_not_passed'
   | 'not_mergeable'
+  /** The post is being translated already */
+  | 'job_exists'
   /** 422 */
   | 'path_not_allowed'
   | 'image_invalid'
@@ -224,6 +344,8 @@ export type ErrorCode =
   | 'github_forbidden'
   | 'github_rejected'
   | 'busy'
+  /** The server has no model */
+  | 'ai_off'
   /** 500 */
   | 'internal';
 
@@ -234,6 +356,8 @@ export interface ErrorDetails {
   findings?: Finding[];
   /** For `pull_exists`: where the post is being changed already */
   pull?: number;
+  /** For `job_exists` */
+  job?: string;
   /** For `image_exists` and `image_invalid` */
   image?: string;
   reason?: 'type' | 'pixels' | 'animated' | 'broken' | 'bytes' | 'name';

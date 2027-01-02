@@ -1,6 +1,7 @@
 // Starts the server: `pnpm server` while developing, `node server/main.js` in the container.
 import fs from 'node:fs';
 import path from 'node:path';
+import { createModel, guidesFor } from './ai/index.ts';
 import { App } from './app.ts';
 import { readConfig } from './config.ts';
 import { consoleLog, describeError } from './log.ts';
@@ -23,13 +24,20 @@ const config = ((): ReturnType<typeof readConfig> => {
     return fail((error as Error).message);
   }
 })();
+const model = config.model && createModel(config.model);
 // Nothing that starts later needs them.
-for (const name of ['GITHUB_CLIENT_SECRET', 'GITHUB_CLIENT_SECRET_FILE']) delete process.env[name];
+for (const name of ['GITHUB_CLIENT_SECRET', 'GITHUB_CLIENT_SECRET_FILE', 'BASALT_API_KEY']) delete process.env[name];
 
 // Beside this file's folder, in the repository as well as in the container
 const dist = path.resolve(import.meta.dirname, '../dist');
 if (!fs.existsSync(path.join(dist, 'index.html'))) fail('dist/index.html is missing. Fix: run `pnpm build` first');
-const app = new App({ config, dist });
+try {
+  // Read now and kept: a file that is missing shows here, not in the middle of a draft.
+  if (model) for (const kind of ['wiki', 'blog'] as const) guidesFor(kind);
+} catch {
+  fail('the guides for writing are missing. Fix: run `pnpm build:server`, which puts them beside the server');
+}
+const app = new App({ config, dist, ...(model && { model }) });
 await app.listen();
 consoleLog({ event: 'start' });
 
