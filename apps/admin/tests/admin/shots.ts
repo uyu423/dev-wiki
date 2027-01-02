@@ -1,0 +1,198 @@
+// Screenshots of every screen and state of the admin for a look with human eyes, in tmp/admin: `pnpm shots:admin`.
+import fs from 'node:fs';
+import path from 'node:path';
+import type { Page } from 'puppeteer-core';
+import { wait } from '../ui/browser.ts';
+import { audit } from './audit.ts';
+import { click, fill, goTo, launch, login, sees, select, visit, write } from './browser.ts';
+import { fileOf, stage, type Stage } from './stage.ts';
+import { langOf, wellSaid } from '../server/writer.ts';
+import { LONG } from '../server/fake.ts';
+
+const out = path.resolve(import.meta.dirname, '../../tmp/admin');
+fs.mkdirSync(out, { recursive: true });
+const only = process.argv[2] ?? '';
+const found: string[] = [];
+
+const MEMO = '- git worktree를 쓰면 하던 일을 치우지 않고 다른 브랜치를 새 폴더에 연다\n- git worktree add ../hotfix main\n- 같은 브랜치를 두 폴더에서 열 수 없다';
+const TEXT = '하던 일을 치우지 않고 다른 브랜치를 새 폴더에 연다.\n\n## 여는 방법\n\n폴더를 만드는 것은 매우 쉽다. 명령 하나로 하는 것이 가능하다.\n\n```bash\ngit worktree add ../hotfix main\n```\n\n## 지우는 방법\n\n폴더를 지운다.\n';
+
+async function scenes(on: Stage, page: Page, shot: (name: string) => Promise<void>, isNarrow: boolean): Promise<void> {
+  const { github } = on;
+  const pass = (): void => github.check(github.pulls.at(-1)!.head.sha, 'checks', 'completed', 'success');
+  await page.goto(on.origin);
+  await page.waitForSelector('a[href="/auth/login"]');
+  await shot('login');
+  await login(page, on);
+  await shot('posts');
+  await goTo(page, '#new');
+  await page.waitForSelector('.cm-content');
+  await shot('edit-empty');
+  if (isNarrow) await click(page, 'AI');
+  else await click(page, 'AI', '.preview');
+  await page.type('#memo', MEMO);
+  on.say(() => 'never');
+  await click(page, '초안 쓰기');
+  await sees(page, '초안을 쓰는 중');
+  await shot('draft-wait');
+  on.say(wellSaid);
+  await click(page, '취소');
+  await click(page, '초안 쓰기');
+  await sees(page, '본문에 넣기');
+  await shot('draft-done');
+  await click(page, '본문에 넣기');
+  await page.waitForSelector('.cm-doubt');
+  await wait(500);
+  await shot('draft-doubts');
+  await click(page, 'AI');
+  await shot('draft-notes');
+  await click(page, '다 확인했습니다');
+  await select(page, '저장소 폴더에서 새 폴더의 이름과 브랜치를 적는다.');
+  on.say(() => '저장소 폴더에서 새 폴더 이름과 브랜치를 적는다.');
+  await click(page, '다듬기');
+  await sees(page, '바뀐 곳');
+  on.say(wellSaid);
+  await shot('refine');
+  await click(page, '그대로 두기');
+  if (isNarrow) await click(page, '글 정보');
+  await click(page, '제목과 부제목 추천');
+  await sees(page, '고른 것 넣기');
+  await shot('titles');
+  await click(page, '고른 것 넣기');
+  await click(page, '경로와 태그 추천');
+  await sees(page, '고른 것 넣기');
+  await shot('place');
+  await click(page, '고른 것 넣기');
+  await wait(300);
+  await shot('edit-form');
+  if (isNarrow) await click(page, '글 정보');
+  await click(page, isNarrow ? 'PR 만들기' : '저장하고 PR 만들기', '.bar');
+  await sees(page, '번역할 언어');
+  await shot('save');
+  on.say((question) => (langOf(question) === 'Japanese' ? { status: 400 } : wellSaid(question)));
+  await click(page, '저장하고 PR 만들기', 'dialog');
+  await sees(page, '다시 번역');
+  await wait(400);
+  await shot('pull-failed-language');
+  await click(page, '이 언어 빼기');
+  await sees(page, '곧 시작합니다');
+  pass();
+  await goTo(page, '#posts');
+  await page.waitForSelector('.work .post-title');
+  await shot('posts-work');
+  await click(page, '번역 읽기');
+  await sees(page, '다 읽음');
+  await wait(300);
+  await shot('pull-review');
+  await page.waitForSelector('[data-edit="2"]');
+  await page.evaluate(() => document.querySelector<HTMLElement>('[data-edit="2"]')!.click());
+  await page.waitForSelector('.target textarea');
+  await shot('pull-correct');
+  await click(page, '취소', '.target');
+  await click(page, '게시', '.bar');
+  await shot('publish-unread');
+  await click(page, '읽지 않고 게시');
+  await sees(page, '게시하는 중입니다');
+  await shot('publish-run');
+  github.check(github.refs.get('main')!, 'deploy', 'completed', 'success');
+  await page.reload();
+  await sees(page, '위키에 공개됐습니다');
+  await shot('publish-live');
+
+  // ---- A post that is there ----
+  on.say(wellSaid);
+  await goTo(page, '#edit/ko/dev%2FGit%2Fgit-stash');
+  await page.waitForSelector('.cm-content[lang=ko]');
+  await write(page, '\n덧붙인 문단이다. [없는 글](/ko/dev/Git/nothing)을 본다.\n');
+  await wait(700);
+  await click(page, '차이');
+  await shot('diff');
+  await click(page, isNarrow ? 'PR 만들기' : '저장하고 PR 만들기', '.bar');
+  await sees(page, '번역할 언어');
+  await shot('save-published');
+  await click(page, '저장하고 PR 만들기', 'dialog');
+  await sees(page, '검사에서 고칠 곳이');
+  await shot('save-findings');
+  await click(page, '계속 쓰기');
+  // Somebody else changes the same place.
+  const file = fileOf('ko', 'dev/Git/git-stash');
+  github.push('main', { [file]: github.text('main', file)!.replace('마지막 문단이다.', '마지막 문단을 다른 사람이 고쳤다.').replace('첫 문단이다.', '첫 문단도 바꿨다.') });
+  await select(page, '마지막 문단이다.');
+  await page.keyboard.type('마지막 문단을 내가 고쳤다.');
+  await select(page, '[없는 글](/ko/dev/Git/nothing)을 본다.');
+  await page.keyboard.press('Backspace');
+  await wait(700);
+  await click(page, isNarrow ? 'PR 만들기' : '저장하고 PR 만들기', '.bar');
+  await click(page, '저장하고 PR 만들기', 'dialog');
+  await sees(page, '겹친 곳');
+  await wait(300);
+  await shot('conflict');
+  await goTo(page, '#draft/other');
+  await page.waitForSelector('.cm-content');
+  if (isNarrow) await click(page, '글 정보');
+  await fill(page, 'title', '짧음');
+  if (isNarrow) await click(page, '글 정보');
+  await write(page, TEXT);
+  await wait(700);
+  await click(page, isNarrow ? 'PR 만들기' : '저장하고 PR 만들기', '.bar');
+  await sees(page, '저장하기 전에');
+  await shot('save-todo');
+  await click(page, '계속 쓰기');
+  if (isNarrow) await click(page, '글 정보');
+  await fill(page, 'path', 'dev/Git/other');
+  await fill(page, 'title', '다른 브랜치를 새 폴더에 열기');
+  await fill(page, 'description', LONG);
+  await fill(page, 'tags', 'git');
+  if (isNarrow) await click(page, '글 정보');
+  // The login ends while it is saved.
+  await page.deleteCookie(...(await page.cookies()));
+  await click(page, isNarrow ? 'PR 만들기' : '저장하고 PR 만들기', '.bar');
+  await click(page, '저장하고 PR 만들기', 'dialog');
+  await sees(page, '로그인이 끝나서');
+  await shot('session-over');
+  await click(page, '나중에');
+  await shot('logged-out');
+  await login(page, on).catch(() => undefined);
+  await goTo(page, '#posts');
+  await page.waitForSelector('.post-row');
+  await goTo(page, '#draft/other');
+  await page.waitForSelector('.cm-content');
+  await on.goDown();
+  await click(page, isNarrow ? 'PR 만들기' : '저장하고 PR 만들기', '.bar');
+  await click(page, '저장하고 PR 만들기', 'dialog');
+  await sees(page, '서버에 연결하지 못했습니다');
+  await shot('save-offline');
+  await click(page, '취소');
+  await shot('edit-offline');
+  await goTo(page, '#posts');
+  await sees(page, '다시 연결');
+  await shot('posts-offline');
+  await on.comeBack();
+}
+
+const sizes = [1440, 1024, 390].flatMap((width) => (['light', 'dark'] as const).map((theme) => ({ width, theme }))).filter(({ width, theme }) => `${width}-${theme}`.includes(only));
+const browser = await launch();
+await Promise.all(
+  sizes.map(async ({ width, theme }) => {
+    const on = await stage();
+    const { page, problems } = await visit(browser, on, { width, theme });
+    let last = '';
+    const shot = async (name: string): Promise<void> => {
+      last = name;
+      await page.screenshot({ path: path.join(out, `${name}-${width}-${theme}.png`) as `${string}.png` });
+      for (const problem of await audit(page, width < 900)) found.push(`${name} ${width} ${theme}: ${problem}`);
+    };
+    try {
+      await scenes(on, page, shot, width < 900);
+    } catch (error) {
+      await page.screenshot({ path: path.join(out, `STOPPED-${width}-${theme}.png`) as `${string}.png` });
+      found.push(`${width} ${theme} stopped after ${last}: ${error instanceof Error ? error.message : String(error)}`);
+    }
+    for (const problem of problems) found.push(`${width} ${theme}: ${problem}`);
+    await page.close();
+    await on.close();
+  }),
+);
+await browser.close();
+console.log([...new Set(found), `${sizes.length} sizes, screenshots in ${out}`].join('\n'));
+process.exit(found.length ? 1 : 0);
