@@ -1,9 +1,7 @@
 // Turns plain rendered markdown into the markup that src/styles/markdown.css expects.
 // Runs after rehype-raw, rehypeHeadingIds and rehype-katex, so raw HTML gets the same treatment.
-import { existsSync } from 'node:fs';
-import path from 'node:path';
+// Runs in Node for the site and in a worker of the browser for the editor, so it must not import anything of Node.
 import type { Element, ElementContent, Properties, Root, RootContent } from 'hast';
-import { imageSizeFromFile } from 'image-size/fromFile';
 import { bundledLanguages, bundledLanguagesAlias, codeToHast, type BundledLanguage } from 'shiki';
 import type { VFile } from 'vfile';
 import { DEFAULT_LANG, isLang, type Lang } from '../i18n/langs.ts';
@@ -15,10 +13,17 @@ export interface WikiOptions {
   /** `https://host` of the site: links to other hosts open in a new window */
   origin: string;
   base: string;
-  postsDir: string;
-  publicDir: string;
+  files: WikiFiles;
   /** Width and height of images on other hosts by their address, see src/data/image-sizes.json */
   imageSizes?: ImageSizes | undefined;
+}
+
+/** Access to the files of the wiki, see node-files.ts */
+export interface WikiFiles {
+  /** First folder of a post below the posts folder: its language */
+  folderOf: (file: string) => string;
+  /** Width and height, upright, of an image by its root-absolute address. Undefined when it is not there. */
+  imageSize: (src: string, file: string) => Promise<readonly [number, number] | undefined>;
 }
 
 export type ImageSizes = Record<string, readonly number[]>;
@@ -111,17 +116,10 @@ async function codeFigure(code: Element, ui: Ui, heading: string): Promise<Eleme
 }
 
 /** Of a file in this repository, or as recorded for an image on another host */
-async function naturalSize(src: string, { publicDir, imageSizes }: WikiOptions, file: VFile): Promise<readonly number[] | undefined> {
+async function naturalSize(src: string, { files, imageSizes }: WikiOptions, file: VFile): Promise<readonly number[] | undefined> {
   if (/^(?:https?:)?\/\//.test(src)) return imageSizes?.[src];
   if (!src.startsWith('/')) return undefined;
-  const local = path.join(publicDir, decodeURIComponent(src.split(/[?#]/)[0] ?? ''));
-  if (!existsSync(local)) {
-    console.warn(`[markdown] ${file.path}: image not found: ${src}`);
-    return undefined;
-  }
-  const { width, height, orientation = 1 } = await imageSizeFromFile(local);
-  // Phones store portrait photos as rotated landscape images.
-  return orientation >= 5 ? [height, width] : [width, height];
+  return files.imageSize(src, file.path);
 }
 
 /** Width and height in the markup, so that the text does not jump when the image arrives. */
@@ -170,9 +168,9 @@ function themePicture(picture: Element): Element | undefined {
 }
 
 export function rehypeWiki(options: WikiOptions) {
-  const { origin, base, postsDir } = options;
+  const { origin, base, files } = options;
   return async (tree: Root, file: VFile): Promise<void> => {
-    const folder = path.relative(postsDir, String(file.path ?? '')).split(path.sep)[0] ?? '';
+    const folder = files.folderOf(String(file.path ?? ''));
     const lang: Lang = isLang(folder) ? folder : DEFAULT_LANG;
     const ui = UI[lang];
     const toc: TocItem[] = [];
