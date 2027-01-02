@@ -11,10 +11,12 @@ describe('fonts', () => {
   it('has a stand-in of the same size for the time before the web font, and uses it', async () => {
     for (const lang of LANGS) {
       const css = await fontCss(lang, '/files');
-      for (const { name } of FALLBACKS[lang]) {
+      for (const { name, latin } of FALLBACKS[lang]) {
         assert.ok(stack(lang).includes(`"${name}"`), `${name} is in the stack of ${lang}`);
         const faces = css.split('\n').filter((face) => face.includes(`font-family:"${name}"`));
-        assert.deepEqual(faces.map((face) => /font-weight:(\d+)/.exec(face)?.[1]), ['400', '700']);
+        assert.deepEqual(faces.map((face) => /font-weight:(\d+)/.exec(face)?.[1]), latin ? ['400', '700', '400', '700'] : ['400', '700']);
+        // Latin text has its own size after the rules for the other script, because the later rule wins
+        assert.deepEqual(faces.map((face) => face.includes('unicode-range:U+0-24F')), faces.map((_, i) => i > 1));
         for (const face of faces) {
           assert.match(face, /src:local\("[^"]+"\)/);
           assert.match(face, /size-adjust:[\d.]+%;ascent-override:[\d.]+%;descent-override:[\d.]+%/);

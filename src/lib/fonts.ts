@@ -29,6 +29,8 @@ interface Fallback {
   bold: string[];
   /** `size-adjust` in percent: width of the web font / width of this font */
   adjust: [regular: number, bold: number];
+  /** The same for Latin text, where it differs from that of the other script */
+  latin?: [regular: number, bold: number];
 }
 
 // Widths are the average advance of a character in the posts, in em. WikiSans: Hangul 0.948.
@@ -42,11 +44,12 @@ const LATIN: Fallback[] = [
   { name: 'Fallback DejaVu', regular: ['DejaVu Sans', 'DejaVuSans'], bold: ['DejaVu Sans Bold', 'DejaVuSans-Bold'], adjust: [86.4, 82.2] },
 ];
 export const FALLBACKS: Record<Lang, Fallback[]> = {
-  // Estimates, not measured: Hangul is 0.92 em wide in Malgun Gothic and Noto Sans CJK, 0.865 em in Apple SD Gothic Neo.
+  // Estimates, not measured: Hangul is 0.92 em wide in Malgun Gothic, 0.865 em in Apple SD Gothic Neo.
+  // Noto is measured with the text of the posts: Hangul 0.92, Latin 0.4328, bold 0.46; WikiSans has 0.4818 and 0.498.
   ko: [
     { name: 'Fallback Malgun', regular: ['Malgun Gothic', 'MalgunGothic', '맑은 고딕'], bold: ['Malgun Gothic Bold', 'MalgunGothicBold', '맑은 고딕 Bold'], adjust: [103, 103] },
     { name: 'Fallback Apple', regular: ['Apple SD Gothic Neo Regular', 'AppleSDGothicNeo-Regular'], bold: ['Apple SD Gothic Neo Bold', 'AppleSDGothicNeo-Bold'], adjust: [109.6, 109.6] },
-    { name: 'Fallback Noto', regular: ['Noto Sans CJK KR', 'Noto Sans CJK KR Regular', 'NotoSansCJKkr-Regular'], bold: ['Noto Sans CJK KR Bold', 'NotoSansCJKkr-Bold'], adjust: [103, 103] },
+    { name: 'Fallback Noto', regular: ['Noto Sans CJK KR', 'Noto Sans CJK KR Regular', 'NotoSansCJKkr-Regular'], bold: ['Noto Sans CJK KR Bold', 'NotoSansCJKkr-Bold'], adjust: [103, 103], latin: [111.3, 108.3] },
   ],
   en: LATIN,
   es: LATIN,
@@ -69,13 +72,17 @@ const local = (names: string[]): string => names.map((name) => `local("${name}")
 /** The @font-face rules of the stand-ins. A font that the system does not have costs nothing. */
 export function fallbackCss(lang: Lang): string {
   const [ascent, descent] = HEIGHT[lang];
-  const rules = FALLBACKS[lang].flatMap(({ name, regular, bold, adjust }) =>
-    ([[400, regular, adjust[0]], [700, bold, adjust[1]]] as const).map(([weight, names, size]) => {
-      // These are percent of the size after `size-adjust`.
-      const of = (value: number): string => `${+((value * 100) / size).toFixed(1)}%`;
-      return `@font-face{font-family:"${name}";font-weight:${weight};src:${local(names)};size-adjust:${size}%;ascent-override:${of(ascent)};descent-override:${of(descent)};line-gap-override:0%}`;
-    }),
-  );
+  const faceOf = (name: string, weight: number, names: string[], size: number, range = ''): string => {
+    // These are percent of the size after `size-adjust`.
+    const of = (value: number): string => `${+((value * 100) / size).toFixed(1)}%`;
+    return `@font-face{font-family:"${name}";font-weight:${weight};src:${local(names)};size-adjust:${size}%;ascent-override:${of(ascent)};descent-override:${of(descent)};line-gap-override:0%${range}}`;
+  };
+  const rules = FALLBACKS[lang].flatMap(({ name, regular, bold, adjust, latin }) => [
+    faceOf(name, 400, regular, adjust[0]),
+    faceOf(name, 700, bold, adjust[1]),
+    // The later rule wins where ranges overlap
+    ...(latin ? [faceOf(name, 400, regular, latin[0], ';unicode-range:U+0-24F'), faceOf(name, 700, bold, latin[1], ';unicode-range:U+0-24F')] : []),
+  ]);
   // Android has this font, but a page can only reach it by `local()`. It has one weight; the browser makes the bold.
   if (lang === 'zh') rules.push(`@font-face{font-family:"Noto Sans CJK SC Local";src:${local(['Noto Sans CJK SC', 'Noto Sans CJK SC Regular', 'NotoSansCJKsc-Regular'])}}`);
   return rules.join('\n');
