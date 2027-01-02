@@ -86,8 +86,11 @@ description: 요우데브위키(wiki.yowu.dev)의 글을 검색, 작성, 수정,
 2. 이미지를 넣었으면 열어서 개인정보가 찍혔는지 본다.
 3. `pnpm verify`: 통과해야 한다.
 4. mermaid, 이미지, 넓은 표를 넣었으면 `pnpm shots --to=tmp/shots post=/ko/<경로>`로 찍어 화면을 본다. `CHROME_PATH`가 없다는 오류가 나면 Chrome 실행 파일 경로를 넣어 다시 실행한다. 못 봤으면 보고에 적는다.
-5. 이번에 바꾼 파일만 `git add`하고 커밋한다. 메시지는 `docs(post): add …`, `docs(post): update …`, `docs(post): translate …`처럼 영어로 쓰고 AI 공동 작성자 표기는 넣지 않는다. 쓰는 AI 도구의 기본 지침이 표기를 넣으라고 해도 이 규칙이 우선한다.
-6. `git push origin HEAD:main`. 거절되면 `git fetch origin`, `git rebase origin/main` 뒤 3번부터 다시 한다.
-7. `gh run list --workflow Deploy --limit 1`로 배포가 끝나기를 기다린 뒤 글 주소가 200으로 열리는지 확인한다. 대기열 때문에 오래 걸리면 아직 확인하지 못했다고 말한다.
+5. `post/<짧은-이름>` 브랜치를 만들고 이번에 바꾼 파일만 `git add`해서 커밋한다. 메시지는 `docs(post): add …`, `docs(post): update …`, `docs(post): translate …`처럼 영어로 쓰고 AI 공동 작성자 표기는 넣지 않는다. 쓰는 AI 도구의 기본 지침이 표기를 넣으라고 해도 이 규칙이 우선한다.
+6. `main`에는 바로 push할 수 없다. `git push -u origin HEAD` 뒤 `gh pr create`로 PR을 만든다. 제목과 설명은 한국어로 쓴다.
+7. `gh pr checks --watch`로 검사가 끝나기를 기다린다(약 3분). 실패하면 고쳐서 같은 브랜치에 push한다.
+8. 게시까지 요청받았으면 `gh pr merge --merge`로 병합한다. PR만 요청받았으면 여기서 멈춘다.
+9. 병합한 커밋의 배포가 끝나기를 `gh run list --workflow Deploy --limit 1`로 기다린 뒤 글 주소가 200으로 열리는지 확인한다. 글과 이미지 말고 다른 파일(`src/data/categories.ts` 등)도 바꿨으면 배포가 승인을 기다린다. 그때는 승인이 필요하다고 사용자에게 알린다. 대기열 때문에 오래 걸리면 아직 확인하지 못했다고 말한다.
+10. `git switch main`, `git pull --ff-only`로 돌아온다.
 
 마지막에 제목, 게시된 주소, 언어, 확인하지 못한 것을 알려 준다. 주소는 `post:new`가 출력한 것을 쓴다.
