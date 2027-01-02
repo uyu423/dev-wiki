@@ -1,0 +1,36 @@
+{
+  "name": "dev-wiki-admin",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:assets": "node scripts/prepare.ts",
+    "dev": "node scripts/prepare.ts && vite",
+    "build": "node scripts/prepare.ts && vite build",
+    "preview": "node scripts/preview.ts",
+    "check": "tsc --noEmit",
+    "test": "node --test \"tests/unit/*.test.ts\"",
+    "test:ui": "node tests/ui/run.ts",
+    "measure": "node tests/ui/measure.ts",
+    "shots": "node tests/ui/shots.ts",
+    "parity": "node tests/ui/parity.ts"
+  },
+  "devDependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-markdown": "^6.5.3",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@lezer/highlight": "^1.2.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "puppeteer-core": "^26.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6",
+    "yaml": "^2.9.1"
+  }
+}

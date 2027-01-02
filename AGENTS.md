@@ -28,11 +28,12 @@
 | `src/lib/` | 주소, 분류, 관련 글, 검색어 처리. 화면과 분리된 순수 함수 |
 | `src/markdown/` | markdown 변환 |
 | `scripts/authoring/` | `pnpm post:*` 명령 |
+| `apps/admin/` | 글 편집기 시제품. 위키와 따로 빌드하고 배포하지 않는다. [apps/admin/README.md](apps/admin/README.md) |
 | `site.config.ts` | 사이트 주소. 다른 곳에 주소나 `/dev-wiki`를 직접 쓰지 않는다 |
 
 ## 개발 규칙
 
-- UI 프레임워크, 외부 테마, CSS 프레임워크를 쓰지 않는다. `.astro` 컴포넌트, 일반 CSS, 작은 TypeScript로 만든다.
+- UI 프레임워크, 외부 테마, CSS 프레임워크를 쓰지 않는다. `.astro` 컴포넌트, 일반 CSS, 작은 TypeScript로 만든다. `apps/admin/`은 React를 쓰는 예외다.
 - 내부 주소는 `href()`로 만든다. 사이트는 `/dev-wiki/` 아래와 도메인 최상위에서 모두 동작해야 한다.
 - 화면 문구는 5개 언어를 모두 넣는다.
 - 로직을 바꾸면 `tests/unit/`에, 화면 동작을 바꾸면 `tests/ui/`에 검사를 추가한다. 검사는 실제 글에 의존하지 않고 `tests/fixtures/`를 쓴다.
@@ -46,5 +47,6 @@
 | 글 | `pnpm post:check`, `pnpm verify` |
 | 화면, 스크립트, 스타일 | `pnpm verify`, `pnpm test:ui`, 그리고 화면을 직접 본다 |
 | 주소, SEO, 분석 | 위에 더해 `pnpm test:production` |
+| `src/markdown/`, `src/styles/`, `src/scripts/mermaid.ts` | 위에 더해 `apps/admin`에서 `pnpm check`, `pnpm test`. 편집기의 미리보기가 같은 파일을 쓴다 |
 
 화면은 `pnpm build` 뒤 `pnpm shots 이름=/주소`로 찍는다. 밝은 테마와 어두운 테마, PC와 모바일이 함께 나온다. `test:ui`와 `shots`에는 `CHROME_PATH`가 필요하다. 배포 workflow는 `test:ui`를 실행하지 않는다.

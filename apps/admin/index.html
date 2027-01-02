@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!-- The frame of the preview inherits this policy and adds its own, stricter one: what it may show has to be allowed here too. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' http: https: data: blob:; media-src http: https:; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <meta name="robots" content="noindex" />
+    <title>글 편집기 | 요우데브위키</title>
+    <link rel="icon" href="/wiki/logo-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/fonts/ko.css" />
+    <link rel="stylesheet" href="/fonts/code.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

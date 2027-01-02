@@ -43,6 +43,15 @@ export const folderOf = (path: string): string => path.slice(0, Math.max(path.la
 export const ancestry = (folder: string): string[] =>
   folder ? folder.split('/').map((_, i, all) => all.slice(0, i + 1).join('/')) : [];
 
+/** Folders of one level. The top level has a fixed order, the rest is alphabetical by display name: Latin first, "Other" last. */
+export function sortFolders(folders: string[], lang: Lang): string[] {
+  const rank = (f: string) => (f.includes('/') ? -1 : (TOP_CATEGORIES.indexOf(f) + 1 || TOP_CATEGORIES.length + 1));
+  const isOther = (f: string) => Number(/\/etc$/i.test(f));
+  return [...folders].sort(
+    (a, b) => rank(a) - rank(b) || isOther(a) - isOther(b) || categoryName(a, lang).localeCompare(categoryName(b, lang), 'en', { sensitivity: 'base' }),
+  );
+}
+
 const byDate = (a: Post, b: Post): number =>
   b.createdAt.getTime() - a.createdAt.getTime() || (a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
 
@@ -116,14 +125,9 @@ export class SiteIndex {
     return this.#folders.get(lang)?.has(folder) ?? false;
   }
 
-  /** Direct subfolders. The top level has a fixed order, the rest is alphabetical by display name: Latin first, "Other" last. */
+  /** Direct subfolders, in the order in which they are shown */
   subfolders(lang: Lang, folder: string): string[] {
-    const found = this.folders(lang).filter((f) => folderOf(f) === folder);
-    const rank = (f: string) => (folder ? -1 : (TOP_CATEGORIES.indexOf(f) + 1 || TOP_CATEGORIES.length + 1));
-    const isOther = (f: string) => Number(/\/etc$/i.test(f));
-    return found.sort(
-      (a, b) => rank(a) - rank(b) || isOther(a) - isOther(b) || categoryName(a, lang).localeCompare(categoryName(b, lang), 'en', { sensitivity: 'base' }),
-    );
+    return sortFolders(this.folders(lang).filter((f) => folderOf(f) === folder), lang);
   }
 
   /** The nearest address where a category can be shown to readers of `lang`. */
