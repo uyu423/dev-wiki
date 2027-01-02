@@ -38,6 +38,8 @@ const TERMS: Term[] = [
   { ko: '배포', en: 'deployment', ja: 'デプロイ', zh: '部署', es: 'despliegue' },
   { ko: '운영 환경', find: /운영 (?:환경|서버|DB|클러스터)/, en: 'production', ja: '本番環境', zh: '生产环境', es: 'producción' },
   { ko: '장애', en: 'outage / incident', ja: '障害', zh: '故障', es: 'incidencia' },
+  { ko: '후원', en: 'sponsorship', ja: '支援', zh: '赞助', es: 'patrocinio', note: 'money for an open-source author, not help or financing' },
+  { ko: '편', find: /\d\s*편|[한두세네몇] 편/, en: 'posts', ja: '本', zh: '篇', es: 'entradas', note: 'counts posts: "5편" is 5 posts, 5本, 5 篇, 5 entradas; never 編 in Japanese' },
   { ko: '샤드', en: 'shard', ja: 'シャード', zh: '分片', es: 'shard' },
   { ko: '관련 문서', en: 'Related posts', ja: '関連記事', zh: '相关文章', es: 'Entradas relacionadas' },
   { ko: '참고', find: /^#+ 참고/m, en: 'References', ja: '参考', zh: '参考', es: 'Referencias', note: 'as a heading' },
@@ -54,6 +56,7 @@ const WRONG: Record<Target, [RegExp, string][]> = {
   en: [],
   ja: [
     [/俺|僕|ぼく(?=[はがの])|おれ(?=[はがの])/, '一人称は「私」だけを使う'],
+    [/[\d一二三四五六七八九十数]編(?![集成])/, '記事は「本」で数える（「編」は使わない）'],
     [/(?:です|ます|ました|でした|ません|ください)[。！？]/, '「だ・である」調にそろえる'],
   ],
   zh: [[/维基(?!百科|媒体)/, '“위키”写作 wiki，不写“维基”']],

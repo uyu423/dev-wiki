@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { afterEach, describe, it } from 'node:test';
 import { setTimeout as wait } from 'node:timers/promises';
-import { voiceProblems } from '../../server/ai/glossary.ts';
+import { termsFor, voiceProblems } from '../../server/ai/glossary.ts';
 import { digest, findRecord, writeRecord } from '../../server/ai/record.ts';
 import { addedNumbers, compareStructure, hideCode, lostNumbers, showCode, splitSections } from '../../server/ai/structure.ts';
 import { acceptProposals, localizeLinks, translateAll, translatePost, type Existing, type Outcome, type PostText, type Progress, type TranslateOptions, type Translation } from '../../server/ai/translate.ts';
@@ -276,7 +276,10 @@ describe('comparing a translation with its original', () => {
 
   it('notices the mistakes of the trial translations', () => {
     assert.equal(voiceProblems('だが、俺が記事を上げる方法が変わった。', 'ja').length, 1);
-    assert.equal(voiceProblems('私が書いた。', 'ja').length, 0);
+    assert.equal(voiceProblems('私が書いた。編集は5本で終えた。', 'ja').length, 0);
+    assert.equal(voiceProblems('2025年に書いたものが5編である。', 'ja').length, 1);
+    assert.match(termsFor('후원을 끝낸다. 글이 99편이다.', 'es'), /후원 → patrocinio[\s\S]*편 → entradas/);
+    assert.doesNotMatch(termsFor('편한 방법', 'ja'), /편 →/);
     assert.equal(voiceProblems('Pero yo uso este wiki solo.', 'es').length, 1);
     assert.equal(voiceProblems('Cerré el Wiki.js y dejé la wiki.', 'es').length, 0);
   });
