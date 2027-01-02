@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { start, type Opened, type Options } from './browser.ts';
 import { composingTests } from './composing.ts';
 import { editingTests } from './editing.ts';
+import { highlightTests } from './highlight.ts';
 import { imageTests } from './images.ts';
 import { lineTests } from './lines.ts';
 import { pathTests } from './path.ts';
@@ -14,7 +15,7 @@ export type Open = (options?: Options) => Promise<Opened>;
 export type Tests = Record<string, (open: Open) => Promise<void>>;
 
 const only = process.argv[2] ?? '';
-const queue = Object.entries({ ...securityTests, ...composingTests, ...editingTests, ...lineTests, ...pathTests, ...imageTests, ...screenTests }).filter(([name]) => name.includes(only));
+const queue = Object.entries({ ...securityTests, ...composingTests, ...editingTests, ...lineTests, ...highlightTests, ...pathTests, ...imageTests, ...screenTests }).filter(([name]) => name.includes(only));
 const total = queue.length;
 let failed = 0;
 

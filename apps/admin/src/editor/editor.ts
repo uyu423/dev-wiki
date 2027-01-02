@@ -1,14 +1,12 @@
 // CodeMirror, set up for the posts of the wiki.
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
-import { markdown, markdownLanguage } from '@codemirror/lang-markdown';
-import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
 import { openSearchPanel, search, searchKeymap } from '@codemirror/search';
 import { EditorState, type Extension } from '@codemirror/state';
 import { EditorView, highlightActiveLineGutter, keymap, lineNumbers, placeholder } from '@codemirror/view';
-import { tags } from '@lezer/highlight';
 import { progress } from '../preview/places.ts';
 import type { Place } from '../preview/protocol.ts';
 import { isComposing, whenSettled } from './composition.ts';
+import { postSyntax } from './highlight.ts';
 import { link, wrap, type Change, type Dialog, type Insert } from './inserts.ts';
 import { slashMenu } from './slash.ts';
 
@@ -19,17 +17,6 @@ export interface EditorEvents {
   /** Files that were pasted, or dropped at a place in the text */
   files: (files: File[], at: number) => void;
 }
-
-// Colour means category in the wiki, so the source is told apart by weight and grey only.
-const look = HighlightStyle.define([
-  { tag: tags.heading, fontWeight: '700' },
-  { tag: tags.strong, fontWeight: '700' },
-  { tag: tags.emphasis, fontStyle: 'italic' },
-  { tag: tags.strikethrough, textDecoration: 'line-through' },
-  { tag: tags.monospace, backgroundColor: 'var(--code-inline)' },
-  { tag: [tags.processingInstruction, tags.contentSeparator, tags.meta, tags.comment, tags.labelName], color: 'var(--muted)' },
-  { tag: tags.url, color: 'var(--muted)', textDecoration: 'underline', textDecorationColor: 'var(--link-line)' },
-]);
 
 /** Text in Korean for the search panel */
 const PHRASES = {
@@ -86,8 +73,7 @@ export function createState(doc: string, events: EditorEvents): EditorState {
     EditorState.phrases.of(PHRASES),
     search({ top: true }),
     keymap.of([indentWithTab, ...searchKeymap, ...historyKeymap, ...defaultKeymap]),
-    markdown({ base: markdownLanguage, completeHTMLTags: false }),
-    syntaxHighlighting(look),
+    postSyntax,
     placeholder('본문을 쓰세요. 줄 처음이나 빈칸 뒤에서 /를 누르면 넣을 것을 고릅니다.'),
     EditorView.contentAttributes.of({ 'aria-label': '본문', lang: 'ko', spellcheck: 'false', autocorrect: 'off', autocapitalize: 'off' }),
     EditorView.updateListener.of((update) => {
