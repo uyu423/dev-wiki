@@ -3,11 +3,11 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseFrontmatter } from '@astrojs/markdown-remark';
-import { DEFAULT_SITE_URL, parseSiteUrl, siteConfig } from '../../site.config.ts';
+import { DEFAULT_SITE_URL, LIVE_SITE_URL, parseSiteUrl, siteConfig } from '../../site.config.ts';
 import { DEFAULT_LANG, isLang, type Lang } from '../../src/i18n/langs.ts';
 import { postSchema } from '../../src/lib/post-schema.ts';
 import { parseEntryPath, type Post } from '../../src/lib/site-index.ts';
-import { postPath, withBase } from '../../src/lib/urls.ts';
+import { postPath } from '../../src/lib/urls.ts';
 
 export interface Repo {
   root: string;
@@ -191,8 +191,7 @@ export function findPost(repo: Repo, posts: PostFile[], value: string, lang?: La
   throw new Error(`${value}: there is no such post; ${hint}`);
 }
 
-export const address = (lang: Lang, postName: string): string =>
-  siteConfig.origin + withBase(postPath(lang, postName), siteConfig.base);
+export const address = (lang: Lang, postName: string): string => LIVE_SITE_URL + postPath(lang, postName);
 
 // ---- git ----
 

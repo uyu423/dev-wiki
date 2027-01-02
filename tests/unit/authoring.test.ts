@@ -8,7 +8,7 @@ import { checkPosts, type CheckOptions } from '../../scripts/authoring/check.ts'
 import { findPosts, relatedCandidates } from '../../scripts/authoring/find.ts';
 import { analyze } from '../../scripts/authoring/markdown.ts';
 import { createPost, frontmatterOf } from '../../scripts/authoring/new.ts';
-import { findPost, loadPosts, openRepo, parseRef, type Repo } from '../../scripts/authoring/repo.ts';
+import { address, findPost, loadPosts, openRepo, parseRef, type Repo } from '../../scripts/authoring/repo.ts';
 import { findLeaks } from '../../scripts/authoring/secrets.ts';
 import { similarTag, titleWarnings } from '../../scripts/authoring/text-rules.ts';
 import { touchPosts } from '../../scripts/authoring/touch.ts';
@@ -361,6 +361,10 @@ describe('post:find', () => {
     const found = relatedCandidates(posts, findPost(at, posts, 'dev/a'));
     assert.deepEqual(found.backlinks.map((p) => p.path), ['tips/c']);
     assert.deepEqual(found.related.map((p) => p.path), ['dev/b']);
+  });
+
+  it('names the address of the live site, whatever a local build uses', () => {
+    assert.equal(address('ko', 'dev/a'), 'https://wiki.yowu.dev/ko/dev/a');
   });
 
   it('understands files, addresses and paths', () => {

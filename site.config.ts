@@ -8,6 +8,9 @@ export interface SiteConfig {
   isProduction: boolean;
 }
 
+/** Where readers find the posts, whatever address a local build uses */
+export const LIVE_SITE_URL = 'https://wiki.yowu.dev';
+
 export const DEFAULT_SITE_URL = 'https://uyu423.github.io/dev-wiki';
 
 export function parseSiteUrl(raw: string | undefined): SiteConfig {
