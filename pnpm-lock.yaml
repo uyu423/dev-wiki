@@ -85,6 +85,10 @@ importers:
         version: 11.0.6
 
   apps/admin:
+    dependencies:
+      sharp:
+        specifier: 0.35.6
+        version: 0.35.6(@types/node@24.19.5)
     devDependencies:
       '@astrojs/markdown-remark':
         specifier: ^7.4.0

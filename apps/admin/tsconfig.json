@@ -1,6 +1,6 @@
 {
   "extends": "../../node_modules/astro/tsconfigs/strictest.json",
-  "include": ["src", "scripts", "tests", "vite.config.ts"],
+  "include": ["src", "server", "scripts", "tests", "vite.config.ts", "vite.server.config.ts"],
   "compilerOptions": {
     "types": ["node", "vite/client"],
     "lib": ["ES2024", "DOM", "DOM.Iterable"],
