@@ -41,6 +41,7 @@ pnpm dev        # 고치면서 볼 때
 | `src/post/` | 글 파일 읽고 쓰기, 임시 저장, 이미지 줄이기, 입력 안내 |
 | `src/ui/`, `src/App.tsx` | 화면 |
 | `server/` | 서버. 화면과 함께 쓰는 타입은 `server/api.ts` |
+| `server/ai/` | 번역, 추천, 초안, 다듬기 함수. 편집기 화면에는 아직 연결하지 않았다. [server/ai/README.md](server/ai/README.md) |
 | `scripts/prepare.ts` | 위키에서 글꼴, 이미지, 글 목록을 가져와 `.generated/`에 쓴다 |
 
 ## 경로 칸

@@ -16,7 +16,9 @@
     "test:ui": "node tests/ui/run.ts",
     "measure": "node tests/ui/measure.ts",
     "shots": "node tests/ui/shots.ts",
-    "parity": "node tests/ui/parity.ts"
+    "parity": "node tests/ui/parity.ts",
+    "ai:eval": "node scripts/ai-eval.ts",
+    "style-guides": "node scripts/style-guides.ts"
   },
   "dependencies": {
     "sharp": "0.35.6"

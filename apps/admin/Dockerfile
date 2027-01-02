@@ -2,8 +2,8 @@
 # From the root of the repository: docker build -f apps/admin/Dockerfile -t <name> .
 # What the build may read is listed in Dockerfile.dockerignore. No secret is needed here; the server gets them when it starts.
 
-# NODE_IMAGE can name a newer version, and a digest: node:<version>-trixie-slim@sha256:<digest>
-ARG NODE_IMAGE=node:24.11.1-trixie-slim
+# Pinned by digest. For a newer version change both: node:<version>-trixie-slim@sha256:<digest>
+ARG NODE_IMAGE=node:24.24.0-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6
 
 FROM ${NODE_IMAGE} AS build
 WORKDIR /wiki
