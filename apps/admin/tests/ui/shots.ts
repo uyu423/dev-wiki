@@ -1,7 +1,7 @@
 // Screenshots of the built editor for a look with human eyes, in tmp/shots.
 import fs from 'node:fs';
 import path from 'node:path';
-import { openExample, press, previewOf, start, wait } from './browser.ts';
+import { foldersReady, openExample, press, previewOf, start, wait } from './browser.ts';
 
 const out = path.resolve(import.meta.dirname, '../../tmp/shots');
 fs.mkdirSync(out, { recursive: true });
@@ -10,7 +10,7 @@ const all: string[] = [];
 
 await Promise.all(
   (['light', 'dark'] as const).flatMap((theme) =>
-    [1440, 1024, 390].map(async (width) => {
+    [1440, 1024, 390, 320].map(async (width) => {
       const isNarrow = width < 900;
       const { page, problems } = await editor.open({ width, height: isNarrow ? 844 : 900, theme, touch: isNarrow });
       const shot = (name: string): Promise<unknown> => page.screenshot({ path: path.join(out, `${name}-${width}-${theme}.png`) as `${string}.png` });
@@ -43,6 +43,23 @@ await Promise.all(
       if (isNarrow) await page.click('.fold');
       await wait(100);
       await shot('form');
+      await foldersReady(page);
+      await page.focus('.field.path input');
+      await page.keyboard.press('ArrowDown');
+      for (const name of ['path-in', 'path-dev', 'path-top']) {
+        await wait(100);
+        await shot(name);
+        await page.keyboard.press('ArrowLeft');
+      }
+      await page.keyboard.press('Escape');
+      await page.keyboard.press('End');
+      await page.keyboard.down('Shift');
+      await page.keyboard.press('Home');
+      await page.keyboard.up('Shift');
+      await page.keyboard.type('자바');
+      await wait(100);
+      await shot('path-search');
+      await page.keyboard.press('Escape');
       if (isNarrow) await page.click('.fold');
       await press(page, isNarrow ? '넣기' : '알림', '.toolbar');
       await wait(100);

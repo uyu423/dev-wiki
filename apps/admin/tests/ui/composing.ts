@@ -1,10 +1,10 @@
 // Korean input. The protocol of Chrome takes the steps of an input method: a syllable grows, then it is handed over.
 import assert from 'node:assert/strict';
 import type { CDPSession, Page } from 'puppeteer-core';
-import { draftOf, press, previewOf, textOf, wait } from './browser.ts';
+import { draftOf, foldersReady, press, previewOf, textOf, wait } from './browser.ts';
 import type { Tests } from './run.ts';
 
-class Korean {
+export class Korean {
   readonly #client: CDPSession;
   private constructor(client: CDPSession) {
     this.#client = client;
@@ -36,7 +36,7 @@ class Korean {
     }
   }
 }
-const seen = (page: Page) => page.evaluate(() => (window as unknown as { seen: { starts: number; ends: number } }).seen);
+export const seen = (page: Page) => page.evaluate(() => (window as unknown as { seen: { starts: number; ends: number } }).seen);
 const savedBody = (page: Page) => page.evaluate(() => (JSON.parse(localStorage.getItem('wiki-editor-draft') ?? '{}') as { draft?: { body: string } }).draft?.body);
 const settled = () => wait(250);
 
@@ -165,7 +165,7 @@ export const composingTests: Tests = {
   async 'Korean: the form and the search of posts take it too'(open) {
     const { page } = await open();
     const frame = await previewOf(page);
-    await page.waitForFunction(() => document.querySelector('datalist option'));
+    await foldersReady(page);
     await page.focus('.field.title input');
     const korean = await Korean.on(page);
     await korean.type('ㅈ 제 | ㅁ 모 목', 60);

@@ -71,6 +71,9 @@ export async function previewOf(page: Page): Promise<Frame> {
   return frame;
 }
 
+/** The list of posts is loaded, which the folders of the path field are made of. */
+export const foldersReady = async (page: Page): Promise<void> => void (await page.waitForSelector('.path-picker[data-folders]'));
+
 /** Button or menu item by its text */
 export const press = (page: Page, text: string, scope = 'body'): Promise<void> =>
   page.evaluate(

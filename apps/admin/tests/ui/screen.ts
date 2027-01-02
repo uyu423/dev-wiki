@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import type { Page } from 'puppeteer-core';
 import { audit } from '../../../../tests/ui/audit.ts';
-import { chord, draftOf, openExample, press, previewOf, textOf, wait } from './browser.ts';
+import { chord, draftOf, foldersReady, openExample, press, previewOf, textOf, wait } from './browser.ts';
 import type { Tests } from './run.ts';
 
 /** What has the focus, by its name or text */
@@ -18,7 +18,7 @@ for (const theme of ['light', 'dark'] as const) {
     const { page } = await open({ theme });
     const problems: string[] = [];
     const check = async (name: string): Promise<void> => {
-      for (const width of [1440, 1024, 900, 899, 390, 360]) {
+      for (const width of [1440, 1024, 900, 899, 390, 360, 320]) {
         await page.setViewport({ width, height: 860 });
         await wait(140); // CodeMirror moves its menu a little later
         problems.push(...(await page.evaluate(audit)).map((p) => `${name} ${width}px: ${p}`));
@@ -28,6 +28,15 @@ for (const theme of ['light', 'dark'] as const) {
     };
     await check('empty');
     await page.type('.field.title input', '가'.repeat(50));
+    await foldersReady(page);
+    await page.focus('.field.path input');
+    for (const level of ['top', 'dev']) {
+      await page.keyboard.press(level === 'top' ? 'ArrowDown' : 'ArrowRight');
+      await page.waitForSelector('.folders [aria-selected=true]', { visible: true });
+      await check(`folders, ${level}`);
+    }
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('Escape');
     await page.type('.field.path input', 'dev/git/A');
     await page.focus('.cm-content');
     await page.keyboard.type('## 제목\n\n`코드` [글](https://x.dev) /');
@@ -157,7 +166,7 @@ export const screenTests: Tests = {
   async 'everything is reached and used with the keyboard'(open) {
     const { page } = await open();
     await page.evaluate(() => (document.activeElement as HTMLElement).blur());
-    await page.waitForFunction(() => document.querySelector('datalist option'));
+    await foldersReady(page);
     await page.focus('.files button');
     const order = [await focused(page)];
     while (order.length < 40 && order.at(-1) !== '본문') {

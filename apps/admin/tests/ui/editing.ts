@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import type { Page } from 'puppeteer-core';
-import { chord, draftOf, openExample, press, previewOf, textOf, wait } from './browser.ts';
+import { chord, draftOf, foldersReady, openExample, press, previewOf, textOf, wait } from './browser.ts';
 import type { Tests } from './run.ts';
 
 const clear = async (page: Page): Promise<void> => {
@@ -123,7 +123,7 @@ export const editingTests: Tests = {
       await chord(page, 'Control', key);
       assert.equal(await textOf(page), expected);
     }
-    await page.waitForFunction(() => document.querySelector('datalist option'));
+    await foldersReady(page);
     await clear(page);
     await page.keyboard.down('Shift');
     await chord(page, 'Control', 'KeyK');
@@ -136,7 +136,7 @@ export const editingTests: Tests = {
   },
   async 'links to posts use the language of the draft and fall back to Korean'(open) {
     const { page } = await open();
-    await page.waitForFunction(() => document.querySelector('datalist option'));
+    await foldersReady(page);
     await page.select('.field.lang select', 'en');
     await page.focus('.cm-content');
     await press(page, '글 링크');
