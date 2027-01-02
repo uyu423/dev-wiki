@@ -134,6 +134,8 @@ export class App {
   readonly #logins = new RateLimit(20, 600);
   readonly #strangers = new RateLimit(300, 60);
   readonly #reads = new RateLimit(300, 60);
+  // A post alone asks for up to 60 fonts and scripts. They must not use up what the API may be asked.
+  readonly #fileReads = new RateLimit(3000, 60);
   readonly #changes: RateLimit;
   readonly #routes: Route[];
   readonly server: http.Server;
@@ -324,7 +326,8 @@ export class App {
       throw new ApiError('access_denied');
     }
     const session = this.#sessions.find(cookie(request, SESSION));
-    (session ? this.#reads : this.#strangers).take();
+    const isFile = !/^\/(?:$|api\/|auth\/|healthz$)/.test(pathname);
+    (isFile ? this.#fileReads : session ? this.#reads : this.#strangers).take();
     const isRead = request.method === 'GET' || request.method === 'HEAD';
 
     if (pathname === '/healthz') {

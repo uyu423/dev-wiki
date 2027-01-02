@@ -6,6 +6,7 @@ import net from 'node:net';
 import path from 'node:path';
 import { after, before, describe, it } from 'node:test';
 import { POLICY } from '../../server/app.ts';
+import { WORKER_POLICY } from '../../server/static.ts';
 import { RateLimit } from '../../server/limits.ts';
 import { ORIGIN, world, type Browser, type World } from './fake.ts';
 
@@ -119,6 +120,10 @@ describe('every answer', () => {
     for (const address of ['/api/session', '/api/posts', '/api/nothing']) assert.equal((await owner.ask(address)).headers['cache-control'], 'no-store', address);
     assert.match((await owner.ask('/assets/app-1.js')).headers['cache-control'] ?? '', /^private/);
   });
+  it('allows WebAssembly to the worker of the preview, and to nothing else', async () => {
+    assert.equal((await owner.ask('/assets/worker-1.js')).headers['content-security-policy'], WORKER_POLICY);
+    assert.ok(WORKER_POLICY.includes("'wasm-unsafe-eval'") && !WORKER_POLICY.includes("'unsafe-eval'") && !POLICY.includes('wasm'));
+  });
   it('has the policy of the page itself', () => {
     const page = fs.readFileSync(path.join(import.meta.dirname, '../../index.html'), 'utf8');
     assert.equal(POLICY, `${/content="(default-src[^"]+)"/.exec(page)?.[1]}; frame-ancestors 'none'`);
@@ -164,6 +169,22 @@ describe('limits', () => {
       assert.equal(replies.filter(({ status }) => status === 303).length, 20);
       const refused = replies.find(({ status }) => status === 429)!;
       assert.ok(Number(refused.headers['retry-after']) > 0);
+    } finally {
+      await other.close();
+    }
+  });
+  it('let the files of many posts through, and keep the API usable after them', async () => {
+    const other = await world();
+    try {
+      const who = await other.owner();
+      for (let i = 0; i < 20; i++) {
+        const replies = await Promise.all(Array.from({ length: 20 }, () => who.ask('/preview-frame.js')));
+        assert.ok(replies.every(({ status }) => status === 200));
+      }
+      assert.equal((await who.ask('/api/posts')).status, 200);
+      const replies = await Promise.all(Array.from({ length: 320 }, () => who.ask('/api/session')));
+      assert.ok(replies.some(({ status }) => status === 429));
+      assert.equal((await who.ask('/preview-frame.js')).status, 200);
     } finally {
       await other.close();
     }

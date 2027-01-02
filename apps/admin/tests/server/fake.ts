@@ -88,6 +88,8 @@ export class FakeGitHub {
   certRequests = 0;
   isCertsDown = false;
   #clock = Date.parse('2026-12-01T00:00:00Z');
+  /** When a commit is made. The demo takes the real time. */
+  now = (): number => (this.#clock += 1000);
   #server = http.createServer((request, response) => void this.#answer(request, response));
   url = '';
 
@@ -135,7 +137,7 @@ export class FakeGitHub {
   }
 
   #commit(tree: string, parents: string[], message: string): string {
-    const commit = { tree, parents, message, date: new Date((this.#clock += 1000)).toISOString() };
+    const commit = { tree, parents, message, date: new Date(this.now()).toISOString() };
     const sha = sha1(JSON.stringify(commit) + randomBytes(4).toString('hex'));
     this.commits.set(sha, commit);
     return sha;
@@ -527,7 +529,7 @@ export async function world({ timeout = 1500, changes = 1000, model }: { timeout
   );
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'admin-dist-'));
   for (const [name, content] of Object.entries({
-    'index.html': '<!doctype html><title>screens</title>', 'assets/app-1.js': 'app', 'wiki.json': '{"posts":[]}', 'preview-frame.js': 'frame', 'wiki/files/a.webp': 'x',
+    'index.html': '<!doctype html><title>screens</title>', 'assets/app-1.js': 'app', 'assets/worker-1.js': 'worker', 'wiki.json': '{"posts":[]}', 'preview-frame.js': 'frame', 'wiki/files/a.webp': 'x',
   })) {
     fs.mkdirSync(path.dirname(path.join(dist, name)), { recursive: true });
     fs.writeFileSync(path.join(dist, name), content);
