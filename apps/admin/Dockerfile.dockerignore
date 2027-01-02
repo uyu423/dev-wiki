@@ -10,6 +10,8 @@
 !scripts
 !packages
 !apps
+# The model writes by these rules. No other document is needed.
+!docs/WRITING.md
 
 **/node_modules
 **/dist

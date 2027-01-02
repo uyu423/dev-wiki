@@ -21,6 +21,7 @@ WORKDIR /app
 # Owned by root, so the server cannot change its own files
 COPY --from=build /deploy/node_modules ./node_modules
 COPY --from=build /wiki/apps/admin/dist ./dist
+# The guides that the model writes by are in it as well, see vite.server.config.ts.
 COPY --from=build /wiki/apps/admin/dist-server ./dist-server
 RUN echo '{"type":"module"}' > package.json
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=8080
