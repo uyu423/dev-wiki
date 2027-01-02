@@ -138,6 +138,19 @@ export function addedNumbers(before: string, after: string, allowedUpTo = -1): s
   return [...new Set(numbersIn(after).filter(isNew).map(({ written }) => written))];
 }
 
+/** How a number comes from two numbers of a text: `382 - 369` */
+export function calculation(number: string, text: string): string | undefined {
+  const wanted = Number(number.replaceAll(',', ''));
+  const given = [...new Map(numbersIn(text).map(({ written }) => [Number(written.replaceAll(',', '')), written]))].filter(([value]) => !Number.isNaN(value));
+  for (const [i, [a, first]] of given.entries()) {
+    for (const [b, second] of given.slice(i + 1)) {
+      if (Math.abs(a - b) === wanted) return a > b ? `${first} - ${second}` : `${second} - ${first}`;
+      if (a + b === wanted) return `${first} + ${second}`;
+    }
+  }
+  return undefined;
+}
+
 // ---- Comparison ----
 
 /** A rule, and the things that break it, for the person and for the second try of the model */

@@ -1,6 +1,7 @@
 // What the server uses. See README.md in this folder.
 export { createModel, modelFromEnv, type Model, type ModelOptions } from './client.ts';
 export { AI_ERRORS, AiError, type AiErrorCode } from './errors.ts';
+export { type Unsupported } from './grounding.ts';
 export { findRecord, type Pair } from './record.ts';
 export { suggestPlace, suggestTitles, type Line, type PlaceSuggestions, type TitleSuggestions } from './suggest.ts';
 export {
