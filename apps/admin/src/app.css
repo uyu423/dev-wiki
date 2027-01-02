@@ -98,7 +98,17 @@ small{font-size:.8125rem;color:var(--muted)}
 .problem{display:flex;align-items:flex-start;gap:8px;padding:8px 14px;color:var(--caution);border-top:1px solid var(--line)}
 .problem .icon{margin-top:3px}
 
-/* ---- CodeMirror ---- */
+/* ---- CodeMirror ----
+   Here colour means syntax, not category. The hues are those of the code themes in src/markdown/rehype-wiki.ts.
+   Each has 4.5:1 on every ground of the editor, which tests/ui/highlight.ts measures. */
+:root{
+  --syn-red:oklch(.44 .165 25);--syn-orange:oklch(.43 .1 55);--syn-green:oklch(.42 .1 150);--syn-blue:oklch(.42 .15 260);--syn-purple:oklch(.43 .17 295);--syn-grey:var(--muted);
+  --selected:oklch(.88 .045 250);--found:var(--fig-note);--found-now:var(--mark);
+}
+[data-theme=dark]{
+  --syn-red:oklch(.79 .12 25);--syn-orange:oklch(.81 .11 65);--syn-green:oklch(.82 .13 150);--syn-blue:oklch(.81 .1 250);--syn-purple:oklch(.81 .1 305);--syn-grey:oklch(.77 .01 95);
+  --selected:oklch(.37 .06 250);--found:oklch(.36 .05 95);--found-now:oklch(.38 .01 95);
+}
 .editor{flex:1;min-height:0}
 .editor .cm-editor{height:100%;color:var(--ink);background:var(--bg)}
 .editor .cm-editor.cm-focused{outline:0}
@@ -119,8 +129,10 @@ small{font-size:.8125rem;color:var(--muted)}
 .editor .cm-panel .cm-button{min-height:30px;padding:0 9px;color:inherit;background:none;border:1px solid var(--muted);border-radius:var(--r);font-size:.8125rem}
 .editor .cm-panel [type=checkbox]{width:16px;height:16px;padding:0}
 .editor .cm-panel [name=close]{width:28px;height:28px;color:inherit;font-size:1.125rem;cursor:pointer}
-.editor .cm-searchMatch{background:var(--fig-note)}
-.editor .cm-searchMatch-selected{background:var(--mark);outline:2px solid var(--link-line)}
+.editor .cm-code-line{background:var(--code-bg)}
+.editor .cm-content::selection,.editor .cm-content ::selection{background:var(--selected)}
+.editor .cm-searchMatch{background:var(--found)}
+.editor .cm-searchMatch-selected{background:var(--found-now);outline:2px solid var(--link-line)}
 .editor .cm-tooltip.cm-tooltip-autocomplete{color:var(--ink);background:var(--bg);border:1px solid var(--muted);border-radius:var(--r-block);overflow:hidden}
 .editor .cm-tooltip.cm-tooltip-autocomplete>ul{max-height:min(46dvh,340px);padding:4px;font-family:var(--font);font-size:.875rem}
 .editor .cm-tooltip.cm-tooltip-autocomplete>ul>li{display:flex;justify-content:space-between;gap:24px;padding:5px 9px;line-height:1.5;border-radius:var(--r)}
