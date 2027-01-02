@@ -15,7 +15,7 @@
     "test:admin": "node tests/admin/run.ts",
     "shots:admin": "node tests/admin/shots.ts",
     "measure:admin": "node tests/admin/measure.ts",
-    "demo":"node scripts/prepare.ts && vite build --logLevel warn && node tests/admin/demo.ts",
+    "demo": "node scripts/prepare.ts && vite build --logLevel warn && node tests/admin/demo.ts",
     "test:bundle": "node tests/server/bundle.ts",
     "test:ui": "node tests/ui/run.ts",
     "measure": "node tests/ui/measure.ts",
