@@ -5,10 +5,13 @@ import { nearestTag } from '../../src/lib/search-query.ts';
 const isCjk = (lang: Lang): boolean => lang === 'ko' || lang === 'ja' || lang === 'zh';
 const length = (text: string): number => [...text].length;
 
+/** Characters that fit: the longest title, and a description from the first to the second number */
+export const lengthLimits = (lang: Lang): { title: number; description: [number, number] } =>
+  isCjk(lang) ? { title: 45, description: [60, 110] } : { title: 70, description: [110, 160] };
+
 export function titleWarnings(title: string, description: string, lang: Lang): { key: 'title' | 'description'; message: string }[] {
   const found: { key: 'title' | 'description'; message: string }[] = [];
-  const max = isCjk(lang) ? 45 : 70;
-  const [low, high] = isCjk(lang) ? [60, 110] : [110, 160];
+  const { title: max, description: [low, high] } = lengthLimits(lang);
   if (length(title) > max) {
     found.push({ key: 'title', message: `title has ${length(title)} characters. Fix: at most about ${max}, main search term first` });
   }
