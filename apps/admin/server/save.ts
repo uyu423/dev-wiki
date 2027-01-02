@@ -121,7 +121,7 @@ export class Saver {
     const main = await content.at(github, await content.main(github));
     const pull = request.pull === undefined ? undefined : await this.#pulls.get(github, request.pull);
     if (pull && pull.state !== 'open') throw new ApiError('pull_closed');
-    if (!pull) await this.#refuseSecond(github, request.posts, main.commit);
+    if (!pull) await this.#pulls.refuseSecond(github, request.posts.map(({ path }) => path), main.commit);
 
     // ---- What there is, and who has changed it since the texts were opened ----
     const head = pull ? await content.at(github, pull.head.sha) : main;
@@ -204,15 +204,6 @@ export class Saver {
       images: [...images.keys()].map((name) => `/files/${name}.webp`),
       warnings: result.findings,
     };
-  }
-
-  /** Two pull requests for one post would end in a conflict. */
-  async #refuseSecond(github: GitHub, posts: PostToSave[], main: string): Promise<void> {
-    const wanted = new Set(posts.map(({ path }) => path));
-    for (const other of await this.#pulls.open(github)) {
-      const { files } = await this.#pulls.difference(github, main, other.head.sha);
-      if (files.some(({ file }) => wanted.has(postOf(file)?.path ?? ''))) throw new ApiError('pull_exists', { pull: other.number });
-    }
   }
 
   /** Throws when somebody else has changed one of the posts. True when the main branch has to be merged in. */

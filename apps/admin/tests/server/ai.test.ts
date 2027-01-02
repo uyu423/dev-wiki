@@ -290,6 +290,15 @@ describe('translations', () => {
     assert.deepEqual([last.state, last.error, model.questions.length], ['done', undefined, 0]);
   });
 
+  it('of a published post open a pull request of their own', async () => {
+    const path = 'dev/Git/git-rebase';
+    const job = await follow<TranslationJob>(await begin('/api/translations', { path, langs: ['en'] }));
+    assert.deepEqual([job.state, job.pull, job.commit], ['done', w.github.pulls[0]!.number, w.github.pulls[0]!.head.sha]);
+    assert.ok(w.github.text(job.commit!, `src/content/posts/en/${path}.md`));
+    const { status, json } = await owner.post('/api/translations', { path, langs: ['ja'] });
+    assert.deepEqual([status, json.error], [409, { code: 'pull_exists', pull: job.pull }]);
+  });
+
   it('need an open pull request with the Korean post', async () => {
     const { pull } = await opened();
     assert.equal((await owner.post('/api/translations', { pull: 999, path: WORKTREE, langs: ['en'] })).status, 404);

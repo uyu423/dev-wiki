@@ -242,9 +242,12 @@ export interface RefineJob extends JobBase {
   result?: Refined;
 }
 
-/** POST /api/translations: translates the Korean post as it is in the pull request, and adds it there in one commit */
+/**
+ * POST /api/translations: translates the Korean post as it is in the pull request, and adds it there in one commit.
+ * Without `pull` it is the published post, and the finished translations open a pull request of their own.
+ */
 export interface TranslationsRequest {
-  pull: number;
+  pull?: number;
   path: string;
   langs: Target[];
   /** As in SaveRequest: a translation repeats the broken links of the Korean post. */
@@ -281,7 +284,8 @@ export interface TranslationPart {
 }
 export interface TranslationJob extends JobBase {
   kind: 'translation';
-  pull: number;
+  /** Undefined until there is one */
+  pull?: number;
   path: string;
   parts: TranslationPart[];
   /** The commit with all of them */

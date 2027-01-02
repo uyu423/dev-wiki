@@ -19,10 +19,10 @@ const isTarget = (value: unknown): value is Target => TARGETS.includes(value as 
 export function readTranslations(value: unknown): TranslationsRequest {
   need(isObject(value));
   const { pull, path, langs, withErrors = false } = value;
-  need(typeof pull === 'number' && Number.isSafeInteger(pull) && pull > 0 && typeof path === 'string' && typeof withErrors === 'boolean');
+  need((pull === undefined || (typeof pull === 'number' && Number.isSafeInteger(pull) && pull > 0)) && typeof path === 'string' && typeof withErrors === 'boolean');
   need(Array.isArray(langs) && langs.length > 0 && langs.every(isTarget) && new Set(langs).size === langs.length);
   if (!isPostPath(path)) throw new ApiError('path_not_allowed');
-  return { pull, path, langs, withErrors };
+  return { path, langs, withErrors, ...(pull !== undefined && { pull }) };
 }
 
 export function readChoice(value: unknown): ChooseRequest {
@@ -71,18 +71,20 @@ export class Translator {
 
   async start(model: Model, owner: Session, github: GitHub, request: TranslationsRequest): Promise<Job> {
     const { pull: number, path, langs } = request;
-    const pull = await this.#pulls.get(github, number);
-    if (pull.state !== 'open') throw new ApiError('pull_closed');
-    const snapshot = await this.#content.at(github, pull.head.sha);
+    const pull = number === undefined ? undefined : await this.#pulls.get(github, number);
+    if (pull && pull.state !== 'open') throw new ApiError('pull_closed');
+    const snapshot = await this.#content.at(github, pull ? pull.head.sha : await this.#content.main(github));
+    // Said now, and not when all is translated and cannot be saved.
+    if (!pull) await this.#pulls.refuseSecond(github, [path], snapshot.commit);
     const file = postFile(DEFAULT_LANG, path);
     const source = await this.#content.text(github, snapshot, file);
     if (source === undefined) throw new ApiError('not_found');
     // Looked for after the last `await`, so that two clicks cannot both find nothing.
-    const other = this.#jobs.translations(owner).find((job) => job.pull === number && job.path === path && (job.state === 'run' || job.state === 'wait'));
+    const other = this.#jobs.translations(owner).find((job) => job.path === path && (job.state === 'run' || job.state === 'wait'));
     if (other) throw new ApiError('job_exists', { job: other.id });
     const state: State = { request, github, base: snapshot.commit, korean: read(file, source), sha: snapshot.files.get(file)!.sha, finished: new Map(), accepted: [] };
     const parts = langs.map((lang): TranslationPart => ({ lang, state: 'run', done: 0, total: 0, notes: [] }));
-    return this.#jobs.start(owner, { kind: 'translation', pull: number, path, parts }, async (job) => {
+    return this.#jobs.start(owner, { kind: 'translation', path, parts, ...(number !== undefined && { pull: number }) }, async (job) => {
       this.#states.set(job, state);
       await this.#translate(model, job, state, langs);
     });
@@ -177,9 +179,9 @@ export class Translator {
     try {
       const posts = all.map(({ lang, title, description, body }) => ({ lang, path: request.path, title, description, tags: korean.post.tags, body }));
       const records = all.flatMap(({ record }) => record ?? []);
-      const { commit } = await this.#saver.save(github, { base, pull: request.pull, posts, accepted, withErrors: request.withErrors ?? false }, records);
+      const { commit, pull } = await this.#saver.save(github, { base, posts, accepted, withErrors: request.withErrors ?? false, ...(request.pull !== undefined && { pull: request.pull }) }, records);
       const now = (await this.#content.at(github, commit)).files.get(postFile(DEFAULT_LANG, request.path))?.sha;
-      job.update({ commit, ...(now !== state.sha && { isOutdated: true }) });
+      job.update({ commit, pull, ...(now !== state.sha && { isOutdated: true }) });
     } catch (error) {
       // Everything was there already.
       if (error instanceof ApiError && error.code === 'nothing_changed') return job.end('done');
