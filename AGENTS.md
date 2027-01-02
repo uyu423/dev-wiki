@@ -29,7 +29,7 @@
 | `src/lib/markdown.ts` | markdown 변환에 위키의 언어, 문구, 주소를 넣는 곳. 위키와 편집기가 함께 쓴다 |
 | `packages/markdown/` | markdown 변환 패키지 `@dev-wiki/markdown`. 위키의 `src/`를 불러오지 않고 필요한 값은 옵션으로 받는다 |
 | `scripts/authoring/` | `pnpm post:*` 명령 |
-| `apps/admin/` | 글 편집기 시제품. 위키와 따로 빌드하고 배포하지 않는다. [apps/admin/README.md](apps/admin/README.md) |
+| `apps/admin/` | 위키 어드민. 글 편집기 화면과 서버다. 위키와 따로 빌드하고 위키 배포에 들어가지 않는다. [apps/admin/README.md](apps/admin/README.md) |
 | `site.config.ts` | 사이트 주소. 다른 곳에 주소나 `/dev-wiki`를 직접 쓰지 않는다 |
 
 ## 개발 규칙
