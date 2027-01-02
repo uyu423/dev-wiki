@@ -27,13 +27,15 @@ El punto fuerte de Wiki.js es su editor de Markdown, que permite escribir direct
 
 El caso es que cada vez tenía menos motivos para escribir con ese editor. Salvo lo que publico en Brunch, una plataforma coreana de escritura, todas mis entradas técnicas y notas las publico a través de la IA. En febrero de 2026 creé además un [servidor MCP](/es/dev/ai-agent/requarks-wiki-mcp) para que los agentes de IA pudieran buscar, escribir y corregir entradas en Wiki.js. Contando solo las entradas en coreano que quedan en esta wiki, 5 se escribieron en 2025 y 99 en 2026.
 
-Así que decidí renunciar al editor y a las pantallas de gestión de entradas. Construí un sitio solo con las funciones que necesito. Las entradas son archivos Markdown en un repositorio Git, y la IA lee las reglas del repositorio para escribirlas y revisarlas.
+Así que decidí renunciar al editor de Wiki.js y a sus pantallas de gestión de entradas. Construí un sitio solo con las funciones que necesito. Las entradas son archivos Markdown en un repositorio Git, y la IA lee las reglas del repositorio para escribirlas y revisarlas.
 
 ## La carga de tenerlo en mi propio servidor
 
 Wiki.js necesita un servidor. Durante varios años, mi propio servidor hizo ese trabajo.
 
 A medida que la IA aumentaba los riesgos de seguridad, esta configuración empezó a pesarme. Aunque Wiki.js estaba aislado con Docker, una aplicación capaz de crear, modificar y borrar entradas estaba abierta al exterior en mi servidor. Al pasar a un sitio estático desaparecieron la pantalla de inicio de sesión y la base de datos. Las peticiones para consultar la wiki ni siquiera llegan ya a mi servidor.
+
+Estoy creando aparte un editor para corregir las entradas a mano. Mi plan es mantenerlo separado de la wiki y que solo yo pueda acceder a él.
 
 ## Una migración de tres días
 

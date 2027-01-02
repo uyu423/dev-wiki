@@ -27,13 +27,15 @@ The strength of Wiki.js is its Markdown editor, which works right in the browser
 
 In any case, I had fewer reasons to write in that editor. Apart from what I post on Brunch, a Korean writing platform, all my technical posts and notes now go in through AI. In February 2026, I also built an [MCP server](/en/dev/ai-agent/requarks-wiki-mcp) so that AI agents could find, write, and edit pages in Wiki.js. Counting only the Korean posts still on this wiki, 5 were written in 2025 and 99 in 2026.
 
-So I decided to give up the editor and the page management screens. I built a site with only the features I need. Posts live as Markdown files in a Git repository. AI reads the repository's rules, then writes and checks the posts.
+So I decided to give up the Wiki.js editor and its page management screens. I built a site with only the features I need. Posts live as Markdown files in a Git repository. AI reads the repository's rules, then writes and checks the posts.
 
 ## The burden of running it on my own server
 
 Wiki.js needs a server. For several years, my own server did that job.
 
 As AI raised security risks, this setup started to weigh on me. Wiki.js was isolated with Docker. Still, an application that could create, edit, and delete posts was running on my own server and open to the outside. Moving to a static site removed the login screen and the database. Requests to read the wiki no longer reach my server at all.
+
+I am building a separate editor for working on posts by hand. I plan to keep it apart from the wiki and accessible only to me.
 
 ## A three-day migration
 
