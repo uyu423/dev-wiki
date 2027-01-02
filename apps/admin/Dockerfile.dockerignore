@@ -1,0 +1,22 @@
+# A list of what is let in, so that nothing else from the folder can end up in an image
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!tsconfig.json
+!site.config.ts
+!src
+!public
+!scripts
+!packages
+!apps
+
+**/node_modules
+**/dist
+**/dist-server
+**/.generated
+**/tmp
+**/tests
+**/.env*
+**/*.pem
+**/*.key

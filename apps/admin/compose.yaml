@@ -1,0 +1,46 @@
+# The admin behind a tunnel of Cloudflare. Every value comes from the environment or from an .env file that is not in git.
+# No port is published: only what is in the same network, the tunnel, can reach the server.
+services:
+  admin:
+    image: ${ADMIN_IMAGE:?}
+    restart: unless-stopped
+    init: true
+    environment:
+      ADMIN_ORIGIN: ${ADMIN_ORIGIN:?}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:?}
+      GITHUB_CLIENT_SECRET_FILE: /run/secrets/github_client_secret
+      ACCESS_TEAM_DOMAIN: ${ACCESS_TEAM_DOMAIN:?}
+      ACCESS_AUD: ${ACCESS_AUD:?}
+    secrets:
+      - github_client_secret
+    networks:
+      - tunnel
+    read_only: true
+    tmpfs:
+      # The posts while they are checked
+      - /tmp:size=${ADMIN_TMP_SIZE:-64m},mode=1777,noexec,nosuid,nodev
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: ${ADMIN_MEMORY:-1g}
+    memswap_limit: ${ADMIN_MEMORY:-1g}
+    pids_limit: ${ADMIN_PIDS:-100}
+    cpus: ${ADMIN_CPUS:-2}
+    # Long enough to take the tokens back from GitHub
+    stop_grace_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+
+secrets:
+  github_client_secret:
+    # The user of the container (uid 1000) must be able to read it.
+    file: ${GITHUB_CLIENT_SECRET_PATH:?}
+
+networks:
+  tunnel:
+    external: true
+    name: ${ADMIN_NETWORK:?}
