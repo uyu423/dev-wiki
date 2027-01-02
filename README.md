@@ -29,6 +29,7 @@ AI 에이전트에게 이 저장소에서 "위키에 …에 관한 글을 추가
 |---|---|
 | `pnpm post:find <검색어>` | 글 찾기. `--related <경로>`는 링크할 만한 글을 찾는다 |
 | `pnpm post:new <경로> --title … --description …` | 새 글이나 번역 파일 만들기 |
+| `pnpm post:image <그림> <이름>` | 캡처나 사진을 글에 넣을 크기로 줄이고 가릴 곳을 덮기 |
 | `pnpm post:touch <경로>` | 수정일을 지금으로 바꾸기 |
 | `pnpm post:check` | 바꾼 글의 형식, 링크, 이미지, 비밀값 검사 |
 | `pnpm post:translations` | 원문보다 오래됐거나 원문과 다른 번역 찾기 |

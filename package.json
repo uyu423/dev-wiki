@@ -17,6 +17,7 @@
     "check:dist": "node scripts/check-dist.ts",
     "post:find": "node scripts/post-find.ts",
     "post:new": "node scripts/post-new.ts",
+    "post:image": "node scripts/post-image.ts",
     "post:touch": "node scripts/post-touch.ts",
     "post:check": "node scripts/post-check.ts",
     "post:translations": "node scripts/post-translations.ts",
