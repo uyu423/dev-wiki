@@ -7,13 +7,56 @@ on:
 
 permissions: {}
 
-# One deployment at a time. A running one is finished, not cancelled.
+# One deployment at a time. A running one is finished, not cancelled. One that waits for its approval holds back the
+# later ones: they would contain the same changes.
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
+  # The admin may write to this repository, but not change workflows or approve. So what it can publish alone are posts.
+  scope:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      approval: ${{ steps.scope.outputs.approval }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      # Compared with the last commit that went out, not with the last push: a change that waits for its approval
+      # must not go out with the next post.
+      - id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty')
+          approval=true
+          # The rules of the last deployed commit: a change of the rules needs an approval itself
+          if [ -n "$base" ] && git show "$base:.github/scripts/deploy-scope.sh" > "$RUNNER_TEMP/scope.sh"; then
+            approval=$(bash "$RUNNER_TEMP/scope.sh" "$base" "$GITHUB_SHA")
+          fi
+          echo "approval=$approval" >> "$GITHUB_OUTPUT"
+
+  approve:
+    needs: scope
+    if: needs.scope.outputs.approval != 'false'
+    runs-on: ubuntu-latest
+    permissions: {}
+    # Waits for the reviewer named in the settings of this environment
+    environment:
+      name: site-code
+    steps:
+      - run: echo approved
+
   build:
+    needs: [scope, approve]
+    if: >-
+      !cancelled() && needs.scope.result == 'success' &&
+      (needs.approve.result == 'success' || (needs.approve.result == 'skipped' && needs.scope.outputs.approval == 'false'))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -32,6 +75,8 @@ jobs:
 
   deploy:
     needs: build
+    # Without this it would be skipped together with `approve`
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
