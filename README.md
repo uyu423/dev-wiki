@@ -46,4 +46,6 @@ AI 에이전트에게 이 저장소에서 "위키에 …에 관한 글을 추가
 - Google Analytics와 Naver 사이트 확인 태그는 `wiki.yowu.dev`용 빌드에만 들어갑니다.
 - AI가 읽을 수 있게 글 주소에 `.md`를 붙이면 markdown 원문이 나오고, 글 목록은 `/llms.txt`에 있습니다.
 
+글 편집기 시제품은 [apps/admin](apps/admin/README.md)에 있습니다. 위키와 따로 빌드하고 배포하지 않습니다.
+
 디자인 규칙은 [docs/DESIGN.md](docs/DESIGN.md)에 있습니다. 진행 상황은 [Issues](https://github.com/uyu423/dev-wiki/issues)에서 관리합니다.
