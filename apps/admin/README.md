@@ -1,6 +1,8 @@
 # 글 편집기 (1단계 시제품)
 
-브라우저에서 글을 쓰면서 위키에 나올 모습을 바로 봅니다. 서버 없이 도는 정적 파일이고 글과 이미지는 그 브라우저에만 저장합니다. 로그인과 GitHub 저장은 없습니다. 위키 배포에는 들어가지 않습니다.
+브라우저에서 글을 쓰면서 위키에 나올 모습을 바로 봅니다. 화면은 서버 없이 도는 정적 파일이고 글과 이미지는 그 브라우저에만 저장합니다. 위키 배포에는 들어가지 않습니다.
+
+로그인하고 GitHub에 저장하는 [서버](#서버)는 `server/`에 있습니다. 화면은 서버의 API를 쓰지 않습니다.
 
 ## 실행
 
@@ -21,7 +23,9 @@ pnpm dev        # 고치면서 볼 때
 
 | 명령 | 하는 일 |
 |---|---|
-| `pnpm check`, `pnpm test` | 타입 검사, 단위 검사 |
+| `pnpm check`, `pnpm test` | 타입 검사, 단위 검사와 서버 검사. 서버 검사는 가짜 GitHub과 가짜 Cloudflare Access에 HTTP로 요청한다 |
+| `pnpm test:screens` | 서버 뒤에 둔 편집기를 Chrome으로 열어 로그인, 미리보기, 저장, 로그아웃을 검사. `pnpm build`와 `CHROME_PATH`가 필요하다 |
+| `pnpm test:bundle` | 빌드한 서버를 임시 폴더에만 쓸 수 있는 권한으로 실행해 검사. `pnpm build`와 `pnpm build:server`를 먼저 한다 |
 | `pnpm test:ui` | 보안, 한국어 입력, 줄 번호, 문법 색, 경로 고르기, 이미지, 단축키, 저장, 키보드, 대비를 Chrome에서 검사. 이름 일부를 붙이면 그 검사만 실행 |
 | `pnpm parity` | 모든 글의 미리보기 HTML과 예시 글의 모양을 위키 빌드와 비교. 최상위에서 `pnpm build`를 먼저 한다 |
 | `pnpm measure` | 입력과 미리보기에 걸린 시간, 처음 여는 데 받는 용량 |
@@ -36,6 +40,7 @@ pnpm dev        # 고치면서 볼 때
 | `src/preview/` | Web Worker 변환, 격리한 iframe, 스크롤 맞춤 |
 | `src/post/` | 글 파일 읽고 쓰기, 임시 저장, 이미지 줄이기, 입력 안내 |
 | `src/ui/`, `src/App.tsx` | 화면 |
+| `server/` | 서버. 화면과 함께 쓰는 타입은 `server/api.ts` |
 | `server/ai/` | 번역, 추천, 초안, 다듬기 함수. 편집기 화면에는 아직 연결하지 않았다. [server/ai/README.md](server/ai/README.md) |
 | `scripts/prepare.ts` | 위키에서 글꼴, 이미지, 글 목록을 가져와 `.generated/`에 쓴다 |
 
@@ -61,9 +66,101 @@ markdown 변환은 `@dev-wiki/markdown` 패키지로 씁니다. 아래는 위키
 | `site.config.ts` | 위키의 실제 주소 |
 | `scripts/authoring/repo.ts`, `scripts/authoring/text-rules.ts`, `scripts/serve.ts` | 글 읽기, 태그와 길이 기준, `pnpm preview` |
 | `src/content/posts/`, `public/files/`, `public/logo-mark.svg` | 글 목록, 예시 글, 이미지 |
-| `scripts/authoring/new.ts`, `tests/ui/audit.ts`, `tests/fixtures/posts/` | 검사에서만 |
+| `scripts/authoring/`의 `check`, `new`, `touch`, `secrets`, `markdown`, `repo` | 서버가 저장할 글을 쓰고 검사한다 |
+| `tests/ui/audit.ts`, `tests/fixtures/posts/` | 검사에서만 |
+
+서버 빌드는 위 파일을 `dist-server/`에 함께 넣습니다. 글 검사 규칙이나 분류, 주소 이동(`src/data/redirects.ts`)을 바꾸면 이미지를 다시 만들어 배포해야 서버에도 적용됩니다.
 
 `src/preview/frame/wide.ts`는 넓은 코드와 표를 처리하는 코드로 위키의 `src/scripts/post.ts`와 겹칩니다. `post.ts`는 불러오는 순간 페이지 전체에서 실행되어 그대로 쓸 수 없습니다. 공통 부분을 별도 파일로 나누면 위키의 글 페이지 스크립트 내용과 파일 이름이 바뀌므로 합치지 않았습니다. 한쪽의 `markEdge`를 고치면 다른 쪽도 고칩니다.
+
+## 서버
+
+GitHub App으로 로그인한 위키 주인의 권한으로 글을 읽고 저장합니다. DB는 없고 로그인 정보는 메모리에만 둡니다. 서버를 다시 켜면 다시 로그인합니다.
+
+### 설정
+
+| 환경 변수 | 값 |
+|---|---|
+| `ADMIN_ORIGIN` | 브라우저에서 여는 주소. `https://`로 시작하고 끝에 `/`가 없다 |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | GitHub App의 client ID와 secret |
+| `ACCESS_TEAM_DOMAIN` | Cloudflare Access의 팀 도메인. `<팀>.cloudflareaccess.com` |
+| `ACCESS_AUD` | Access 애플리케이션의 AUD 태그 |
+| `HOST`, `PORT` | 기본값은 `127.0.0.1`, `8080`. 이미지에서는 `0.0.0.0`, `8080` |
+| `ACCESS_DISABLED` | `1`이면 Access를 검사하지 않는다. 개발용이며 `HOST`가 `127.0.0.1`이고 `ADMIN_ORIGIN`이 `http://127.0.0.1:<포트>`일 때만 켜진다 |
+
+`GITHUB_CLIENT_SECRET_FILE`처럼 이름 뒤에 `_FILE`을 붙이면 그 경로의 파일에서 값을 읽습니다. 값이 없거나 형식이 틀리면 서버는 설정 이름을 출력하고 끝납니다. 로그인할 수 있는 계정의 번호와 저장소 이름은 `server/config.ts`의 상수입니다.
+
+GitHub App에는 아래 설정이 필요합니다.
+
+- 콜백 주소: `<ADMIN_ORIGIN>/auth/callback`
+- 사용자 토큰 만료(Expire user authorization tokens): 켬
+- 저장소 권한: Contents 쓰기, Pull requests 쓰기, Checks 읽기
+
+Access 쿠키의 `SameSite`는 `None`으로 둡니다. 미리보기 iframe은 출처가 없어서 `Lax`나 `Strict`이면 iframe의 스크립트와 이미지 요청에 쿠키가 붙지 않습니다.
+
+### 실행
+
+개발할 때는 `pnpm build`로 화면을 만든 뒤 `ACCESS_DISABLED=1`과 나머지 값을 넣어 `pnpm server`를 실행합니다.
+
+배포할 이미지는 `compose.yaml`이 저장소에서 만듭니다. Portainer에서는 이 저장소의 Git 스택으로 등록하고 환경 변수는 스택에 넣습니다.
+
+```sh
+docker compose -f apps/admin/compose.yaml --env-file <git에 없는 파일> up -d --build
+```
+
+`compose.yaml`에 넣을 값은 위의 `ADMIN_ORIGIN`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `ACCESS_*`와 아래 변수입니다. 비밀값도 환경 변수로 넣습니다.
+
+| 변수 | 값 |
+|---|---|
+| `BASALT_URL`, `BASALT_API_KEY` | 언어 모델의 주소와 키. [server/ai/README.md](server/ai/README.md) |
+| `ADMIN_IMAGE` | 이미지 이름과 태그. 기본값은 `dev-wiki-admin:local` |
+| `ADMIN_PORT` | 호스트의 nginx가 접속할 `127.0.0.1`의 포트. 밖으로는 열지 않는다 |
+| `ADMIN_NETWORK` | 언어 모델이 있는 docker 네트워크 |
+| `ADMIN_MEMORY`, `ADMIN_PIDS`, `ADMIN_CPUS`, `ADMIN_TMP_SIZE` | 제한. 기본값은 `1g`, `100`, `2`, `64m` |
+
+### 앞단의 nginx
+
+요청은 Cloudflare Access와 호스트의 nginx를 거쳐 옵니다. nginx에는 아래 설정이 필요합니다.
+
+- `Host`를 그대로 넘긴다. 다르면 서버가 거절한다. `Cf-Access-Jwt-Assertion`도 지우지 않는다
+- 본문은 24MB까지 받는다
+- 접근 로그에 query를 남기지 않는다. `/auth/callback`의 query에는 로그인 코드가 있다
+- 보안 헤더와 CSP를 더하지 않는다. 서버가 보낸다
+
+### API
+
+요청과 응답의 타입, 오류 코드는 `server/api.ts`에 있습니다.
+
+| 주소 | 하는 일 |
+|---|---|
+| `GET /healthz` | 상태 검사. 같은 컨테이너에서 부를 때만 Access 토큰 없이 답한다 |
+| `GET /auth/login`, `GET /auth/callback` | GitHub 로그인 |
+| `POST /auth/logout` | 세션을 지우고 GitHub 토큰을 취소한다 |
+| `GET /api/session` | 로그인한 이름, CSRF 값, 로그인이 끝나는 때 |
+| `GET /api/posts` | `main`의 글 목록과 기준 커밋 |
+| `GET /api/post?path=&pull=` | 글 하나의 모든 언어와 기준 커밋 |
+| `POST /api/saves` | 글과 이미지를 한 커밋으로 저장하고 PR을 만들거나 있는 PR에 더한다 |
+| `GET /api/pulls`, `GET /api/pulls/:number` | 열린 어드민 PR, PR 하나의 검사와 배포 상태 |
+| `POST /api/pulls/:number/publish` | 검사를 통과한 커밋을 지정해 병합한다. `main`에 병합되므로 위키가 배포된다 |
+
+상태를 바꾸는 요청에는 `X-CSRF-Token` 헤더와 JSON 본문이 필요합니다.
+
+- **충돌**: 저장할 때 글을 연 커밋을 `base`로 보냅니다. 그 뒤에 같은 글이 바뀌었으면 서버는 저장하지 않고 `conflict`와 상대의 글을 보냅니다.
+- **날짜**: `createdAt`과 `updatedAt`은 서버가 `post:new`, `post:touch`와 같은 코드로 넣습니다.
+- **글 검사**: GitHub에 보내기 전에 `post:check`의 규칙으로 검사합니다. 비밀값으로 의심된 곳은 응답의 `id`를 `accepted`로 다시 보내면 저장합니다. 이때 글에 `post-check-allow` 주석이 들어갑니다.
+- **배포 상태**: 병합한 커밋의 check run으로 판단합니다. Actions 권한이 없어 배포를 다시 실행할 수는 없습니다.
+- **오래 걸리는 작업**: `GET /api/jobs/:id?after=<version>`을 반복해서 부르는 방식으로 정했습니다. 타입만 있고 주소는 AI 기능과 함께 만듭니다.
+
+### 서버를 고칠 때
+
+- 새 주소는 `server/app.ts`의 `#api()`에 추가합니다. 그래야 Access, 세션, `Origin`, CSRF, 요청 수 검사를 거칩니다.
+- 쓸 수 있는 경로는 `server/paths.ts`의 허용 목록으로 정합니다.
+- 로그에는 `server/log.ts`에 정한 필드만 씁니다. GitHub이 보낸 오류 원문은 로그와 응답에 넣지 않습니다.
+- `import.meta.main`으로 스스로 실행되는 파일은 불러오지 않습니다. 빌드하면 서버와 한 파일이 됩니다.
+
+### 의존성
+
+빌드한 서버에 필요한 패키지는 이미지를 다시 만드는 `sharp`(Apache-2.0)와 여기에 딸린 패키지입니다. 그중 libvips는 LGPL-3.0-or-later입니다.
 
 ## 문법 색
 

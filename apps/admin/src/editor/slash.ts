@@ -1,6 +1,6 @@
 // The `/` menu: at the start of a line or after a space, never in code or addresses.
 import { autocompletion, type Completion, type CompletionContext, type CompletionResult } from '@codemirror/autocomplete';
-import { syntaxTree } from '@codemirror/language';
+import { ensureSyntaxTree, syntaxTree } from '@codemirror/language';
 import type { EditorState, Extension } from '@codemirror/state';
 import type { EditorView } from '@codemirror/view';
 import { whenSettled } from './composition.ts';
@@ -10,7 +10,9 @@ import { search } from './search.ts';
 const COMMAND = /(?:^|\s)(\/[^\s/]*)$/;
 
 const isText = (state: EditorState, at: number): boolean => {
-  for (let node = syntaxTree(state).resolveInner(at, 1); node.parent; node = node.parent) {
+  // On a slow or busy machine the tree may not reach the cursor yet, and code would pass for text.
+  const tree = ensureSyntaxTree(state, state.doc.lineAt(at).to, 200) ?? syntaxTree(state);
+  for (let node = tree.resolveInner(at, 1); node.parent; node = node.parent) {
     if (/Code|URL|HTML|Comment/.test(node.name)) return false;
   }
   return true;

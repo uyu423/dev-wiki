@@ -1,0 +1,47 @@
+# The admin behind Cloudflare and the nginx of the host. Every value comes from the environment or from an .env file that is not in git.
+# The port is open on the loopback address of the host only, for its nginx. The server checks Cloudflare Access itself.
+services:
+  admin:
+    build:
+      context: ../..
+      dockerfile: apps/admin/Dockerfile
+    image: ${ADMIN_IMAGE:-dev-wiki-admin:local}
+    restart: unless-stopped
+    init: true
+    environment:
+      ADMIN_ORIGIN: ${ADMIN_ORIGIN:?}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:?}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:?}
+      ACCESS_TEAM_DOMAIN: ${ACCESS_TEAM_DOMAIN:?}
+      ACCESS_AUD: ${ACCESS_AUD:?}
+      BASALT_URL: ${BASALT_URL:?}
+      BASALT_API_KEY: ${BASALT_API_KEY:?}
+    ports:
+      - 127.0.0.1:${ADMIN_PORT:?}:8080
+    networks:
+      - model
+    read_only: true
+    tmpfs:
+      # The posts while they are checked
+      - /tmp:size=${ADMIN_TMP_SIZE:-64m},mode=1777,noexec,nosuid,nodev
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: ${ADMIN_MEMORY:-1g}
+    memswap_limit: ${ADMIN_MEMORY:-1g}
+    pids_limit: ${ADMIN_PIDS:-100}
+    cpus: ${ADMIN_CPUS:-2}
+    # Long enough to take the tokens back from GitHub
+    stop_grace_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+
+networks:
+  # Where the language model is
+  model:
+    external: true
+    name: ${ADMIN_NETWORK:?}

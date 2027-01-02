@@ -74,6 +74,16 @@ describe('post:check', () => {
     assert.deepEqual([found.errors, found.warnings, found.checked], [[], [], 1]);
   });
 
+  it('takes the changes from a caller instead of git', async () => {
+    const file = post('ko/dev/a');
+    const text = source('[a](/ko/dev/nothing)\n');
+    // For git there is nothing new here.
+    const repo = setup({ [file]: text, [post('ko/dev/b')]: text });
+    assert.equal((await check(repo)).checked, 0);
+    const found = await check(repo, { changes: new Map([[file, { status: 'added', before: undefined, lines: 'all', base: undefined }]]) });
+    assert.deepEqual([found.errors, found.checked], [['broken-link:9'], 1]);
+  });
+
   it('names file and line of broken links, anchors and images', async () => {
     const found = await body('[a](/ko/dev/nothing)\n[b](/ko/dev/a#nope)\n[c](other.md)\n![A picture of it](/files/none.png)\n<a href="/ko/dev/A">x</a>\n', {
       [post('ko/dev/a')]: source(),
