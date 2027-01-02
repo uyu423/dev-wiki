@@ -32,6 +32,8 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
       # The build for the real domain, also while SITE_URL still points to the preview
       - run: pnpm test:production
+      # The runner has no Korean font. Readers have one, and the text before the web font arrives depends on it.
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk
       - run: pnpm test:ui
         env:
           # Part of the runner image
