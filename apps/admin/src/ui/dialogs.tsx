@@ -1,33 +1,9 @@
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { DEFAULT_LANG, LANG_NAMES, type Lang } from '../../../../src/i18n/langs.ts';
 import { search } from '../editor/search.ts';
 import { isImageName, readyImage, suggestName, type ReadyImage } from '../post/images.ts';
 import { EXAMPLES, type Example, type KnownPost } from '../wiki-data.ts';
-
-/** `dialog` of the browser: it keeps the focus inside, closes with Escape and gives the focus back. */
-function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
-  const box = useRef<HTMLDialogElement>(null);
-  const id = useId();
-  // In the layout phase: the dialog has to be closed before it leaves the page, or the focus is lost.
-  useLayoutEffect(() => {
-    const dialog = box.current;
-    dialog?.showModal();
-    return () => dialog?.close();
-  }, []);
-  return (
-    <dialog
-      ref={box}
-      aria-labelledby={id}
-      onCancel={(event) => {
-        event.preventDefault();
-        onClose();
-      }}
-    >
-      <h2 id={id}>{title}</h2>
-      {children}
-    </dialog>
-  );
-}
+import { Modal } from './Modal.tsx';
 
 export function ConfirmDialog({ onKeep, onDownload, onReplace }: { onKeep: () => void; onDownload: () => void; onReplace: () => void }) {
   return (

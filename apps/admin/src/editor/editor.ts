@@ -41,8 +41,8 @@ const KEYS: Record<string, Change | Dialog> = { KeyB: wrap('**'), KeyI: wrap('*'
 
 const imagesOf = (data: DataTransfer | null): File[] => [...(data?.files ?? [])].filter((file) => file.type.startsWith('image/'));
 
-export function createEditor(parent: HTMLElement, doc: string, events: EditorEvents): EditorView {
-  const view = new EditorView({ parent, state: createState(doc, events) });
+export function createEditor(parent: HTMLElement, doc: string, events: EditorEvents, more?: Extension): EditorView {
+  const view = new EditorView({ parent, state: createState(doc, events, more) });
   // Before CodeMirror, which ignores every key during a composition: `안녕` and then bold is one movement.
   view.contentDOM.addEventListener(
     'keydown',
@@ -62,8 +62,9 @@ export function createEditor(parent: HTMLElement, doc: string, events: EditorEve
   return view;
 }
 
-export function createState(doc: string, events: EditorEvents): EditorState {
+export function createState(doc: string, events: EditorEvents, more: Extension = []): EditorState {
   const extensions: Extension[] = [
+    more,
     slashMenu((view, insert) => runInsert(view, insert, events.dialog)),
     history(),
     // No drawSelection: the cursor and the selection of the system are the ones that input methods know.

@@ -178,6 +178,9 @@ export class Preview {
       this.#lang = lang;
       void Promise.all([fontFaces(lang), fontFaces('code')]).then(([text, code]) => {
         if (lang === this.#lang) this.#send({ type: 'fonts', css: text.css, faces: [...text.faces, ...code.faces] });
+      }, () => {
+        // Without a connection the fonts of the system do. The next change asks again.
+        if (lang === this.#lang) this.#lang = undefined;
       });
     }
     this.#send({ type: 'render', id, html, lang, head, lines: markdown.split('\n').length });
