@@ -85,7 +85,11 @@ small{font-size:.8125rem;color:var(--muted)}
 .editor .cm-editor.cm-focused .cm-scroller{box-shadow:inset 2px 0 var(--focus)}
 .editor .cm-scroller{overflow:auto;font-family:var(--mono);font-size:.9375rem;line-height:1.75}
 .editor .cm-content{padding:18px 0 40px;caret-color:var(--ink);max-width:52em}
-.editor .cm-line{padding:0 20px}
+.editor .cm-line{padding:0 20px 0 10px}
+/* See-through, for the line that shows the focus. Room for four digits from the start: the text does not move at line 1,000. */
+.editor .cm-gutters{color:var(--muted);background:none;border:0;user-select:none}
+.editor .cm-lineNumbers .cm-gutterElement{min-width:calc(4ch + 19px);padding:0 6px 0 12px;font-size:.8125rem;line-height:1.640625rem;font-variant-numeric:tabular-nums}
+.editor .cm-gutterElement.cm-activeLineGutter{color:var(--ink);background:none;font-weight:700}
 .editor .cm-placeholder{color:var(--muted);white-space:normal}
 .editor .cm-panels{color:var(--ink);background:var(--code-bg);border-bottom:1px solid var(--line)}
 .editor .cm-panel.cm-search{padding:8px 32px 8px 12px;font-size:.875rem}
@@ -147,6 +151,7 @@ dialog [role=alert]{color:var(--caution)}
   .toolbar{padding-inline:4px;gap:0}
   .toolbar .menu .popup{left:auto;right:0;max-height:46dvh}
   .editor .cm-scroller{font-size:1rem}
-  .editor .cm-line{padding-inline:14px}
+  .editor .cm-line{padding-inline:6px 12px}
+  .editor .cm-lineNumbers .cm-gutterElement{min-width:calc(4ch + 9px);padding:0 4px;font-size:.75rem;line-height:1.75rem}
   .editor .cm-tooltip.cm-tooltip-autocomplete>ul>li{padding-block:11px}
 }

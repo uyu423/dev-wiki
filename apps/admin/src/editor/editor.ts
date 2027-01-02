@@ -4,7 +4,7 @@ import { markdown, markdownLanguage } from '@codemirror/lang-markdown';
 import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
 import { openSearchPanel, search, searchKeymap } from '@codemirror/search';
 import { EditorState, type Extension } from '@codemirror/state';
-import { EditorView, keymap, placeholder } from '@codemirror/view';
+import { EditorView, highlightActiveLineGutter, keymap, lineNumbers, placeholder } from '@codemirror/view';
 import { tags } from '@lezer/highlight';
 import { progress } from '../preview/places.ts';
 import type { Place } from '../preview/protocol.ts';
@@ -81,6 +81,8 @@ export function createState(doc: string, events: EditorEvents): EditorState {
     history(),
     // No drawSelection: the cursor and the selection of the system are the ones that input methods know.
     EditorView.lineWrapping,
+    lineNumbers(),
+    highlightActiveLineGutter(),
     EditorState.phrases.of(PHRASES),
     search({ top: true }),
     keymap.of([indentWithTab, ...searchKeymap, ...historyKeymap, ...defaultKeymap]),
