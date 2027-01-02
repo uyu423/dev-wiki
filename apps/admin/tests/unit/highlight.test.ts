@@ -3,7 +3,7 @@ import { describe, it } from 'node:test';
 import { ensureSyntaxTree } from '@codemirror/language';
 import { EditorState } from '@codemirror/state';
 import { highlightTree, tagHighlighter, tags } from '@lezer/highlight';
-import { shikiLanguage } from '../../../../src/markdown/rehype-wiki.ts';
+import { shikiLanguage } from '@dev-wiki/markdown/rehype-wiki';
 import { look, postSyntax } from '../../src/editor/highlight.ts';
 import { findLanguage } from '../../src/editor/languages.ts';
 import { slashCommand } from '../../src/editor/slash.ts';

@@ -99,7 +99,7 @@ small{font-size:.8125rem;color:var(--muted)}
 .problem .icon{margin-top:3px}
 
 /* ---- CodeMirror ----
-   Here colour means syntax, not category. The hues are those of the code themes in src/markdown/rehype-wiki.ts.
+   Here colour means syntax, not category. The hues are those of the code themes in packages/markdown/src/rehype-wiki.ts.
    Each has 4.5:1 on every ground of the editor, which tests/ui/highlight.ts measures. */
 :root{
   --syn-red:oklch(.44 .165 25);--syn-orange:oklch(.43 .1 55);--syn-green:oklch(.42 .1 150);--syn-blue:oklch(.42 .15 260);--syn-purple:oklch(.43 .17 295);--syn-grey:var(--muted);
