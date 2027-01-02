@@ -12,7 +12,9 @@
     "test:ui": "node tests/ui/run.ts",
     "measure": "node tests/ui/measure.ts",
     "shots": "node tests/ui/shots.ts",
-    "parity": "node tests/ui/parity.ts"
+    "parity": "node tests/ui/parity.ts",
+    "ai:eval": "node scripts/ai-eval.ts",
+    "style-guides": "node scripts/style-guides.ts"
   },
   "devDependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
