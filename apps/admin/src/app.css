@@ -7,6 +7,8 @@ body{overflow:hidden;font-size:.875rem;line-height:1.5}
 main{flex:1;min-height:0}
 p{margin:0}
 .narrow-only{display:none!important}
+/* Only for screen readers */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ---- Controls ---- */
 input,select{width:100%;min-width:0;height:32px;padding:0 9px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--muted);border-radius:var(--r)}
@@ -55,6 +57,25 @@ small{font-size:.8125rem;color:var(--muted)}
 .field label{color:var(--muted);min-width:3.1em}
 .field.path label,.field.tags label,.field.lang label{min-width:0}
 .field.lang{align-self:start}
+
+/* ---- Folders of the path ---- */
+.path-picker{position:relative}
+.path-picker>input{padding-right:36px}
+.path-picker>.tool{position:absolute;top:0;right:0}
+.path-picker .icon{flex:none;width:12px;height:12px}
+.folders{position:absolute;top:calc(100% + 4px);left:0;z-index:20;width:max(100%,340px);background:var(--bg);border:1px solid var(--muted);border-radius:var(--r-block)}
+.folders .place{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;padding:6px 12px;font-size:.8125rem;color:var(--muted);border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.folders b{color:var(--ink)}
+.folders ul{list-style:none;margin:0;padding:4px;max-height:min(50dvh,400px);overflow-y:auto;overscroll-behavior:contain}
+.folders ul:empty{display:none}
+.folders li{display:flex;align-items:center;gap:8px;min-height:32px;margin:0;padding:4px 8px;border-radius:var(--r);cursor:pointer}
+.folders li:hover{background:var(--code-inline)}
+.folders [aria-selected=true]{background:var(--code-inline);outline:2px solid var(--focus);outline-offset:-2px}
+.folders .names{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;overflow-wrap:anywhere}
+.folders li>small{flex:none;font-variant-numeric:tabular-nums}
+.folders li>.icon{transform:rotate(-90deg)}
+.folders .up>.icon{transform:rotate(90deg)}
+.folders li>i{width:12px}
 
 /* ---- Panes ---- */
 .split{position:relative;display:grid;grid-template-columns:minmax(0,var(--left)) 1px minmax(0,1fr);height:100%}
@@ -139,6 +160,11 @@ dialog [role=alert]{color:var(--caution)}
   .form{width:100%;grid-template-columns:minmax(0,1fr);padding-left:0}
   .field{grid-template-columns:minmax(0,1fr)}
   .field .hint,.field.tags{grid-column:1}
+  /* In the flow: the form scrolls, and would cut off a list that lies above it. */
+  .folders{position:static;width:auto;margin-top:4px}
+  .folders ul{max-height:min(40dvh,calc(52dvh - 110px))}
+  .folders li{min-height:44px}
+  .path-picker>input{padding-right:48px}
   .tabs{display:grid!important;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
   .tabs button{min-height:44px;color:var(--muted);border-bottom:3px solid transparent}
   .tabs [aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--ink)}

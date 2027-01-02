@@ -1,10 +1,10 @@
-import { useId, useMemo, type ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import { LANG_NAMES, LANGS, type Lang } from '../../../../src/i18n/langs.ts';
-import { ancestry, folderOf } from '../../../../src/lib/site-index.ts';
 import { descriptionHint, pathHint, splitTags, tagsHint, titleHint, type Hint } from '../post/hints.ts';
 import type { Meta } from '../post/post-file.ts';
 import type { WikiData } from '../wiki-data.ts';
 import { Icon } from './Icon.tsx';
+import { PathPicker } from './PathPicker.tsx';
 
 interface FieldProps {
   name: string;
@@ -38,23 +38,13 @@ interface Props {
 }
 
 export function PostForm({ meta, tagText, data, onChange }: Props) {
-  const folders = useMemo(() => [...new Set(data.posts.flatMap((post) => ancestry(folderOf(post.path))))].sort(), [data]);
   return (
     <div className="form" role="group" aria-label="글 정보">
       <Field name="title" label="제목" hint={titleHint(meta)}>
         {(ids) => <input {...ids} value={meta.title} autoComplete="off" onChange={(event) => onChange({ title: event.target.value })} />}
       </Field>
       <Field name="path" label="경로" hint={pathHint(meta, data.posts)}>
-        {(ids) => (
-          <>
-            <input {...ids} value={meta.path} list="folders" autoComplete="off" autoCapitalize="off" spellCheck={false} onChange={(event) => onChange({ path: event.target.value })} />
-            <datalist id="folders">
-              {folders.map((folder) => (
-                <option key={folder} value={`${folder}/`} />
-              ))}
-            </datalist>
-          </>
-        )}
+        {(ids) => <PathPicker {...ids} value={meta.path} posts={data.posts} onChange={(path) => onChange({ path })} />}
       </Field>
       <Field name="lang" label="언어">
         {(ids) => (

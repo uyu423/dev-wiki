@@ -1,7 +1,8 @@
 // What the form says about its fields. The rules are those of docs/WRITING.md.
 import { lengthLimits } from '../../../../scripts/authoring/text-rules.ts';
-import { ancestry, folderOf } from '../../../../src/lib/site-index.ts';
+import { folderOf } from '../../../../src/lib/site-index.ts';
 import type { KnownPost } from '../wiki-data.ts';
+import { foldersOf } from './folders.ts';
 import type { Meta } from './post-file.ts';
 
 export interface Hint {
@@ -41,15 +42,18 @@ export function tagsHint({ tags }: Meta, known: Record<string, number>): Hint {
 
 export function pathHint({ path, lang }: Meta, posts: KnownPost[]): Hint {
   if (!path) return good('분류/이름. 예: dev/Git/git-rebase');
-  if (/[\s#?%\\:*"<>|]/.test(path) || path.split('/').some((part) => !part || part.startsWith('.') || part.endsWith('.'))) {
-    return warn('빈칸과 # ? % \\ : * " < > | 는 쓸 수 없고 /로 끝나지 않아야 합니다');
+  if (/[\s#?%\\:*"<>|]/.test(path)) return warn('빈칸과 # ? % \\ : * " < > | 는 쓸 수 없습니다');
+  if (path.replace(/\/$/, '').split('/').some((part) => !part || part.startsWith('.') || part.endsWith('.'))) {
+    return warn('/ 앞뒤에 이름을 쓰세요. 이름은 .으로 시작하거나 끝나지 않습니다');
   }
   if (posts.some((post) => post.lang === lang && post.path === path)) return good('이미 있는 글입니다');
-  const folders = new Map(posts.flatMap((post) => ancestry(folderOf(post.path))).map((folder) => [folder.toLowerCase(), folder]));
   const folder = folderOf(path);
   if (!folder) return warn('분류 폴더를 앞에 쓰세요. 예: dev/Git/');
-  const spelled = folders.get(folder.toLowerCase());
-  if (spelled && spelled !== folder) return warn(`폴더 이름은 ${spelled}입니다`);
+  const folders = foldersOf(posts);
+  const spelled = folders.spell(folder);
+  if (spelled !== folder) return warn(`대소문자만 다른 폴더가 있습니다. 있는 폴더를 쓰세요: ${spelled}`);
+  const fresh = folders.size > 0 && !folders.has(folder) ? `새 폴더입니다: ${folder}` : '';
+  if (path.endsWith('/')) return warn(`${fresh && `${fresh}. `}파일 이름을 이어 쓰세요`);
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(path.slice(folder.length + 1))) return warn('파일 이름은 영어 소문자, 숫자, -로 쓰세요');
-  return good(spelled ? '쓸 수 있는 경로입니다' : `새 분류입니다: ${folder}`);
+  return good(fresh || '쓸 수 있는 경로입니다');
 }
