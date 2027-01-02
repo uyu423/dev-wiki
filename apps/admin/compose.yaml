@@ -8,11 +8,9 @@ services:
     environment:
       ADMIN_ORIGIN: ${ADMIN_ORIGIN:?}
       GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:?}
-      GITHUB_CLIENT_SECRET_FILE: /run/secrets/github_client_secret
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:?}
       ACCESS_TEAM_DOMAIN: ${ACCESS_TEAM_DOMAIN:?}
       ACCESS_AUD: ${ACCESS_AUD:?}
-    secrets:
-      - github_client_secret
     ports:
       - 127.0.0.1:${ADMIN_PORT:?}:8080
     networks:
@@ -36,11 +34,6 @@ services:
       options:
         max-size: 10m
         max-file: '3'
-
-secrets:
-  github_client_secret:
-    # The user of the container (uid 1000) must be able to read it.
-    file: ${GITHUB_CLIENT_SECRET_PATH:?}
 
 networks:
   # Where the language model is

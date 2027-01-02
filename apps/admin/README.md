@@ -109,14 +109,13 @@ docker build -f apps/admin/Dockerfile -t <이미지 이름> .
 docker compose -f apps/admin/compose.yaml --env-file <git에 없는 파일> up -d
 ```
 
-`compose.yaml`에 넣을 값은 위의 `ADMIN_ORIGIN`, `GITHUB_CLIENT_ID`, `ACCESS_*`와 아래 변수입니다.
+`compose.yaml`에 넣을 값은 위의 `ADMIN_ORIGIN`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `ACCESS_*`와 아래 변수입니다. 비밀값도 환경 변수로 넣습니다.
 
 | 변수 | 값 |
 |---|---|
 | `ADMIN_IMAGE` | 이미지 이름과 태그 |
 | `ADMIN_PORT` | 호스트의 nginx가 접속할 `127.0.0.1`의 포트. 밖으로는 열지 않는다 |
 | `ADMIN_NETWORK` | 언어 모델이 있는 docker 네트워크 |
-| `GITHUB_CLIENT_SECRET_PATH` | client secret을 적은 파일. uid 1000이 읽을 수 있어야 한다 |
 | `ADMIN_MEMORY`, `ADMIN_PIDS`, `ADMIN_CPUS`, `ADMIN_TMP_SIZE` | 제한. 기본값은 `1g`, `100`, `2`, `64m` |
 
 ### 앞단의 nginx
