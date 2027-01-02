@@ -206,6 +206,15 @@ export const readingTests: Record<string, (open: Open) => Promise<void>> = {
         page.on('request', (r) => void setTimeout(() => void r.continue().catch(() => undefined), r.url().endsWith('/zh.css') ? 1000 : 0));
       }
       await page.goto(new URL(`/dev-wiki${POST.replace('/ko/', '/zh/')}`, page.url()).href, { waitUntil: 'networkidle0' });
+      if (!withSystemFont) {
+        // The machine that runs the tests may have a Chinese font
+        await page.evaluate(() => {
+          const root = document.documentElement;
+          const names = getComputedStyle(root).getPropertyValue('--font').split(',');
+          root.style.setProperty('--font', names.filter((name) => !/PingFang|YaHei|CJK SC/.test(name)).join(','));
+        });
+        await page.waitForNetworkIdle();
+      }
       await page.close();
       return count;
     };
