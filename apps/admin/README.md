@@ -102,18 +102,18 @@ Access 쿠키의 `SameSite`는 `None`으로 둡니다. 미리보기 iframe은 �
 
 개발할 때는 `pnpm build`로 화면을 만든 뒤 `ACCESS_DISABLED=1`과 나머지 값을 넣어 `pnpm server`를 실행합니다.
 
-배포할 이미지는 저장소 최상위에서 만듭니다.
+배포할 이미지는 `compose.yaml`이 저장소에서 만듭니다. Portainer에서는 이 저장소의 Git 스택으로 등록하고 환경 변수는 스택에 넣습니다.
 
 ```sh
-docker build -f apps/admin/Dockerfile -t <이미지 이름> .
-docker compose -f apps/admin/compose.yaml --env-file <git에 없는 파일> up -d
+docker compose -f apps/admin/compose.yaml --env-file <git에 없는 파일> up -d --build
 ```
 
 `compose.yaml`에 넣을 값은 위의 `ADMIN_ORIGIN`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `ACCESS_*`와 아래 변수입니다. 비밀값도 환경 변수로 넣습니다.
 
 | 변수 | 값 |
 |---|---|
-| `ADMIN_IMAGE` | 이미지 이름과 태그 |
+| `BASALT_URL`, `BASALT_API_KEY` | 언어 모델의 주소와 키. [server/ai/README.md](server/ai/README.md) |
+| `ADMIN_IMAGE` | 이미지 이름과 태그. 기본값은 `dev-wiki-admin:local` |
 | `ADMIN_PORT` | 호스트의 nginx가 접속할 `127.0.0.1`의 포트. 밖으로는 열지 않는다 |
 | `ADMIN_NETWORK` | 언어 모델이 있는 docker 네트워크 |
 | `ADMIN_MEMORY`, `ADMIN_PIDS`, `ADMIN_CPUS`, `ADMIN_TMP_SIZE` | 제한. 기본값은 `1g`, `100`, `2`, `64m` |

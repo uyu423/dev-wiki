@@ -2,7 +2,10 @@
 # The port is open on the loopback address of the host only, for its nginx. The server checks Cloudflare Access itself.
 services:
   admin:
-    image: ${ADMIN_IMAGE:?}
+    build:
+      context: ../..
+      dockerfile: apps/admin/Dockerfile
+    image: ${ADMIN_IMAGE:-dev-wiki-admin:local}
     restart: unless-stopped
     init: true
     environment:
@@ -11,6 +14,8 @@ services:
       GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:?}
       ACCESS_TEAM_DOMAIN: ${ACCESS_TEAM_DOMAIN:?}
       ACCESS_AUD: ${ACCESS_AUD:?}
+      BASALT_URL: ${BASALT_URL:?}
+      BASALT_API_KEY: ${BASALT_API_KEY:?}
     ports:
       - 127.0.0.1:${ADMIN_PORT:?}:8080
     networks:
