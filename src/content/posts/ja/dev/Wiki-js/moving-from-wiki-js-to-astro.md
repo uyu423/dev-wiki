@@ -1,5 +1,5 @@
 ---
-title: "記事の投稿がAI経由になり、Wiki.jsからAstroに移った"
+title: "Wiki.jsからAstroに移った"
 description: "数年間、個人サーバーで運用したWiki.jsを終了し、GitHub Pagesの静的サイトに移行した。一人で使うwikiに残す機能と、サーバーを守る負担を考えて決めた。"
 createdAt: 2027-01-02T10:18:34.350Z
 updatedAt: 2027-01-02T10:18:34.350Z

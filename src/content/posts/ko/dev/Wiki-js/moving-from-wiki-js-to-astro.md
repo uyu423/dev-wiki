@@ -1,5 +1,5 @@
 ---
-title: "글을 AI로 올리면서 Wiki.js를 떠나 Astro로 옮겼다"
+title: "Wiki.js를 떠나 Astro로 옮겼다"
 description: "몇 년간 개인 서버에서 운영한 Wiki.js를 끝내고 GitHub Pages의 정적 사이트로 옮겼다. 혼자 쓰는 위키에 남길 기능과 서버를 지키는 부담을 따져 정했다."
 createdAt: 2027-01-02T10:07:03.524Z
 updatedAt: 2027-01-02T10:07:03.524Z

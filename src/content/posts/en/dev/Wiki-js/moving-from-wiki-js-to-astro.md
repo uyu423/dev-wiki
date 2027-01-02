@@ -1,5 +1,5 @@
 ---
-title: "I publish through AI now, so I moved from Wiki.js to Astro"
+title: "I moved from Wiki.js to Astro"
 description: "I shut down the Wiki.js I ran on my own server and moved to a static site on GitHub Pages, weighing what a one-person wiki needs against guarding a server."
 createdAt: 2027-01-02T10:18:32.519Z
 updatedAt: 2027-01-02T10:18:32.519Z

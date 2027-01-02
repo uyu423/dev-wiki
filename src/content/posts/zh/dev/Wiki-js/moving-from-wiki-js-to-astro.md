@@ -1,5 +1,5 @@
 ---
-title: "改用 AI 发文章后，我从 Wiki.js 迁到了 Astro"
+title: "我从 Wiki.js 迁到了 Astro"
 description: "我停掉了在个人服务器上运行多年的 Wiki.js，改用 GitHub Pages 上的静态站点。做决定时，我权衡了一个人用的 wiki 需要保留哪些功能，以及维护服务器安全的负担。"
 createdAt: 2027-01-02T10:18:36.139Z
 updatedAt: 2027-01-02T10:18:36.139Z

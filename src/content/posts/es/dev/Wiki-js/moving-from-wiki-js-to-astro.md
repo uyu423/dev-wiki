@@ -1,5 +1,5 @@
 ---
-title: "Ahora publico con IA, así que pasé de Wiki.js a Astro"
+title: "Pasé de Wiki.js a Astro"
 description: "Cerré el Wiki.js de mi servidor y pasé a un sitio estático en GitHub Pages, tras sopesar qué necesita una wiki personal y la carga de proteger un servidor."
 createdAt: 2027-01-02T10:18:37.928Z
 updatedAt: 2027-01-02T10:18:37.928Z
