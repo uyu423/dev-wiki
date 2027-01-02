@@ -12,16 +12,27 @@ const hits = (page: Page) => page.$$eval('.s-hit', (a) => a.map((x) => decodeURI
 const status = (page: Page) => page.$eval('.s-status', (e) => e.textContent ?? '');
 const inField = (page: Page) => page.evaluate(() => document.activeElement?.matches('#_search input'));
 
-/** Types a query and waits for its answer, which writes a new status. */
+/**
+ * Enters a query and waits for its answer. The query arrives in one piece, so only one search runs
+ * and no answer for its first letters can be taken for it. An earlier search must have ended or be held.
+ */
 async function ask(page: Page, text: string): Promise<void> {
-  await page.$eval('#_search input', (e) => {
-    (e as HTMLInputElement).value = '';
-    const status = document.querySelector('.s-status');
-    if (status) status.textContent = '';
+  await page.$eval(
+    '#_search input',
+    (e, value) => {
+      const status = document.querySelector('.s-status');
+      if (status) status.textContent = '';
+      (e as HTMLInputElement).value = value;
+      e.dispatchEvent(new Event('input', { bubbles: true }));
+    },
+    text,
+  );
+  // A slow search says that it is loading first. That is not the answer yet.
+  await page.waitForFunction(() => {
+    const { texts } = JSON.parse(document.querySelector<HTMLElement>('#_search')?.dataset.search ?? '');
+    const status = document.querySelector('.s-status')?.textContent ?? '';
+    return status !== '' && status !== texts.loading;
   });
-  await page.type('#_search input', text);
-  await page.waitForFunction(() => /\S/.test(document.querySelector('.s-status')?.textContent ?? ''));
-  await wait(200); // the last letters
 }
 async function openSearch(page: Page): Promise<void> {
   await page.keyboard.press('/');
@@ -78,7 +89,7 @@ export const searchTests: Record<string, (open: Open) => Promise<void>> = {
     assert.equal(await page.$eval('.s-start', (e) => e.checkVisibility()), false);
     await page.$eval('#_search input', (e) => (e as HTMLInputElement).select());
     await page.keyboard.press('Backspace');
-    await wait(300);
+    await page.waitForFunction(() => !document.querySelector<HTMLElement>('.s-start')?.hidden);
     assert.equal(await page.$eval('.s-start', (e) => e.checkVisibility()), true);
     assert.deepEqual(await hits(page), []);
   },
@@ -151,13 +162,14 @@ export const searchTests: Record<string, (open: Open) => Promise<void>> = {
     await ask(page, '샤드키');
     const before = page.url();
     for (const key of ['Enter', 'ArrowDown', 'Escape']) {
-      await page.$eval(
+      // The dialog cancels every key that it acts on, before the event returns.
+      const isLeft = await page.$eval(
         '#_search input',
         (e, k) => e.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true, isComposing: true })),
         key,
       );
+      assert.equal(isLeft, true, key);
     }
-    await wait(200);
     assert.deepEqual([page.url(), await isOpen(page), await inField(page)], [before, true, true]);
   },
   async 'search filters by category and shows long lists in parts'(open) {
@@ -195,15 +207,20 @@ export const searchTests: Record<string, (open: Open) => Promise<void>> = {
       const hit = (q) => ({ data: async () => ({ url: '/' + q, content: q, excerpt: q, meta: { title: q }, filters: {}, sub_results: [] }) });
       export const options = async () => {}, preload = async () => {}, filters = async () => ({});
       export const search = async (q) => {
-        await new Promise((done) => setTimeout(done, q === 'slow' ? 900 : 10));
+        if (q === 'slow') await new Promise((done) => (window.answerSlow = done));
         return { results: [hit(q)], filters: {} };
       };`;
     await replace(page, '/pagefind/ko/pagefind.js', { status: 200, body });
     await openSearch(page);
     await page.type('#_search input', 'slow');
-    await wait(250); // the search has started
+    await page.waitForFunction(() => 'answerSlow' in window); // the search has started and is held
     await ask(page, 'fast');
-    await wait(1000);
+    assert.deepEqual(await hits(page), ['/fast']);
+    // Everything that follows the old answer runs before the next task.
+    await page.evaluate(() => {
+      (window as unknown as { answerSlow: () => void }).answerSlow();
+      return new Promise((done) => setTimeout(done));
+    });
     assert.deepEqual(await hits(page), ['/fast']);
   },
   async 'search says that the index is missing'(open) {
@@ -211,8 +228,7 @@ export const searchTests: Record<string, (open: Open) => Promise<void>> = {
     await replace(page, '/pagefind/', { status: 404, body: '' });
     await openSearch(page);
     await page.waitForFunction(() => document.querySelector('.s-status')?.textContent?.includes('불러오지 못했습니다'));
-    await page.type('#_search input', 'kotlin');
-    await wait(400);
+    await ask(page, 'kotlin');
     assert.match(await status(page), /불러오지 못했습니다/);
     assert.equal(await page.$eval('.s-start', (e) => e.checkVisibility()), true);
   },
