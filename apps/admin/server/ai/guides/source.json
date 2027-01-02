@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/uyu423/yowu-claude-marketplace",
+  "folder": "plugins/yowu-write-plugin",
+  "commit": "f8c2dd5c5e61901317c020d52460676543e74b5f",
+  "sha256": {
+    "skills/yowu-write-wiki/SKILL.md": "594c4b32bc2573ff50fd3f53ac747b2fb1972579e3348b98351e639a1f97609c",
+    "skills/yowu-write-essay/SKILL.md": "b52bf18b66c887025bc052fe1a0f05af57eab3bfd43b8672a81bfd2a1ff2ae03",
+    "skills/yowu-write-tech/SKILL.md": "33d2825ab48a79c453700022544c33e0f6a97aa36b4eb4b975f85e3afe6c77e6",
+    "references/korean-sentence.md": "6b6fbdf4a58979d422a044daf4b6bc8118fc43e292fbf71cf6982400ee13e263",
+    "references/expression-check.md": "96d02e22e161c7fd2b7bafa6d69ed95686bfaacef5f04a1e1cd3d57074f31129"
+  }
+}
